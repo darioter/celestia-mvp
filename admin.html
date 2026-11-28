@@ -1018,7 +1018,7 @@ select{color-scheme:dark}select option,select optgroup{background:#13263a;color:
 
   <div class="admin-body">
     <div class="adm-nav">
-      <div class="nav-g" style="--g:#C9A84C"><span class="nav-gl">Celestia · Servicio</span><div class="nav-gb"><button class="filter-btn active" id="nav-agenda" onclick="verSeccion('agenda',this)">📅 Agenda</button><button class="filter-btn" id="nav-reservas" onclick="verSeccion('reservas',this)">Reservas<i class="nav-dot" id="dot-reservas"></i></button><button class="filter-btn" onclick="verSeccion('semanal',this)">Chef Semanal</button><button class="filter-btn" onclick="verSeccion('pagos',this)">Pagos</button><button class="filter-btn" onclick="verSeccion('bloqueos',this)">Bloquear días</button><button class="filter-btn" onclick="verSeccion('presupuestos',this)">📄 Presupuestos</button><button class="filter-btn" onclick="verSeccion('chefs',this)">Chefs</button></div></div>
+      <div class="nav-g" style="--g:#C9A84C"><span class="nav-gl">Celestia · Servicio</span><div class="nav-gb"><button class="filter-btn active" id="nav-agenda" onclick="verSeccion('agenda',this)">📅 Agenda</button><button class="filter-btn" id="nav-reservas" onclick="verSeccion('reservas',this)">Reservas<i class="nav-dot" id="dot-reservas"></i></button><button class="filter-btn" onclick="verSeccion('semanal',this)">Chef Semanal<i class="nav-dot" id="dot-semanal"></i></button><button class="filter-btn" onclick="verSeccion('pagos',this)">Pagos</button><button class="filter-btn" onclick="verSeccion('bloqueos',this)">Bloquear días</button><button class="filter-btn" onclick="verSeccion('presupuestos',this)">📄 Presupuestos</button><button class="filter-btn" onclick="verSeccion('chefs',this)">Chefs</button></div></div>
       <div class="nav-g" style="--g:#5DBF87"><span class="nav-gl">Cocina &amp; costos</span><div class="nav-gb"><button class="filter-btn" onclick="verSeccion('ingredientes',this)">Ingredientes</button><button class="filter-btn" onclick="verSeccion('platos',this)">Platos</button></div></div>
       <div class="nav-g" style="--g:#E2A33E"><span class="nav-gl">Tienda</span><div class="nav-gb"><button class="filter-btn" id="nav-cajas" onclick="verSeccion('fiestas',this)">📦 Cajas<i class="nav-dot" id="dot-cajas"></i></button><button class="filter-btn" onclick="verSeccion('cupones',this)">Cupones</button></div></div>
       <div class="nav-g" style="--g:#D98BB5"><span class="nav-gl">Marketing</span><div class="nav-gb"><button class="filter-btn" onclick="verSeccion('casos',this)">Casos de éxito</button><button class="filter-btn" onclick="verSeccion('resenas',this)">Reseñas</button><button class="filter-btn" onclick="verSeccion('banners',this)">Banners</button><button class="filter-btn" onclick="verSeccion('catalogo',this)">📲 Catálogo WhatsApp</button><button class="filter-btn" onclick="verSeccion('wabot',this)">🤖 Bot WhatsApp</button><a class="filter-btn" href="/admin-historias" style="text-decoration:none;">📸 Historias IG</a></div></div>
@@ -2936,12 +2936,13 @@ async function cargarBloqueos() {
 async function contarAvisos() {
   try {
     const hoy = new Date().toISOString().slice(0, 10);
-    const [c, r] = await Promise.all([
+    const [c, r, sm] = await Promise.all([
       supa.from('pedidos_cajas').select('id', { count: 'exact', head: true }).gte('entrega_fecha', hoy).in('estado', ['pendiente', 'sena_cobrada', 'en_produccion']).neq('ocasion', 'extras'),
-      supa.from('reservas').select('id', { count: 'exact', head: true }).gte('fecha', hoy).eq('estado', 'reservada')
+      supa.from('reservas').select('id', { count: 'exact', head: true }).gte('fecha', hoy).eq('estado', 'reservada').or('tipo.eq.experiencia,tipo.is.null'),
+      supa.from('reservas').select('id', { count: 'exact', head: true }).gte('fecha', hoy).eq('estado', 'reservada').eq('tipo', 'semanal')
     ]);
     const pon = (id, n) => { const d = document.getElementById(id); if (!d) return; d.textContent = n > 99 ? '99+' : n; d.classList.toggle('on', n > 0); };
-    pon('dot-cajas', c.count || 0); pon('dot-reservas', r.count || 0);
+    pon('dot-cajas', c.count || 0); pon('dot-reservas', r.count || 0); pon('dot-semanal', sm.count || 0);
   } catch (e) {}
 }
 
