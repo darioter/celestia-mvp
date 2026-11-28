@@ -3892,7 +3892,11 @@ function renderFiestas() {
         <div style="color:var(--gold);font-weight:600;">🚚 ${fxFecha(p.entrega_fecha)} · ${escapeHtmlCaso(p.entrega_franja || '')}</div>
       </div>
       ${p.ocasion === 'extras' ? `<div style="font-size:13px;color:#E8C96B;margin:8px 0;">🍷 Viaja con el pedido original · se cobra junto con su saldo</div>` : `<div style="font-size:13px;color:rgba(250,246,239,.75);margin:8px 0;">📍 ${escapeHtmlCaso(p.dir || '')} · CP ${escapeHtmlCaso(p.cp || '')} · ${escapeHtmlCaso(p.zona || '')}${p.email ? ' · ' + escapeHtmlCaso(p.email) : ''}</div>`}
-      <div style="font-size:13.5px;margin:6px 0 8px;">${(p.items || []).map(it => `• ${it.cant > 1 ? it.cant + ' × ' : ''}${escapeHtmlCaso(it.nombre)} <span style="color:rgba(250,246,239,.5)">(${escapeHtmlCaso(it.variante)})</span> — ${fxMoney(it.subtotal)}`).join('<br>')}</div>
+      <div style="font-size:13.5px;margin:6px 0 8px;">${(p.items || []).map((it, i) => `• ${it.cant > 1 ? it.cant + ' × ' : ''}${escapeHtmlCaso(it.nombre)} <span style="color:rgba(250,246,239,.5)">(${escapeHtmlCaso(it.variante)})</span> — ${fxMoney(it.subtotal)}${it.adic ? ` <button class="pp-x" title="Quitar este adicional" onclick="adicCaja('${p.id}',${i})">✕</button>` : ''}`).join('<br>')}
+        ${p.ocasion === 'extras' ? '' : `<details class="adic-box" id="cja-${p.id}" style="margin-top:6px;"><summary>＋ Sumar adicional al pedido</summary>
+          <div class="cj-form"><input class="bloqueo-input" id="cad-${p.id}" placeholder="Descripción (ej: Picada de fiambres y quesos)">
+          <input class="bloqueo-input" id="cam-${p.id}" type="number" placeholder="Monto $">
+          <button class="precio-ok-btn" onclick="adicCaja('${p.id}')">＋ Sumar</button></div></details>`}</div>
       ${p.notas ? `<div style="font-size:13px;background:rgba(201,168,76,.08);border-radius:8px;padding:8px 10px;margin-bottom:8px;">📝 ${escapeHtmlCaso(p.notas)}</div>` : ''}
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;">
         ${p.ocasion === 'extras' ? `<span>Total extras <b>${fxMoney(p.total)}</b> · se suma al saldo</span>` : `<span>Total <b>${fxMoney(p.total)}</b> (envío ${p.envio ? fxMoney(p.envio) : 'gratis'}${p.descuento ? ' · cupón ' + escapeHtmlCaso(p.cupon || '') + ' −' + fxMoney(p.descuento) : ''}) · Seña <b>${fxMoney(p.senia_monto)}</b>${rec ? ` · Recibido <b style="color:#81C784">${fxMoney(rec)}</b> · Falta <b style="color:${falta ? '#E2A33E' : '#81C784'}">${falta ? fxMoney(falta) : '✓ nada'}</b>` : ''}</span>`}
@@ -4015,6 +4019,26 @@ async function estadoFiesta(id, estado) {
   if (error) { alert('Error: ' + error.message); return; }
   const p = todosFiestas.find(x => x.id === id); if (p) p.estado = estado; renderFiestas();
   sincronizarBloqueosCajas(); contarAvisos();
+}
+// Adicionales contratados aparte dentro del mismo pedido (ej: una picada): se suman a los ítems y al total
+async function adicCaja(id, quitar) {
+  const p = todosFiestas.find(x => x.id === id); if (!p) return;
+  const items = Array.isArray(p.items) ? p.items.slice() : [];
+  if (quitar != null) {
+    const it = items[quitar]; if (!it || !confirm('¿Quitar "' + it.nombre + '" (' + fxMoney(it.subtotal) + ') del pedido?')) return;
+    items.splice(quitar, 1);
+  } else {
+    const nombre = document.getElementById('cad-' + id).value.trim(), m = parseInt(document.getElementById('cam-' + id).value, 10);
+    if (!nombre) { alert('Poné la descripción del adicional.'); return; }
+    if (!m || m <= 0) { alert('Poné el monto del adicional.'); return; }
+    if (!confirm('¿Sumar "' + nombre + '" por ' + fxMoney(m) + ' al pedido de ' + (p.nombre || '') + '?')) return;
+    items.push({ nombre, variante: 'adicional', cant: 1, precio: m, subtotal: m, adic: true });
+  }
+  const total = Math.max(0, (p.total || 0) + (quitar != null ? -(p.items[quitar].subtotal || 0) : items[items.length - 1].subtotal));
+  const upd = { items, total };
+  const { error } = await supa.from('pedidos_cajas').update(upd).eq('id', id);
+  if (error) { alert('Error: ' + error.message); return; }
+  Object.assign(p, upd); renderFiestas();
 }
 // Pagos parciales de un pedido de caja (seña en partes, etc.)
 async function pagoCaja(id, quitar) {
