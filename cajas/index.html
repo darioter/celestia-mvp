@@ -691,6 +691,14 @@ const CAJAS = [
       return out;
     })(),
     ocasiones: ['cumple', 'merienda', 'amigos', 'navidad', 'anio_nuevo'], lead: 'Pastelería individual hecha a mano, con bases y alzadas descartables para exhibirla en tu mesa. 4 piezas por persona y más variedades cuanto más grande la mesa: desde 10 personas.',
+    /* En la tarjeta el menú se arma según las personas elegidas (el menu fijo de abajo queda para el bot). */
+    menuPara: function (o) {
+      const n = (o && o.personas) || 10;
+      const v = ['Cuadradito de lemon pie', 'Cuadradito de cheesecake de frutos rojos', 'Vasito de mousse de chocolate', 'Vasito de tiramisú', 'Mini pavlova con frutos rojos']
+        .concat(n >= 20 ? ['Tartaleta de frutas de estación', 'Cuadradito de brownie con dulce de leche', 'Vasito de chocotorta'] : [])
+        .concat(n >= 30 ? ['Trufas de chocolate', 'Financier de almendras y frambuesa'] : []);
+      return [['Para ' + n + ' · ' + (n * 4) + ' piezas', v.join(' · ')]].concat(this.menu.slice(3));
+    },
     menu: [['De 10 a 19 · 5 variedades', 'Cuadradito de lemon pie · Cuadradito de cheesecake de frutos rojos · Vasito de mousse de chocolate · Vasito de tiramisú · Mini pavlova con frutos rojos'],
            ['Desde 20 · suma 3', 'Tartaleta de frutas de estación · Cuadradito de brownie con dulce de leche · Vasito de chocotorta'],
            ['Desde 30 · suma 2', 'Trufas de chocolate · Financier de almendras y frambuesa'],
@@ -880,12 +888,13 @@ function opciones(c) { if (c.tipo !== 'pp') return c.opciones; const out = []; f
 const conStepper = c => c.calc || c.tipo === 'pp';
 function cajaHTML(c) {
   const opts = opciones(c), sel = Math.min(st.sel[c.id] != null ? st.sel[c.id] : 0, opts.length - 1), o = opts[sel];
+  const M = c.menuPara ? c.menuPara(o) : c.menu;
   return `<article class="caja" data-id="${c.id}">
     <div class="img" style="background-image:url('${c.img.charAt(0) === '/' ? c.img : U(c.img, 900, 506)}')"><span class="tag">${c.tag}</span></div>
     <div class="b"><h4>${c.nombre}</h4><p class="lead">${String(c.lead).replace('{mesa}', (o && o.mesa) || 'para compartir')}</p>
-      <ul class="menu">${c.menu.map(m => { const pp = /^Por persona:\s*/.test(m[1]), it = m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/);
+      <ul class="menu">${M.map(m => { const pp = /^Por persona:\s*/.test(m[1]), it = m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/);
         return `<li><span>${m[0]}${pp ? '<small>por persona</small>' : ''}</span><div>${it.length > 1 ? `<ul class="mi">${it.map(x => `<li>${x}</li>`).join('')}</ul>` : it[0]}</div></li>`; }).join('')}</ul>
-      ${c.menu.length ? `<p class="mcount">${(() => { const n = c.menu.filter(m => !/^(Incluye|Para la mesa|Armado)/i.test(m[0])).reduce((a, m) => a + m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/).length, 0); return n > 1 ? n + ' preparaciones' + (c.tipo === 'pp' ? ' · cada una en su envase' : '') : ''; })()}</p>` : ''}
+      ${M.length ? `<p class="mcount">${(() => { const n = M.filter(m => !/^(Incluye|Para la mesa|Armado)/i.test(m[0])).reduce((a, m) => a + m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/).length, 0); return n > 1 ? n + ' preparaciones' + (c.tipo === 'pp' ? ' · cada una en su envase' : '') : ''; })()}</p>` : ''}
       ${conStepper(c) ? `<div class="cuantos"><span>¿Para cuántas personas?</span><div class="stp"><button type="button" class="stp-b" data-paso="-1" aria-label="Menos personas"${sel <= 0 ? ' disabled' : ''}>−</button><b>${o.personas}</b><button type="button" class="stp-b" data-paso="1" aria-label="Más personas"${sel >= opts.length - 1 ? ' disabled' : ''}>+</button></div>${o.det ? `<small>${o.det}</small>` : ''}${sel >= opts.length - 1 ? '<small>¿Son más? Escribime por WhatsApp.</small>' : ''}${sel <= 0 && c.tipo === 'pp' && MIN_OCASION[st.ocasion] ? '<small>¿Son menos? Consultame por WhatsApp.</small>' : ''}</div>` : opts.length > 1 ? `<div class="opc">${opts.map((x, i) => `<button type="button" class="op${i === sel ? ' on' : ''}" data-op="${i}">${x.label}</button>`).join('')}</div>` : ''}
       <div class="pie"><div class="precio"><b>${f$(o.precio)}</b><small>${c.tipo === 'pp' ? f$(c.pp) + ' por persona' : c.calc ? 'Total para ' + o.personas + ' personas' : o.label}</small></div>
         <button type="button" class="btn add" data-add="${c.id}">Agregar al carrito</button></div>
