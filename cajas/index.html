@@ -680,7 +680,7 @@ const CAJAS = [
     calc: true,
     /* Precio escalonado sin saltos: las primeras 10 personas a $17.500, de la 11 a la 20 a $13.500 y desde la 21 a $12.000.
        Así 10 = $175.000, 20 = $310.000, 30 = $430.000 y cada persona extra suma lo mismo que su tramo (nunca conviene pedir de más). */
-    bot: 'se elige la cantidad de personas (10 a 60), mínimo 10. Precio escalonado: las primeras 10 personas $17.500 c/u, de la 11 a la 20 $13.500 c/u y desde la 21 $12.000 c/u. Ejemplos: 10 → $175.000; 15 → $242.500; 20 → $310.000; 25 → $370.000; 30 → $430.000; 40 → $550.000. 4 piezas por persona. Incluye bases y alzadas de exhibición en préstamo, que se retiran al día siguiente. 5 variedades hasta 19 personas, 8 de 20 a 29 (suma tartaleta de frutas, brownie con dulce de leche y vasito de chocotorta) y 10 desde 30 (suma trufas y financier). Más de 60: derivá a Daro',
+    bot: 'se elige la cantidad de personas (10 a 60), mínimo 10. Precio escalonado: las primeras 10 personas $17.500 c/u, de la 11 a la 20 $13.500 c/u y desde la 21 $12.000 c/u. Ejemplos: 10 → $175.000; 15 → $242.500; 20 → $310.000; 25 → $370.000; 30 → $430.000; 40 → $550.000. 4 piezas por persona. Incluye bases y alzadas descartables para exhibir; no hay nada que devolver. 5 variedades hasta 19 personas, 8 de 20 a 29 (suma tartaleta de frutas, brownie con dulce de leche y vasito de chocotorta) y 10 desde 30 (suma trufas y financier). Más de 60: derivá a Daro',
     opciones: (function () {
       const out = [];
       for (let n = 10; n <= 60; n++) {
@@ -690,11 +690,11 @@ const CAJAS = [
       }
       return out;
     })(),
-    ocasiones: ['cumple', 'merienda', 'amigos', 'navidad', 'anio_nuevo'], lead: 'Pastelería individual hecha a mano, con bases y alzadas para exhibirla en tu mesa. 4 piezas por persona y más variedades cuanto más grande la mesa: desde 10 personas.',
+    ocasiones: ['cumple', 'merienda', 'amigos', 'navidad', 'anio_nuevo'], lead: 'Pastelería individual hecha a mano, con bases y alzadas descartables para exhibirla en tu mesa. 4 piezas por persona y más variedades cuanto más grande la mesa: desde 10 personas.',
     menu: [['De 10 a 19 · 5 variedades', 'Cuadradito de lemon pie · Cuadradito de cheesecake de frutos rojos · Vasito de mousse de chocolate · Vasito de tiramisú · Mini pavlova con frutos rojos'],
            ['Desde 20 · suma 3', 'Tartaleta de frutas de estación · Cuadradito de brownie con dulce de leche · Vasito de chocotorta'],
            ['Desde 30 · suma 2', 'Trufas de chocolate · Financier de almendras y frambuesa'],
-           ['Para la mesa', 'Incluye las bases y alzadas para exhibir los dulces, en préstamo: las retiramos al día siguiente'],
+           ['Para la mesa', 'Incluye bases y alzadas descartables para exhibir los dulces: quedan para vos, no hay nada que devolver'],
            ['Armado en el lugar', 'Opcional: vajilla, alturas y decoración de la mesa, $40.000 por hora de una persona del equipo. Consultanos.']] },
   { id: 'merienda', grupo: 'Meriendas', nombre: 'Merienda estilo pâtisserie', tag: 'Para compartir', img: 'photo-1532509334149-d2130d74253c', tipo: 'pp', pp: 28000, personas: [4, 6, 8, 10],
     ocasiones: ['merienda', 'cumple'], lead: 'Una tarde de pastelería francesa en casa: salado, dulce y todo listo para poner la mesa.',
@@ -1229,8 +1229,7 @@ const REGENERAR = [
     [F, 'Picada', 'Sacala 20 minutos antes.', 'Ambiente'] ] },
   { k: 'mesa-individuales', n: 'Mesa dulce de individuales', it: [
     [F, 'Cremosos (cuadraditos de lemon pie y cheesecake, vasitos de mousse, tiramisú y chocotorta, pavlovas)', 'En la heladera hasta 15 minutos antes de servir. Las pavlovas, lo más tarde posible para que el merengue no se humedezca.', 'Frío'],
-    [A, 'Tartaletas, brownies, trufas y financiers', 'Listos para servir, a temperatura ambiente.', 'Ambiente'],
-    [A, 'Bases y alzadas', 'Son nuestras: dejalas a mano, limpias de restos, y las pasamos a buscar al día siguiente.', 'Préstamo'] ] },
+    [A, 'Tartaletas, brownies, trufas y financiers', 'Listos para servir, a temperatura ambiente.', 'Ambiente'] ] },
   { k: 'desayuno', n: 'Desayuno Celestia', it: [
     [H, 'Croissants, medialunas y scones', 'Unos minutos, para que vuelvan a estar crocantes y tibios.', '180 °C · 4-5 min'],
     [H, 'Tartitas de verduras', 'Sin tapa, hasta que esté caliente en el centro.', '180 °C · 10 min'],
