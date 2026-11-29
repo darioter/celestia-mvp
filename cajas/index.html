@@ -680,19 +680,19 @@ const CAJAS = [
     calc: true,
     /* Precio escalonado sin saltos: las primeras 10 personas a $15.000, de la 11 a la 20 a $13.500 y desde la 21 a $12.000.
        Así 10 = $150.000, 20 = $285.000, 30 = $405.000 y cada persona extra suma lo mismo que su tramo (nunca conviene pedir de más). */
-    bot: 'se elige la cantidad de personas (10 a 60), mínimo 10. Precio escalonado: las primeras 10 personas $15.000 c/u, de la 11 a la 20 $13.500 c/u y desde la 21 $12.000 c/u. Ejemplos: 10 → $150.000; 15 → $217.500; 20 → $285.000; 25 → $345.000; 30 → $405.000; 40 → $525.000. 4 piezas por persona; 5 variedades hasta 19 personas, 7 de 20 a 29 y 9 desde 30. Más de 60: derivá a Daro',
+    bot: 'se elige la cantidad de personas (10 a 60), mínimo 10. Precio escalonado: las primeras 10 personas $15.000 c/u, de la 11 a la 20 $13.500 c/u y desde la 21 $12.000 c/u. Ejemplos: 10 → $150.000; 15 → $217.500; 20 → $285.000; 25 → $345.000; 30 → $405.000; 40 → $525.000. 4 piezas por persona; 5 variedades hasta 19 personas, 8 de 20 a 29 (suma tartaleta de frutas, brownie con dulce de leche y vasito de chocotorta) y 10 desde 30 (suma trufas y financier). Más de 60: derivá a Daro',
     opciones: (function () {
       const out = [];
       for (let n = 10; n <= 60; n++) {
         const precio = Math.min(n, 10) * 15000 + Math.max(0, Math.min(n, 20) - 10) * 13500 + Math.max(0, n - 20) * 12000;
-        const det = (n * 4) + ' piezas · ' + (n >= 30 ? 9 : n >= 20 ? 7 : 5) + ' variedades';
+        const det = (n * 4) + ' piezas · ' + (n >= 30 ? 10 : n >= 20 ? 8 : 5) + ' variedades';
         out.push({ label: n + ' personas · ' + det, personas: n, precio, det });
       }
       return out;
     })(),
     ocasiones: ['cumple', 'merienda', 'amigos', 'navidad', 'anio_nuevo'], lead: 'Pastelería individual hecha a mano, en bandejas listas para apoyar en la mesa. 4 piezas por persona y más variedades cuanto más grande la mesa: desde 10 personas.',
     menu: [['De 10 a 19 · 5 variedades', 'Mini lemon pie · Mini cheesecake de frutos rojos · Vasito de mousse de chocolate · Vasito de tiramisú · Mini pavlova con frutos rojos'],
-           ['Desde 20 · suma 2', 'Tartaleta de frutas de estación · Brownie bocado con dulce de leche'],
+           ['Desde 20 · suma 3', 'Tartaleta de frutas de estación · Brownie bocado con dulce de leche · Vasito de chocotorta'],
            ['Desde 30 · suma 2', 'Trufas de chocolate · Financier de almendras y frambuesa'],
            ['Armado en el lugar', 'Opcional: vajilla, alturas y decoración de la mesa, $40.000 por hora de una persona del equipo. Consultanos.']] },
   { id: 'merienda', grupo: 'Meriendas', nombre: 'Merienda estilo pâtisserie', tag: 'Para compartir', img: 'photo-1532509334149-d2130d74253c', tipo: 'pp', pp: 28000, personas: [4, 6, 8, 10],
@@ -1227,7 +1227,7 @@ const REGENERAR = [
     [H, 'Langostinos crocantes', 'Sobre rejilla o placa, para que no pierdan el crocante. Alioli aparte.', '200 °C · 8 min'],
     [F, 'Picada', 'Sacala 20 minutos antes.', 'Ambiente'] ] },
   { k: 'mesa-individuales', n: 'Mesa dulce de individuales', it: [
-    [F, 'Cremosos (lemon pie, cheesecake, vasitos, pavlovas)', 'En la heladera hasta 15 minutos antes de servir. Las pavlovas, lo más tarde posible para que el merengue no se humedezca.', 'Frío'],
+    [F, 'Cremosos (lemon pie, cheesecake, vasitos de mousse, tiramisú y chocotorta, pavlovas)', 'En la heladera hasta 15 minutos antes de servir. Las pavlovas, lo más tarde posible para que el merengue no se humedezca.', 'Frío'],
     [A, 'Tartaletas, brownies, trufas y financiers', 'Listos para servir, a temperatura ambiente.', 'Ambiente'] ] },
   { k: 'desayuno', n: 'Desayuno Celestia', it: [
     [H, 'Croissants, medialunas y scones', 'Unos minutos, para que vuelvan a estar crocantes y tibios.', '180 °C · 4-5 min'],
