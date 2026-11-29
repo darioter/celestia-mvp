@@ -676,6 +676,25 @@ const CAJAS = [
   { id: 'mesa-dulce', grupo: 'Postres', nombre: 'Mesa dulce navideña', tag: 'Todo casero', img: 'photo-1636394849426-39501364873c', tipo: 'fijo', opciones: [{ label: 'Para 8 a 10', personas: 10, precio: 180000 }],
     ocasiones: ['navidad', 'anio_nuevo'], lead: 'Lo dulce de la sobremesa, hecho a mano.',
     menu: [['Incluye', 'Pan dulce artesanal de masa madre (1 kg) · Budín de limón y amapola · Turrón de almendras y miel · Garrapiñada · 12 galletitas navideñas de jengibre y canela · 12 trufas de chocolate']] },
+  { id: 'mesa-individuales', grupo: 'Postres', nombre: 'Mesa dulce de individuales', tag: 'Sin torta · 4 piezas por persona', img: 'photo-1583337912553-c0e828c51bc5', tipo: 'fijo',
+    calc: true, cajas: [{ r: 'para 10', max: 10, precio: 150000 }, { r: 'para 20', max: 20, precio: 285000 }, { r: 'para 30', max: 30, precio: 405000 }],
+    /* Elegís cuántas personas y se arma solo con las bandejas más convenientes. */
+    opciones: (function () {
+      const T = [[10, 150000, 'para 10'], [20, 285000, 'para 20'], [30, 405000, 'para 30']], out = [];
+      for (let n = 10; n <= 60; n++) {
+        let best = null;
+        (function rec(k, cap, tot, cs) { if (cap >= n) { if (!best || cs.length < best.cs.length || (cs.length === best.cs.length && tot < best.tot)) best = { tot, cs: cs.slice() }; return; } if (cs.length >= 4) return; for (let t = k; t < T.length; t++) { cs.push(T[t]); rec(t, cap + T[t][0], tot + T[t][1], cs); cs.pop(); } })(0, 0, 0, []);
+        const g = {}; best.cs.forEach(c => { g[c[2]] = (g[c[2]] || 0) + 1; });
+        const det = Object.keys(g).map(r => g[r] > 1 ? g[r] + ' mesas ' + r : (best.cs.length > 1 ? '1 mesa ' : 'mesa ') + r).join(' + ');
+        out.push({ label: n + ' personas · ' + det, personas: n, precio: best.tot, cajasN: best.cs.length, det });
+      }
+      return out;
+    })(),
+    ocasiones: ['cumple', 'merienda', 'amigos', 'navidad', 'anio_nuevo'], lead: 'Pastelería individual hecha a mano, en bandejas listas para apoyar en la mesa: 40 piezas para 10, 80 para 20 y 120 para 30. Más variedades cuanto más grande la mesa.',
+    menu: [['Para 10 · 5 variedades', 'Mini lemon pie · Mini cheesecake de frutos rojos · Vasito de mousse de chocolate · Vasito de tiramisú · Mini pavlova con frutos rojos'],
+           ['Para 20 · suma 2', 'Tartaleta de frutas de estación · Brownie bocado con dulce de leche'],
+           ['Para 30 · suma 2', 'Trufas de chocolate · Financier de almendras y frambuesa'],
+           ['Armado en el lugar', 'Opcional: vajilla, alturas y decoración de la mesa, $40.000 por hora de una persona del equipo. Consultanos.']] },
   { id: 'merienda', grupo: 'Meriendas', nombre: 'Merienda estilo pâtisserie', tag: 'Para compartir', img: 'photo-1532509334149-d2130d74253c', tipo: 'pp', pp: 28000, personas: [4, 6, 8, 10],
     ocasiones: ['merienda', 'cumple'], lead: 'Una tarde de pastelería francesa en casa: salado, dulce y todo listo para poner la mesa.',
     menu: [['Salado', 'Mini croissants de jamón crudo y brie · Scones de queso con manteca de hierbas · Tartaletas de calabaza asada y queso de cabra · Sándwiches de brioche con salmón ahumado'],
@@ -865,7 +884,7 @@ function cajaHTML(c) {
     <div class="b"><h4>${c.nombre}</h4><p class="lead">${String(c.lead).replace('{mesa}', (o && o.mesa) || 'para compartir')}</p>
       <ul class="menu">${c.menu.map(m => { const pp = /^Por persona:\s*/.test(m[1]), it = m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/);
         return `<li><span>${m[0]}${pp ? '<small>por persona</small>' : ''}</span><div>${it.length > 1 ? `<ul class="mi">${it.map(x => `<li>${x}</li>`).join('')}</ul>` : it[0]}</div></li>`; }).join('')}</ul>
-      ${c.menu.length ? `<p class="mcount">${(() => { const n = c.menu.filter(m => !/^(Incluye|Para la mesa)/i.test(m[0])).reduce((a, m) => a + m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/).length, 0); return n > 1 ? n + ' preparaciones' + (c.tipo === 'pp' ? ' · cada una en su envase' : '') : ''; })()}</p>` : ''}
+      ${c.menu.length ? `<p class="mcount">${(() => { const n = c.menu.filter(m => !/^(Incluye|Para la mesa|Armado)/i.test(m[0])).reduce((a, m) => a + m[1].replace(/^Por persona:\s*/, '').split(/\s+·\s+/).length, 0); return n > 1 ? n + ' preparaciones' + (c.tipo === 'pp' ? ' · cada una en su envase' : '') : ''; })()}</p>` : ''}
       ${conStepper(c) ? `<div class="cuantos"><span>¿Para cuántas personas?</span><div class="stp"><button type="button" class="stp-b" data-paso="-1" aria-label="Menos personas"${sel <= 0 ? ' disabled' : ''}>−</button><b>${o.personas}</b><button type="button" class="stp-b" data-paso="1" aria-label="Más personas"${sel >= opts.length - 1 ? ' disabled' : ''}>+</button></div>${o.det ? `<small>${o.det}</small>` : ''}${sel >= opts.length - 1 ? '<small>¿Son más? Escribime por WhatsApp.</small>' : ''}${sel <= 0 && c.tipo === 'pp' && MIN_OCASION[st.ocasion] ? '<small>¿Son menos? Consultame por WhatsApp.</small>' : ''}</div>` : opts.length > 1 ? `<div class="opc">${opts.map((x, i) => `<button type="button" class="op${i === sel ? ' on' : ''}" data-op="${i}">${x.label}</button>`).join('')}</div>` : ''}
       <div class="pie"><div class="precio"><b>${f$(o.precio)}</b><small>${c.tipo === 'pp' ? f$(c.pp) + ' por persona' : c.calc ? 'Total para ' + o.personas + ' personas' : o.label}</small></div>
         <button type="button" class="btn add" data-add="${c.id}">Agregar al carrito</button></div>
@@ -1207,6 +1226,9 @@ const REGENERAR = [
     [H, 'Mini empanadas', 'Sobre placa.', '200 °C · 10 min'],
     [H, 'Langostinos crocantes', 'Sobre rejilla o placa, para que no pierdan el crocante. Alioli aparte.', '200 °C · 8 min'],
     [F, 'Picada', 'Sacala 20 minutos antes.', 'Ambiente'] ] },
+  { k: 'mesa-individuales', n: 'Mesa dulce de individuales', it: [
+    [F, 'Cremosos (lemon pie, cheesecake, vasitos, pavlovas)', 'En la heladera hasta 15 minutos antes de servir. Las pavlovas, lo más tarde posible para que el merengue no se humedezca.', 'Frío'],
+    [A, 'Tartaletas, brownies, trufas y financiers', 'Listos para servir, a temperatura ambiente.', 'Ambiente'] ] },
   { k: 'desayuno', n: 'Desayuno Celestia', it: [
     [H, 'Croissants, medialunas y scones', 'Unos minutos, para que vuelvan a estar crocantes y tibios.', '180 °C · 4-5 min'],
     [H, 'Tartitas de verduras', 'Sin tapa, hasta que esté caliente en el centro.', '180 °C · 10 min'],
