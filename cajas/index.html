@@ -678,13 +678,13 @@ const CAJAS = [
     menu: [['Incluye', 'Pan dulce artesanal de masa madre (1 kg) · Budín de limón y amapola · Turrón de almendras y miel · Garrapiñada · 12 galletitas navideñas de jengibre y canela · 12 trufas de chocolate']] },
   { id: 'mesa-individuales', grupo: 'Postres', nombre: 'Mesa dulce de individuales', tag: 'Sin torta · 4 piezas por persona', img: 'photo-1583337912553-c0e828c51bc5', tipo: 'fijo',
     calc: true,
-    /* Precio escalonado sin saltos: las primeras 10 personas a $15.000, de la 11 a la 20 a $13.500 y desde la 21 a $12.000.
-       Así 10 = $150.000, 20 = $285.000, 30 = $405.000 y cada persona extra suma lo mismo que su tramo (nunca conviene pedir de más). */
-    bot: 'se elige la cantidad de personas (10 a 60), mínimo 10. Precio escalonado: las primeras 10 personas $15.000 c/u, de la 11 a la 20 $13.500 c/u y desde la 21 $12.000 c/u. Ejemplos: 10 → $150.000; 15 → $217.500; 20 → $285.000; 25 → $345.000; 30 → $405.000; 40 → $525.000. 4 piezas por persona; 5 variedades hasta 19 personas, 8 de 20 a 29 (suma tartaleta de frutas, brownie con dulce de leche y vasito de chocotorta) y 10 desde 30 (suma trufas y financier). Más de 60: derivá a Daro',
+    /* Precio escalonado sin saltos: las primeras 10 personas a $17.500, de la 11 a la 20 a $13.500 y desde la 21 a $12.000.
+       Así 10 = $175.000, 20 = $310.000, 30 = $430.000 y cada persona extra suma lo mismo que su tramo (nunca conviene pedir de más). */
+    bot: 'se elige la cantidad de personas (10 a 60), mínimo 10. Precio escalonado: las primeras 10 personas $17.500 c/u, de la 11 a la 20 $13.500 c/u y desde la 21 $12.000 c/u. Ejemplos: 10 → $175.000; 15 → $242.500; 20 → $310.000; 25 → $370.000; 30 → $430.000; 40 → $550.000. 4 piezas por persona; 5 variedades hasta 19 personas, 8 de 20 a 29 (suma tartaleta de frutas, brownie con dulce de leche y vasito de chocotorta) y 10 desde 30 (suma trufas y financier). Más de 60: derivá a Daro',
     opciones: (function () {
       const out = [];
       for (let n = 10; n <= 60; n++) {
-        const precio = Math.min(n, 10) * 15000 + Math.max(0, Math.min(n, 20) - 10) * 13500 + Math.max(0, n - 20) * 12000;
+        const precio = Math.min(n, 10) * 17500 + Math.max(0, Math.min(n, 20) - 10) * 13500 + Math.max(0, n - 20) * 12000;
         const det = (n * 4) + ' piezas · ' + (n >= 30 ? 10 : n >= 20 ? 8 : 5) + ' variedades';
         out.push({ label: n + ' personas · ' + det, personas: n, precio, det });
       }
