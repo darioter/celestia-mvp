@@ -581,7 +581,7 @@ TR.update({
 "2 comidas por día · almuerzo y cena":"2 meals a day · lunch and dinner","5 comidas por día · desayuno a postre":"5 meals a day · breakfast to dessert",
 "2 por día · almuerzo y cena":"2 a day · lunch and dinner","5 por día · desayuno a postre":"5 a day · breakfast to dessert",
 "Cocino en tu casa y te dejo la semana resuelta, fraccionada y etiquetada. 2 comidas por día (~8 hs por jornada) o 5 comidas por día (~12 hs).":"I cook at your home and leave your week sorted, portioned and labeled. 2 meals a day (~8 hrs per session) or 5 meals a day (~12 hrs).",
-"Desde $160.000":"From $160,000","por jornada":"per session",
+"Desde $400.000":"From $400,000","por jornada":"per session",
 # ── Hero rotativo nuevo ──
 "✦ Chef semanal":"✦ Weekly chef","Tu semana,":"Your week,","resuelta y casera.":"sorted and homemade.",
 "Cocino en tu casa y te dejo las comidas de la semana listas: 2 o 5 comidas por día, con un menú pensado para vos.":"I cook at your home and leave the week's meals ready: 2 or 5 meals a day, with a menu designed for you.",

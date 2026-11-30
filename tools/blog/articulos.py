@@ -431,7 +431,7 @@ dict(slug="como-funciona-un-chef-semanal", cat="experiencias", fecha="2026-10-09
    ("tabla",["Opción","Qué incluye","Jornada"],[
      ["2 comidas por día","Almuerzo y cena","~8 horas"],
      ["5 comidas por día","Desayuno, almuerzo, merienda, cena y postre","~12 horas"]]),
-   ("p","Con una jornada cubrís media semana; con dos, la semana completa. Para 1 a 2 personas, una jornada de 2 comidas por día arranca en $160.000 (honorario del servicio; los ingredientes se coordinan aparte). Podés ver todos los valores en <a href=\"/chef-semanal\">chef semanal</a>."),
+   ("p","Con una jornada cubrís media semana; con dos, la semana completa. Para 1 a 2 personas, una jornada de 2 comidas por día arranca en $400.000 (honorario del servicio; los ingredientes se coordinan aparte). Podés ver todos los valores en <a href=\"/chef-semanal\">chef semanal</a>."),
    ("tip","Pedí que al menos una preparación por jornada sea \"base\": un guiso, una salsa o legumbres que rindan para combinar con distintas guarniciones. Es el truco para que la semana no se sienta repetida."),
    ("h2","¿Para quién es?"),
    ("ul",["Familias con poco tiempo entre semana.",
@@ -612,7 +612,7 @@ dict(slug="chef-privado-en-vacaciones", cat="experiencias", fecha="2026-10-20",
           "Platos, copas y cubiertos para todos: si faltan, lo resolvemos antes.",
           "Una mesa para todos, adentro o en la galería, con un plan B si llueve."]),
    ("h2","¿Cuánto cuesta?"),
-   ("p","Se toma como base el mismo valor que en Buenos Aires: una experiencia de 3 pasos arranca en $480.000 para dos personas y el chef semanal en $160.000 por jornada, con todo incluido. Fuera de CABA y GBA se suma el traslado, que se cotiza según el destino y la cantidad de días. Te paso el total antes de la seña, sin sorpresas."),
+   ("p","Se toma como base el mismo valor que en Buenos Aires: una experiencia de 3 pasos arranca en $480.000 para dos personas y el chef semanal en $400.000 por jornada, con todo incluido. Fuera de CABA y GBA se suma el traslado, que se cotiza según el destino y la cantidad de días. Te paso el total antes de la seña, sin sorpresas."),
    ("dato","Las condiciones de reserva y cancelación son las mismas que para cualquier experiencia: las podés leer completas en <a href=\"/terminos#c-cancelaciones\">la política de cancelación</a>."),
   ]),
  en=dict(
