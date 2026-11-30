@@ -60,8 +60,8 @@
     /* Corporativos, Aprendé y Management */
     add('Corporativos', 'corporativos', 'Eventos y cenas corporativas', null, 0,
       'A consultar: propuesta a medida.\nTeam buildings, cierres de año, cenas con clientes y grupos de más de 12 personas. Nos juntamos, conocemos el espacio y armamos la propuesta con staff y tiempos.', '/?consulta=corporativo', U('/img/svc-corporativos.webp'));
-    add('Aprendé', 'curso-6-clases', 'Curso de cocina: 6 clases en tu casa', 120000, 1,
-      'Desde $120.000 por clase (3 hs) + viáticos e ingredientes. Pack de 6 clases con 10% de descuento.\nYo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo. Después de la clase 6, cocinás vos.', '/aprende', U('photo-1492739159057-7d1896b3c63f', 1080, 1080));
+    add('Aprendé', 'curso-6-clases', 'Curso de cocina: 6 clases en tu casa', 180000, 1,
+      'Desde $180.000 por clase (3 hs) + viáticos e ingredientes. Pack de 6 clases con 10% de descuento.\nYo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo. Después de la clase 6, cocinás vos.', '/aprende', U('photo-1492739159057-7d1896b3c63f', 1080, 1080));
     add('Aprendé', 'clase-pro', 'Clase Pro de 3 hs', 180000, 0,
       '$180.000 + viáticos e ingredientes según el plato.\nClases puntuales para seguir aprendiendo después del curso, coordinadas por WhatsApp.', '/aprende', U('photo-1492739159057-7d1896b3c63f', 1080, 1080));
     add('Management', 'mg-diagnostico', 'Diagnóstico para tu negocio gastronómico', null, 0,

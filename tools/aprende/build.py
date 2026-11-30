@@ -68,12 +68,12 @@ INCLUYE = [
 # ── Valores (propuesta, ARS) ─────────────────────────────────────────────────
 PRECIOS = {
   'horas': 3,
-  'honorario': {1: 120000, 2: 150000, 3: 180000, 4: 210000},   # por clase de 3 hs, según alumnos
+  'honorario': {1: 180000, 2: 220000, 3: 260000, 4: 300000},   # por clase de 3 hs, según alumnos
   'pack_desc': 0.10,                                             # 10% off pagando el pack de 6 clases
   'viaticos': {'caba': 15000, 'gba': 25000},                     # por clase
   'ing_pp': [15000, 18000, 35000, 25000, 20000, 40000],          # ingredientes estimados por alumno, clase 1..6
   'ing_min_porciones': 2,                                        # siempre se cocina al menos para 2
-  'pro': {'honorario': 180000, 'nota_ing': 'ingredientes según el plato'},
+  'pro': {'honorario': 240000, 'nota_ing': 'ingredientes según el plato'},
 }
 
 # ── Experiencia entre amigos: pastas frescas (propuesta, ARS) ───────────────
