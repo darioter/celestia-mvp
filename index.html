@@ -1975,6 +1975,8 @@ html.lang-en #beta-landing #bl-agenda .bl-cal-mo::before{content:'✦ Calendar'}
 #beta-landing #bl-agenda .bl-dow.fri,#beta-landing #bl-agenda .bl-dow.we{color:#E8C96B!important}
 #beta-landing #bl-agenda .bl-cd{position:relative;aspect-ratio:auto!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;height:52px!important;border-radius:14px!important;background:rgba(250,246,239,.07)!important;color:#FAF6EF!important;font:500 16px 'DM Sans',sans-serif!important;transition:background .18s,transform .18s,box-shadow .18s}
 #beta-landing #bl-agenda .bl-cd.em{background:none!important}
+#beta-landing #bl-agenda .bl-cd.nx:not(.off){opacity:.78}
+#beta-landing #bl-agenda .bl-cd .bl-nxm{position:absolute;top:4px;left:7px;text-align:left;font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E8C96B;line-height:1}
 #beta-landing #bl-agenda .bl-cd:hover:not(.off):not(.em){background:rgba(201,168,76,.28)!important;transform:translateY(-2px)}
 #beta-landing #bl-agenda .bl-cd.fri-n,#beta-landing #bl-agenda .bl-cd.we-d{color:#FAF6EF!important}
 #beta-landing #bl-agenda .bl-cd.fri-n::after,#beta-landing #bl-agenda .bl-cd.we-d::after{content:'';position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#E8C96B}
@@ -6507,8 +6509,11 @@ function resetFlow() {
     var primerDiaHabilitado = null;
     var elASeleccionar = null;
 
-    for (var d = 1; d <= daysInMonth; d++) {
+    // Completa la grilla (6 semanas) con los primeros días del mes siguiente, así a fin de mes siempre hay fechas para elegir
+    var extra = Math.max(0, 42 - firstDay - daysInMonth);
+    for (var d = 1; d <= daysInMonth + extra; d++) {
       var date = new Date(blCalYear, blCalMonth, d);
+      var esSig = d > daysInMonth;
       date.setHours(0, 0, 0, 0);
       var dateStr = date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
       var dow = date.getDay();
@@ -6527,8 +6532,10 @@ function resetFlow() {
       if (esViernes) cls += ' fri-n';
       else if (esFinde) cls += ' we-d';
       if (noDisponible) cls += ' off';
+      if (esSig) cls += ' nx';
       el.className = cls;
-      el.textContent = d;
+      el.textContent = date.getDate();
+      if (esSig && date.getDate() === 1) el.insertAdjacentHTML('beforeend', '<small class="bl-nxm">' + BL_MESES[date.getMonth()].slice(0, 3) + '</small>');
       el.dataset.fecha = dateStr;
       var gi = (!esPasado && window.celFechaInfo) ? celFechaInfo(dateStr) : null;
       if (gi) {
@@ -6541,7 +6548,7 @@ function resetFlow() {
           el.classList.add('g-cell', 'g-dem');
           el.insertAdjacentHTML('beforeend', celGlobito(gi));
         }
-        el.setAttribute('aria-label', d + ' · ' + celEtiqueta(gi));
+        el.setAttribute('aria-label', date.getDate() + (esSig ? ' de ' + BL_MESES[date.getMonth()].toLowerCase() : '') + ' · ' + celEtiqueta(gi));
       }
 
       if (!noDisponible) {
@@ -6558,6 +6565,10 @@ function resetFlow() {
       grid.appendChild(el);
     }
 
+    // Si en el mes actual ya no queda ninguna fecha libre, arranca directo en el mes siguiente (solo la primera vez)
+    if (!window._blMesAuto && !grid.querySelector('.bl-cd:not(.em):not(.off):not(.nx)') && blCalYear === _d0.getFullYear() && blCalMonth === _d0.getMonth()) {
+      window._blMesAuto = true; window.blCalNext(); return;
+    }
     blGlobitosMarco(grid);
     var final = elASeleccionar || primerDiaHabilitado;
     if (final) {
