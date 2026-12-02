@@ -174,7 +174,7 @@
       var ps = [];
       if (it.clave) SUPS.forEach(function (s) { var p = st.precios[it.clave + ':' + s]; if (p) ps.push(+p.precio); });
       else SUPS.forEach(function (s) { var sku = it.pick && it.pick[s], x = sku && (it.res[s] || []).filter(function (y) { return y.sku === sku; })[0]; if (x) ps.push(x.precio); });
-      if (ps.length) { t += Math.min.apply(null, ps); n++; }
+      if (ps.length) { t += Math.max.apply(null, ps); n++; } // peor escenario: para la previa se toma la fuente más cara
     });
     return { total: t, n: n };
   }
@@ -183,7 +183,7 @@
     if (st.cargando) { bd.innerHTML = renderMenus() + '<div class="mu-load"><i></i>' + esc(st.cargando) + '</div>'; ft.innerHTML = ''; wire(); return; }
     bd.innerHTML = renderMenus() + (st.error ? '<div class="mu-msg err">' + esc(st.error) + '</div>' : renderIngs()) + (st.msg ? '<div class="mu-msg ' + st.msg[0] + '">' + st.msg[1] + '</div>' : '');
     var c = costoRef();
-    ft.innerHTML = '<div class="mu-tot">' + (c.n ? 'Referencia: 1 envase de cada uno de ' + c.n + ' ingredientes, al precio más bajo · <b>' + money(c.total) + '</b>' : '') + '</div>' +
+    ft.innerHTML = '<div class="mu-tot">' + (c.n ? 'Referencia (peor escenario): 1 envase de cada uno de ' + c.n + ' ingredientes, al precio más alto · <b>' + money(c.total) + '</b>' : '') + '</div>' +
       '<div style="display:flex;gap:8px"><button type="button" class="mu-bt" id="mu-can">' + (st.hecho ? 'Cerrar' : 'Cancelar') + '</button>' +
       (st.hecho ? '' : '<button type="button" class="mu-bt pri" id="mu-ok"' + (st.guardando ? ' disabled' : '') + '>' + (st.guardando ? 'Guardando…' : '⬆ Guardar y subir') + '</button>') + '</div>';
     wire();

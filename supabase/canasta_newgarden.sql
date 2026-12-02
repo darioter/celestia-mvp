@@ -101,3 +101,12 @@ update public.canasta_precios set nombre = public.canasta_ng_nombre(nombre) wher
 create or replace function public.tg_canasta_ng_nombre() returns trigger language plpgsql as $f$ begin if new.super = 'newgarden' then new.nombre := public.canasta_ng_nombre(new.nombre); end if; return new; end $f$;
 drop trigger if exists canasta_ng_nombre on public.canasta_precios;
 create trigger canasta_ng_nombre before insert or update on public.canasta_precios for each row execute function public.tg_canasta_ng_nombre();
+
+-- Carrefour a granel (x kg) para chía, sésamo y cajú, como segunda fuente.
+insert into public.canasta_productos (clave, nombre, super, sku, activo)
+select v.clave, v.nombre, v.super, v.sku, true from (values
+('chia','Semillas de chía','carrefour','6760'),
+('sesamo','Semillas de sésamo','carrefour','250173'),
+('caju','Castañas de cajú','carrefour','187133')
+) as v(clave, nombre, super, sku)
+where not exists (select 1 from public.canasta_productos p where p.super = v.super and p.sku = v.sku);
