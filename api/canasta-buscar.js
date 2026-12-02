@@ -1,4 +1,5 @@
-// Busca un ingrediente en Jumbo y Carrefour (catálogo público VTEX) y devuelve SKU, nombre y precio.
+// Busca un ingrediente en Jumbo y Carrefour (catálogo público VTEX) y en New Garden (dietética, Magento) y devuelve SKU, nombre y precio.
+// En New Garden el "sku" es la ruta del producto (ej. quinoa-x-1-kg.html): el cron de los lunes lee el precio de esa página.
 // Lo usa el admin para sumar ingredientes nuevos al seguimiento semanal de precios.
 export const config = { runtime: 'edge' };
 
@@ -19,10 +20,26 @@ async function buscar(sup, q) {
   } catch (e) { return []; }
 }
 
+// New Garden no tiene API pública: se lee la página de resultados de búsqueda.
+async function buscarNG(q) {
+  try {
+    const r = await fetch('https://newgarden.com.ar/catalogsearch/result/?q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0 (CelestiaCanasta)', 'Accept': 'text/html' } });
+    if (!r.ok) return [];
+    const h = await r.text(), out = [];
+    const bloques = h.split('product-item-info').slice(1, 9);
+    for (const b of bloques) {
+      const a = b.match(/class="product-item-link"[^>]*href="https:\/\/newgarden\.com\.ar\/([^"]+)"[^>]*>([^<]+)</) || b.match(/href="https:\/\/newgarden\.com\.ar\/([^"]+)"[^>]*class="product-item-link"[^>]*>([^<]+)</);
+      const p = b.match(/data-price-amount="([0-9.]+)"/);
+      if (a && p) out.push({ super: 'newgarden', sku: a[1], nombre: a[2].trim(), marca: '', precio: +p[1], stock: !/out-of-stock|Sin stock/i.test(b) });
+    }
+    return out.filter(x => x.precio > 0).slice(0, 6);
+  } catch (e) { return []; }
+}
+
 export default async function handler(req) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: { ...H, 'Access-Control-Allow-Methods': 'GET, OPTIONS' } });
   const q = (new URL(req.url).searchParams.get('q') || '').trim().slice(0, 80);
   if (q.length < 2) return new Response(JSON.stringify({ error: 'q' }), { status: 400, headers: H });
-  const [j, c] = await Promise.all([buscar('jumbo', q), buscar('carrefour', q)]);
-  return new Response(JSON.stringify({ q, jumbo: j, carrefour: c }), { headers: H });
+  const [j, c, ng] = await Promise.all([buscar('jumbo', q), buscar('carrefour', q), buscarNG(q)]);
+  return new Response(JSON.stringify({ q, jumbo: j, carrefour: c, newgarden: ng }), { headers: H });
 }

@@ -3605,7 +3605,7 @@ function renderIngredientes(){
   const maxU = Math.max(1, ...rows.map(r => r.usos));
   const fila = i => {
       const ent = i.supers ? Object.entries(i.supers).sort((a, b) => a[1].ult - b[1].ult) : [];
-      const sp = ent.length ? ent.map(([k,o], n) => `<div>${({ jumbo: 'Jumbo', carrefour: 'Carrefour', dia: 'Día', changomas: 'ChangoMás' })[k] || k} <b>${fmtP(o.ult)}</b>${n === 0 && ent.length > 1 ? ' <span style="font-size:10px;color:#5DBF87">✓ más barato</span>' : ''}</div><div class="mut" style="margin-bottom:3px">${(o.prod||'').slice(0,42)}</div>`).join('') : '<span class="mut">—</span>';
+      const sp = ent.length ? ent.map(([k,o], n) => `<div>${({ jumbo: 'Jumbo', carrefour: 'Carrefour', dia: 'Día', changomas: 'ChangoMás', newgarden: 'New Garden' })[k] || k} <b>${fmtP(o.ult)}</b>${n === 0 && ent.length > 1 ? ' <span style="font-size:10px;color:#5DBF87">✓ más barato</span>' : ''}</div><div class="mut" style="margin-bottom:3px">${(o.prod||'').slice(0,42)}</div>`).join('') : '<span class="mut">—</span>';
       const u = i.usos ? `<span class="ing-bar" style="width:${Math.max(6, 60 * i.usos / maxU)}px"></span>${i.usos} menú${i.usos > 1 ? 's' : ''}<div class="mut">${i.menus.slice(-2).map(m => (m.ref || '') + ' · ' + (m.menu || '')).join('<br>')}</div>` : '<span class="mut">—</span>';
       return `<tr><td><b style="font-weight:500">${i.nombre}</b>${i.canasta ? '<span class="ing-tag c">📈 seguimiento</span>' : ''}${i.usos ? '<span class="ing-tag m">🍽 menús</span>' : ''}</td>` +
         `<td>${sp}</td><td>${fmtV(i.variacion)}</td><td>${u}</td><td class="hide-m mut">${i.cantidades.slice(-3).join('<br>') || '—'}</td></tr>`;
@@ -4062,6 +4062,6 @@ async function pagoCaja(id, quitar) {
 }
 </script>
 <script src="/js/menus-ejemplo.js"></script>
-<script src="/admin-presupuesto.js?v=20261202a"></script><script src="/admin-catalogo-ws.js?v=3"></script><script src="/admin-wa-bot.js?v=6"></script><script src="/admin-menus-subir.js?v=20261110n"></script>
+<script src="/admin-presupuesto.js?v=20261202a"></script><script src="/admin-catalogo-ws.js?v=3"></script><script src="/admin-wa-bot.js?v=6"></script><script src="/admin-menus-subir.js?v=20261202a"></script>
 </body>
 </html>

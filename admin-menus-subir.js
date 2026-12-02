@@ -13,7 +13,8 @@
   var ESTILOS = window.CELESTIA_ESTILOS || [];
   var PASOS = window.CELESTIA_PASOS || { 3: ['Entrada', 'Principal', 'Postre'], 7: ['Bienvenida', 'Entrada fría', 'Entrada caliente', 'Intermedio', 'Principal', 'Pre-postre', 'Postre'] };
   var SUBIDOS = 'cel_menus_subidos';
-  var SUPN = { jumbo: 'Jumbo', carrefour: 'Carrefour', dia: 'Día', changomas: 'ChangoMás' };
+  var SUPN = { jumbo: 'Jumbo', carrefour: 'Carrefour', dia: 'Día', changomas: 'ChangoMás', newgarden: 'New Garden' };
+  var SUPS = ['jumbo', 'carrefour', 'newgarden']; // dónde se buscan y siguen los ingredientes nuevos (New Garden = dietética: tofu, frutos secos, semillas…)
   function db() { return typeof supa !== 'undefined' ? supa : null; }
 
   var css = document.createElement('style');
@@ -152,18 +153,18 @@
   }
   function precioCanasta(clave) {
     var out = [];
-    ['jumbo', 'carrefour'].forEach(function (s) { var p = st.precios[clave + ':' + s]; if (p) out.push(SUPN[s] + ' <b>' + money(p.precio) + '</b>'); });
+    SUPS.forEach(function (s) { var p = st.precios[clave + ':' + s]; if (p) out.push(SUPN[s] + ' <b>' + money(p.precio) + '</b>'); });
     return out.length ? out.join(' · ') : '<span class="mut">Sin precio todavía</span>';
   }
   function renderIngs() {
     var ings = st.ings, nOk = ings.filter(function (x) { return x.clave; }).length;
     return '<div class="mu-h">Ingredientes</div><div class="mu-st">' + ings.length + ' ingredientes · ' + nOk + ' ya tienen seguimiento de precio · ' + (ings.length - nOk) + ' nuevos. ' +
       'Para los nuevos elegí el producto de cada súper: se suma al relevamiento de precios de los lunes.</div>' +
-      '<div class="mu-tw"><table class="mu-t"><thead><tr><th>Ingrediente</th><th>Platos</th><th>Jumbo</th><th>Carrefour</th><th>Seguir precio</th></tr></thead><tbody>' +
+      '<div class="mu-tw"><table class="mu-t"><thead><tr><th>Ingrediente</th><th>Platos</th><th>Jumbo</th><th>Carrefour</th><th>New Garden</th><th>Seguir precio</th></tr></thead><tbody>' +
       ings.map(function (it) {
-        if (it.clave) return '<tr><td><b>' + esc(it.nombre) + '</b><span class="mu-tag ok">📈 con seguimiento</span><div class="mut">' + esc(st.nomClave[it.clave] || it.clave) + '</div></td><td class="mut">' + esc(it.platos.join(' · ')) + '</td><td colspan="2">' + precioCanasta(it.clave) + '</td><td class="mut">✓ ya está</td></tr>';
+        if (it.clave) return '<tr><td><b>' + esc(it.nombre) + '</b><span class="mu-tag ok">📈 con seguimiento</span><div class="mut">' + esc(st.nomClave[it.clave] || it.clave) + '</div></td><td class="mut">' + esc(it.platos.join(' · ')) + '</td><td colspan="3">' + precioCanasta(it.clave) + '</td><td class="mut">✓ ya está</td></tr>';
         return '<tr><td><b>' + esc(it.nombre) + '</b><span class="mu-tag nv">✦ nuevo</span><div class="mu-q"><input class="mu-in" data-q="' + it.i + '" value="' + esc(it.buscar || it.nombre) + '" aria-label="Buscar en el súper"><button type="button" data-bq="' + it.i + '">Buscar</button></div></td>' +
-          '<td class="mut">' + esc(it.platos.join(' · ')) + '</td><td>' + opcionesSuper(it, 'jumbo') + '</td><td>' + opcionesSuper(it, 'carrefour') + '</td>' +
+          '<td class="mut">' + esc(it.platos.join(' · ')) + '</td><td>' + opcionesSuper(it, 'jumbo') + '</td><td>' + opcionesSuper(it, 'carrefour') + '</td><td>' + opcionesSuper(it, 'newgarden') + '</td>' +
           '<td><input type="checkbox" data-seg="' + it.i + '"' + (it.seguir ? ' checked' : '') + ' aria-label="Seguir precio de ' + esc(it.nombre) + '"></td></tr>';
       }).join('') + '</tbody></table></div>';
   }
@@ -171,8 +172,8 @@
     var t = 0, n = 0;
     st.ings.forEach(function (it) {
       var ps = [];
-      if (it.clave) ['jumbo', 'carrefour'].forEach(function (s) { var p = st.precios[it.clave + ':' + s]; if (p) ps.push(+p.precio); });
-      else ['jumbo', 'carrefour'].forEach(function (s) { var sku = it.pick && it.pick[s], x = sku && (it.res[s] || []).filter(function (y) { return y.sku === sku; })[0]; if (x) ps.push(x.precio); });
+      if (it.clave) SUPS.forEach(function (s) { var p = st.precios[it.clave + ':' + s]; if (p) ps.push(+p.precio); });
+      else SUPS.forEach(function (s) { var sku = it.pick && it.pick[s], x = sku && (it.res[s] || []).filter(function (y) { return y.sku === sku; })[0]; if (x) ps.push(x.precio); });
       if (ps.length) { t += Math.min.apply(null, ps); n++; }
     });
     return { total: t, n: n };
@@ -192,7 +193,7 @@
     bd.querySelectorAll('[data-pub]').forEach(function (el) { el.onchange = function () { st.d.opciones[+el.dataset.pub].publicar = el.checked; }; });
     bd.querySelectorAll('[data-nom]').forEach(function (el) { el.oninput = function () { st.d.opciones[+el.dataset.nom].nombre = el.value; }; });
     bd.querySelectorAll('[data-est]').forEach(function (el) { el.onchange = function () { st.estilos[st.d.opciones[+el.dataset.est].letra] = el.value; }; });
-    bd.querySelectorAll('[data-pick]').forEach(function (el) { el.onchange = function () { var a = el.dataset.pick.split(':'), it = st.ings[+a[0]]; it.pick[a[1]] = el.value; it.seguir = !!(it.pick.jumbo || it.pick.carrefour); render(); }; });
+    bd.querySelectorAll('[data-pick]').forEach(function (el) { el.onchange = function () { var a = el.dataset.pick.split(':'), it = st.ings[+a[0]]; it.pick[a[1]] = el.value; it.seguir = SUPS.some(function (x) { return !!it.pick[x]; }); render(); }; });
     bd.querySelectorAll('[data-seg]').forEach(function (el) { el.onchange = function () { st.ings[+el.dataset.seg].seguir = el.checked; }; });
     bd.querySelectorAll('[data-bq]').forEach(function (el) {
       el.onclick = function () {
@@ -205,9 +206,11 @@
   }
   function buscarIng(it) {
     return buscarSuper(it.buscar || it.nombre).then(function (r) {
-      it.res = { jumbo: (r.jumbo || []).slice(0, 5), carrefour: (r.carrefour || []).slice(0, 5) };
-      it.pick = { jumbo: (it.res.jumbo[0] || {}).sku || '', carrefour: (it.res.carrefour[0] || {}).sku || '' };
-      it.seguir = !!(it.pick.jumbo || it.pick.carrefour);
+      it.res = { jumbo: (r.jumbo || []).slice(0, 5), carrefour: (r.carrefour || []).slice(0, 5), newgarden: (r.newgarden || []).slice(0, 5) };
+      it.pick = { jumbo: (it.res.jumbo[0] || {}).sku || '', carrefour: (it.res.carrefour[0] || {}).sku || '', newgarden: '' };
+      // New Garden se preselecciona solo si los súper no lo tienen (tofu, semillas, frutos secos…)
+      if (!it.pick.jumbo && !it.pick.carrefour) it.pick.newgarden = (it.res.newgarden[0] || {}).sku || '';
+      it.seguir = SUPS.some(function (x) { return !!it.pick[x]; });
     });
   }
 
@@ -220,7 +223,7 @@
       if (it.clave || it.agregado || !it.seguir || !it.pick) return;
       var base = slug(it.nombre) || 'ing', k = base, n = 2; while (existentes[k]) k = base + '_' + (n++);
       var usado = false;
-      ['jumbo', 'carrefour'].forEach(function (sup) {
+      SUPS.forEach(function (sup) {
         var sku = it.pick[sup]; if (!sku) return;
         filas.push({ clave: k, nombre: it.nombre, super: sup, sku: sku, activo: true }); usado = true;
       });
@@ -234,7 +237,7 @@
       var menus = d.opciones.map(function (o) {
         var ings = st.ings.filter(function (it) { return it.platos.some(function (p) { return String(p).charAt(0) === o.letra; }); }).map(function (it) {
           var x = { nombre: it.nombre, clave: it.clave || it.claveNueva || null, platos: it.platos, nuevo: !it.clave };
-          if (!it.clave && it.res) ['jumbo', 'carrefour'].forEach(function (sup) {
+          if (!it.clave && it.res) SUPS.forEach(function (sup) {
             var sku = it.pick && it.pick[sup], p = sku && (it.res[sup] || []).filter(function (y) { return y.sku === sku; })[0];
             if (p) x[sup] = { sku: p.sku, nombre: p.nombre, precio: p.precio, fecha: new Date().toISOString().slice(0, 10) };
           });
