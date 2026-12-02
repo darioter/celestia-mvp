@@ -125,7 +125,7 @@
   var SERVICIOS = { exp: 'Experiencia de 3 o 7 pasos', semanal: 'Chef semanal', mise: 'Mise en place', caja: 'Caja Celestia', libre: 'Personalizado' };
   var MP_PJ = 400000, MP_MULT = { '1-2': 1.0, '3-4': 1.15, '5-6': 1.35 }, MP_HORA = 45000, COMPRAS = 60000;
   // Ingredientes estimados por jornada de chef semanal (10–12 preparaciones, comida para ~4 días). Se ajusta con el índice de la canasta.
-  var ING_SEM = { '1-2': 110000, '3-4': 180000, '5-6': 240000 };
+  var ING_SEM = { '1-2': 150000, '3-4': 250000, '5-6': 330000 };
   var PP_TXT = { '1-2': '1 a 2 personas', '3-4': '3 a 4 personas', '5-6': '5 a 6 personas' };
   var MISE = { verd: ['Verduras', 'Peladas, cortadas, blanqueadas y embolsadas'], prot: ['Proteínas', 'Despinadas, porcionadas y marinadas'],
     form: ['Hamburguesas y milanesas', 'Formadas o empanadas, separadas y listas para el freezer'], fond: ['Fondos y salsas base', 'Caldos, salsas y aderezos'],

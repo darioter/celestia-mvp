@@ -5377,9 +5377,9 @@ function mpHonorarioActual() {
 // Compras: se cobran por jornada (en los dos modos). Viáticos: según ubicación, se definen después.
 const MP_COMPRAS = 60000;
 function mpComprasMonto(jornadas) { return mpState.mCompras === 'chef' ? MP_COMPRAS * (parseInt(jornadas || mpState.jornadas) || 1) : 0; }
-// Ingredientes estimados por jornada (10–12 preparaciones, comida para ~4 días), ajustados por el índice de la canasta.
-const MP_ING = { '1-2': 110000, '3-4': 180000, '5-6': 240000 };
-function mpIngEst(pp, jornadas) { const idx = (window.CEL_IDX > 0.5 && window.CEL_IDX < 3) ? window.CEL_IDX : 1; return Math.round((MP_ING[pp] || 180000) * (parseInt(jornadas) || 1) * idx / 1000) * 1000; }
+// Ingredientes estimados por jornada (10–12 preparaciones, comida para ~4 días), ajustados por el índice de la canasta. Calibrado dic-2026 con un menú real costeado contra la canasta: ~$285.000 para 4 personas.
+const MP_ING = { '1-2': 150000, '3-4': 250000, '5-6': 330000 };
+function mpIngEst(pp, jornadas) { const idx = (window.CEL_IDX > 0.5 && window.CEL_IDX < 3) ? window.CEL_IDX : 1; return Math.round((MP_ING[pp] || 250000) * (parseInt(jornadas) || 1) * idx / 1000) * 1000; }
 function mpPreps(jornadas) { const j = parseInt(jornadas) || 1; return { min: 10 * j, max: 12 * j, dias: j >= 2 ? 'toda la semana' : '~4 días' }; }
 function mpSetCompras(v) {
   mpState.mCompras = v;
