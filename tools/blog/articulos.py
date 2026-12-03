@@ -4521,7 +4521,7 @@ dict(slug="experiencias-gastronomicas-en-vacaciones", cat="experiencias", fecha=
   ])),
 # ───────────────────────────────────────────────────────────────────────────
 dict(slug="comida-en-la-playa-como-conservarla-segura", cat="seguridad", fecha="2026-12-03",
- img="photo-1575393476573-6cdacd2e8c88", foto="Emilio Luján",
+ img="photo-1787305282364-d67a10999a33", foto="Barney Goodman",
  es=dict(
   titulo="Comida en la playa: cómo llevarla y conservarla para que no te caiga mal",
   bajada="Sol, arena y 35 grados: el peor escenario para la comida. Cómo armar la conservadora, qué llevar y qué dejar en casa, cuánto tiempo aguanta cada cosa y los errores más comunes.",
