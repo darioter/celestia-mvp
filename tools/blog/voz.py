@@ -11,6 +11,37 @@ C_CHEF = 'Todo el detalle está en chefprivado punto ar. Y si querés que lo coc
 C_NEGOCIO = 'La nota completa, con los números, está en chefprivado punto ar barra blog.'
 
 VOZ = {
+'experiencias-gastronomicas-en-vacaciones': [
+ 'Seis experiencias gastronómicas para tus vacaciones.',
+ 'Que las comidas sean parte del descanso, no una tarea más.',
+ 'La cena de bienvenida, el primer día.',
+ 'Un asado de autor con productos del lugar.',
+ 'Una clase de cocina con los chicos.',
+ 'La cena frente al mar o a la montaña.',
+ 'Un brunch largo para los días de playa.',
+ 'Y la semana resuelta, con la heladera llena.',
+ 'Tip: reservá con tiempo, enero y febrero se llenan.',
+ C_CHEF],
+'comida-en-la-playa-como-conservarla-segura': [
+ 'Comida en la playa sin que te caiga mal.',
+ 'El enemigo es el calor: con más de treinta y dos grados, una hora fuera del frío.',
+ 'Todo sale frío de la heladera.',
+ 'Conservadora llena, con hielo abajo y arriba, y a la sombra.',
+ 'Frutas enteras y tartas, sí. Mayonesa casera y mariscos, no.',
+ 'Alcohol en gel y recipientes con tapa.',
+ 'Si el hielo se derritió, lo que sobró se tira.',
+ 'Tip: botellas de agua congeladas como hielo.',
+ C_BLOG],
+'que-hacer-con-las-sobras-del-dia-despues': [
+ 'Qué hacer con las sobras del día después.',
+ 'Bien guardadas, resuelven dos o tres comidas.',
+ 'Solo se guarda lo que volvió a la heladera en dos horas.',
+ 'Carnes, tres a cuatro días. Lo que tiene mayonesa, dos a tres.',
+ 'Recipientes chatos, con fecha, y se recalienta una sola vez.',
+ 'Pernil en sándwich, pan dulce en budín de pan, arroz salteado.',
+ 'Lo que estuvo horas afuera, se tira sin dudar.',
+ 'Tip: separá una porción para el freezer el mismo día.',
+ C_BLOG],
 'frutas-y-verduras-de-estacion-en-diciembre': [
  'Qué comprar en diciembre para las fiestas.',
  'Lo de estación está más rico, más barato y se luce solo.',

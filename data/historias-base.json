@@ -1,6 +1,159 @@
 {
  "notas": [
   {
+   "slug": "experiencias-gastronomicas-en-vacaciones",
+   "cat": "Chef privado",
+   "icono": "🍽️",
+   "titulo": "6 experiencias gastronómicas para tus vacaciones (sin pasarte el día en la cocina)",
+   "bajada": "La casa de la costa, la cabaña en la montaña o la quinta con amigos: ideas para que las comidas de las vacaciones sean parte del descanso y no una tarea más. Qué se puede hacer, para cuántos y cómo se organiza.",
+   "img": "https://www.chefprivado.ar/img/galeria/asado-dc358d73.webp",
+   "img_sq": "https://www.chefprivado.ar/img/galeria/asado-dc358d73.webp",
+   "foto": "Celestia",
+   "url": "https://www.chefprivado.ar/blog/experiencias-gastronomicas-en-vacaciones",
+   "tips": [
+    "Avisá con tiempo. En enero y febrero las fechas en la costa y en la Patagonia se llenan rápido, y conviene saber antes cómo es la cocina de la casa: horno, cantidad de hornallas, parrilla y vajilla para el grupo."
+   ],
+   "datos": [],
+   "secciones": [
+    {
+     "h2": "1. La cena de bienvenida",
+     "texto": "El primer día se llega cansado, con el auto cargado y la heladera vacía."
+    },
+    {
+     "h2": "2. El asado de autor",
+     "texto": "No es reemplazar al asador de la familia, es llevar la parrilla a otro nivel: cortes elegidos con el carnicero del lugar, achuras bien hechas, verduras a las brasas,…"
+    },
+    {
+     "h2": "3. La clase de cocina con los chicos",
+     "texto": "Una tarde de pasta fresca, ñoquis o pizzas, con las manos en la masa."
+    },
+    {
+     "h2": "4. La cena frente al mar (o a la montaña)",
+     "texto": "Un menú degustación de 7 pasos en la galería, al atardecer, con productos de la región: pescados y mariscos en la costa, cordero y truchas en la Patagonia, quesos y…"
+    },
+    {
+     "h2": "5. El brunch largo",
+     "texto": "Para los días de playa que arrancan tarde: huevos como te gusten, panes y budines caseros, frutas de estación, algo salado y un buen café."
+    },
+    {
+     "h2": "6. La semana resuelta",
+     "texto": "Si son muchos días, una o dos jornadas de chef semanal te dejan la heladera con comida casera para varios días: ensaladas, tartas, carnes al horno, guarniciones y…"
+    }
+   ],
+   "voz": [
+    "Seis experiencias gastronómicas para tus vacaciones.",
+    "[warmly] Que las comidas sean parte del descanso, no una tarea más.",
+    "[excited] La cena de bienvenida, el primer día.",
+    "[confidently] Un asado de autor con productos del lugar.",
+    "[cheerfully] Una clase de cocina con los chicos.",
+    "[thoughtfully] La cena frente al mar o a la montaña.",
+    "[warmly] Un brunch largo para los días de playa.",
+    "[warmly] Y la semana resuelta, con la heladera llena.",
+    "[whispers] Un secreto de chef: reservá con tiempo, enero y febrero se llenan.",
+    "[energetic] Todo el detalle está en chefprivado punto ar. Y si querés que lo cocine yo, escribime."
+   ]
+  },
+  {
+   "slug": "comida-en-la-playa-como-conservarla-segura",
+   "cat": "Cocina segura",
+   "icono": "🧼",
+   "titulo": "Comida en la playa: cómo llevarla y conservarla para que no te caiga mal",
+   "bajada": "Sol, arena y 35 grados: el peor escenario para la comida. Cómo armar la conservadora, qué llevar y qué dejar en casa, cuánto tiempo aguanta cada cosa y los errores más comunes.",
+   "img": "https://images.unsplash.com/photo-1575393476573-6cdacd2e8c88?w=1080&h=1920&fit=crop&q=72&auto=format",
+   "img_sq": "https://images.unsplash.com/photo-1575393476573-6cdacd2e8c88?w=800&h=800&fit=crop&q=72&auto=format",
+   "foto": "Emilio Luján",
+   "url": "https://www.chefprivado.ar/blog/comida-en-la-playa-como-conservarla-segura",
+   "tips": [
+    "Congelá la mitad de las botellas de agua y llevalas como hielo: enfrían la conservadora a la mañana y a la tarde tenés agua fresca para tomar."
+   ],
+   "datos": [
+    "La mayonesa industrial es más estable que la casera por su acidez, pero el riesgo está en lo que lleva adentro: el pollo, el huevo o las papas también se calientan. Más en mayonesa casera y salmonela."
+   ],
+   "secciones": [
+    {
+     "h2": "El enemigo es el calor, no el tiempo",
+     "texto": "Las bacterias se multiplican rápido entre los 5 y los 60 °C."
+    },
+    {
+     "h2": "Cómo armar bien la conservadora",
+     "texto": "Enfriala antes: la noche anterior, dejale adentro un par de geles o botellas congeladas."
+    },
+    {
+     "h2": "Qué llevar y qué dejar en casa",
+     "texto": "Frutas enteras, lavadas en casa (uvas, ciruelas, duraznos, mandarinas) · Frutas cortadas que pasan horas sin frío"
+    },
+    {
+     "h2": "Higiene con arena y sin canilla",
+     "texto": "Llevá alcohol en gel o toallitas para las manos antes de comer y de servir a los chicos."
+    },
+    {
+     "h2": "Lo que vuelve a casa",
+     "texto": "Si el hielo de la conservadora ya se derritió y el agua está tibia, lo perecedero que sobró se tira, aunque se vea bien."
+    }
+   ],
+   "voz": [
+    "Comida en la playa sin que te caiga mal.",
+    "[warmly] El enemigo es el calor: con más de treinta y dos grados, una hora fuera del frío.",
+    "[curious] Todo sale frío de la heladera.",
+    "[confidently] Conservadora llena, con hielo abajo y arriba, y a la sombra.",
+    "[playfully] Frutas enteras y tartas, sí. Mayonesa casera y mariscos, no.",
+    "[thoughtfully] Alcohol en gel y recipientes con tapa.",
+    "[warmly] Si el hielo se derritió, lo que sobró se tira.",
+    "[whispers] Un secreto de chef: botellas de agua congeladas como hielo.",
+    "[cheerfully] La nota completa está en chefprivado punto ar barra blog. Guardala para cuando la necesites."
+   ]
+  },
+  {
+   "slug": "que-hacer-con-las-sobras-del-dia-despues",
+   "cat": "Cocina segura",
+   "icono": "🧼",
+   "titulo": "Qué hacer con las sobras del día después (y cuáles conviene tirar)",
+   "bajada": "Después de una gran comida siempre sobra. Cómo guardar bien lo que quedó, cuánto dura cada cosa y 8 ideas para transformar las sobras en platos nuevos, sin riesgos.",
+   "img": "https://images.unsplash.com/photo-1584359246645-de78f6f10850?w=1080&h=1920&fit=crop&q=72&auto=format",
+   "img_sq": "https://images.unsplash.com/photo-1584359246645-de78f6f10850?w=800&h=800&fit=crop&q=72&auto=format",
+   "foto": "Louis Hansel",
+   "url": "https://www.chefprivado.ar/blog/que-hacer-con-las-sobras-del-dia-despues",
+   "tips": [
+    "Pensá las sobras antes de cocinar: calculá bien las cantidades (te dejé una guía en cantidades por persona para Navidad y Año Nuevo) y separá ese mismo día una porción para el freezer. Para que lo recalentado quede rico, mirá cómo regenerar comida."
+   ],
+   "datos": [
+    "Lo que lleva mayonesa (vitel toné, ensalada rusa, huevos rellenos) no se transforma ni se recalienta: se come frío en los días siguientes o se tira."
+   ],
+   "secciones": [
+    {
+     "h2": "Primero: ¿se puede guardar?",
+     "texto": "Solo lo que volvió a la heladera dentro de las 2 horas (o 1 hora si hacía más de 32 °C)."
+    },
+    {
+     "h2": "Cuánto dura cada cosa en la heladera",
+     "texto": "Carnes asadas, pollo, pavo, cerdo · 3 a 4 días"
+    },
+    {
+     "h2": "Cómo guardarlas bien",
+     "texto": "Recipientes chatos y chicos: enfrían rápido y sacás solo lo que vas a comer."
+    },
+    {
+     "h2": "8 ideas para transformarlas",
+     "texto": "Pernil, lechón o matambre → sándwiches en pan de campo con salsa criolla, o tacos con cebolla morada encurtida."
+    },
+    {
+     "h2": "Lo que conviene tirar sin dudar",
+     "texto": "Lo que estuvo más de 2 horas fuera de la heladera."
+    }
+   ],
+   "voz": [
+    "Qué hacer con las sobras del día después.",
+    "[warmly] Bien guardadas, resuelven dos o tres comidas.",
+    "[curious] Solo se guarda lo que volvió a la heladera en dos horas.",
+    "[confidently] Carnes, tres a cuatro días. Lo que tiene mayonesa, dos a tres.",
+    "[playfully] Recipientes chatos, con fecha, y se recalienta una sola vez.",
+    "[thoughtfully] Pernil en sándwich, pan dulce en budín de pan, arroz salteado.",
+    "[warmly] Lo que estuvo horas afuera, se tira sin dudar.",
+    "[whispers] Un secreto de chef: separá una porción para el freezer el mismo día.",
+    "[cheerfully] La nota completa está en chefprivado punto ar barra blog. Guardala para cuando la necesites."
+   ]
+  },
+  {
    "slug": "como-poner-la-mesa-de-navidad-segun-protocolo",
    "cat": "El arte de la mesa",
    "icono": "🕯️",

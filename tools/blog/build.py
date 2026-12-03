@@ -486,7 +486,9 @@ def articulo(a):
     h += ('<section class="cp-ctab"><div><h3>' + bi('¿Querés que lo cocine en tu casa?', 'Want me to cook it at your home?') + '</h3><p>' +
           bi('Menús de 3 o 7 pasos, terminados en tu casa y con servicio completo en CABA y GBA.', '3- or 7-course menus, finished at your home with full service in Buenos Aires.') +
           '</p><a class="cp-btn" href="/">' + bi('Reservar una experiencia →', 'Book an experience →') + '</a></div></section>')
-    if 'pexels.com' in a['img']:
+    if a['img'].startswith('/'):
+        h += f'<p class="cp-cred">{bi("Foto", "Photo")}: Celestia · Daro Castello</p>'
+    elif 'pexels.com' in a['img']:
         h += f'<p class="cp-cred">{bi("Foto de referencia", "Reference photo")}: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></p>'
     else:
         h += f'<p class="cp-cred">{bi("Foto de referencia", "Reference photo")}: {a["foto"]} · <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>'
