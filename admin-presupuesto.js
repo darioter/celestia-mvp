@@ -160,7 +160,7 @@
       r.noIncluye = [f.ingEst !== false ? 'Diferencia de ingredientes: el estimado se ajusta al menú y se cobra al costo, con ticket' : 'Ingredientes (al costo, con ticket)', 'Honorarios de nutricionista', 'Viáticos: según la ubicación, se definen después', 'Envases y recipientes para freezer', 'IVA (los precios son sin IVA)'];
       r.cond = 'Las jornadas se coordinan con al menos 48 horas de anticipación. El menú se cierra antes de cada jornada; cambios de fecha con 24 horas de aviso.';
     } else if (f.servicio === 'mise') {
-      var jm = parseFloat(f.mjor) || 1, hs = jm * 8, honm = Math.round(hs * MP_HORA);
+      var jm = parseFloat(f.mjor) || 1, hs = jm * 8, honm = Math.round(hs * MP_HORA * (MP_MULT[f.spp] || 1) / 1000) * 1000;
       var items = (f.mitems || []).filter(function (k) { return MISE[k]; });
       r.titulo = 'Mise en place'; r.formato = (jm === 0.5 ? 'Media jornada' : jm + (jm > 1 ? ' jornadas' : ' jornada')) + ' · ~' + hs + ' hs'; r.personas = PP_TXT[f.spp];
       r.items.push(['Mise en place en tu cocina · ~' + hs + ' hs de trabajo', honm]);

@@ -5369,7 +5369,8 @@ function miseCalc(jor) {
   const rinde = mpState.mItems.filter(k => MISE[k].r).map(k => { const h = util * MISE[k].h / suma; return [MISE[k].t, Math.max(1, Math.round(h * MISE[k].r)), MISE[k].u]; });
   const d = util / (suma * (MISE_PP[mpState.pp] || 1));
   const dMin = Math.max(1, Math.floor(d)), dMax = Math.max(dMin + 1, Math.round(d + 0.5));
-  const precio = Math.round(horas * MP_HORA) + (mpState.mCompras === 'chef' ? MISE_COMPRAS * Math.ceil(j) : 0);
+  // Honorario por hora × personas (más gente = más volumen para lavar, cortar y porcionar), igual escala que chef semanal
+  const precio = Math.round(horas * MP_HORA * (MP_MULT[mpState.pp] || 1) / 1000) * 1000 + (mpState.mCompras === 'chef' ? MISE_COMPRAS * Math.ceil(j) : 0);
   return { jor: j, horas, rinde, dMin, dMax, precio, jornadas: Math.max(1, Math.ceil(j)) };
 }
 function mpHonorarioActual() {
