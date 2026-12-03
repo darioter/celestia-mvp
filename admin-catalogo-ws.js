@@ -163,10 +163,10 @@
       g.fillStyle = '#E8C96B'; g.font = '400 34px "DM Serif Display", Georgia, serif'; g.textBaseline = 'middle'; g.fillText('Celestia', 76, 77);
       g.fillStyle = 'rgba(250,246,239,.8)'; g.font = '500 17px "DM Sans", sans-serif'; g.fillText('CHEF PRIVADO', 218, 79);
       // textos: se miden primero para centrarlos entre la foto y el pie
-      var X = 72, MW = W - 144, top = FH + 20, bottom = H - 130;
+      var adapta = /Experiencias|Cajas|Chef semanal/i.test(x.col), X = 72, MW = W - 144, top = FH + 20, bottom = H - 130 - (adapta ? 52 : 0);
       g.font = '400 60px "DM Serif Display", Georgia, serif'; var tl = lineas(g, x.nombre, MW).slice(0, 2);
       g.font = '400 27px "DM Sans", sans-serif';
-      var desc = String(x.desc).replace(/^(Desde \$[\d.]+|A consultar)[^\n]*\n/, ''), ls = lineas(g, desc, MW);
+      var desc = String(x.desc).replace(/^(Desde \$[\d.]+|A consultar)[^\n]*\n/, ''); if (adapta) desc = desc.split('\n').filter(function (l) { return !/^El menú (lo armamos|se puede adaptar)/.test(l); }).join('\n'); var ls = lineas(g, desc, MW);
       var fijo = 44 + tl.length * 66 + 64, maxL = Math.max(2, Math.floor((bottom - top - fijo) / 38));
       if (ls.length > maxL) { ls = ls.slice(0, maxL); ls[maxL - 1] = ls[maxL - 1].replace(/\s+\S*$/, '') + '…'; }
       var alto = fijo + ls.length * 38, y = top + Math.max(0, (bottom - top - alto) / 2) + 22; g.textBaseline = 'alphabetic';
@@ -176,6 +176,7 @@
       y += 2; g.fillStyle = '#E8C96B'; g.font = '600 44px "DM Sans", sans-serif'; g.fillText(precioTxt(x), X, y); y += 56;
       g.fillStyle = 'rgba(250,246,239,.82)'; g.font = '400 27px "DM Sans", sans-serif';
       ls.forEach(function (l) { if (l) g.fillText(l, X, y); y += 38; });
+      if (adapta) { g.fillStyle = '#E8C96B'; g.font = 'italic 500 25px "DM Sans", sans-serif'; g.fillText('✎ El menú se adapta a tus gustos y preferencias', X, H - 128); }
       // pie
       g.fillStyle = 'rgba(232,201,107,.35)'; g.fillRect(X, H - 104, MW, 2);
       g.fillStyle = '#FAF6EF'; g.font = '600 28px "DM Sans", sans-serif'; g.fillText('chefprivado.ar', X, H - 54);
