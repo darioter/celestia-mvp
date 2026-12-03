@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/priv-files.js?v=1"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -417,10 +418,7 @@ async function enviarSolicitud() {
     if (avatarFile) {
       const ext = avatarFile.name.split('.').pop().toLowerCase();
       const { data: upData } = await supa.storage.from('avatares').upload(`chefs/${uid}/avatar.${ext}`, avatarFile, {upsert:true, contentType:avatarFile.type});
-      if (upData) {
-        const { data: urlData } = supa.storage.from('avatares').getPublicUrl(`chefs/${uid}/avatar.${ext}`);
-        avatarUrl = urlData.publicUrl;
-      }
+      if (upData) avatarUrl = `avatares:chefs/${uid}/avatar.${ext}`;
     }
 
     // Subir CV

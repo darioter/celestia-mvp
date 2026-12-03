@@ -6,6 +6,7 @@
 <title>Celestia · Mi perfil</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/priv-files.js?v=1"></script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 :root {
@@ -659,8 +660,15 @@ async function doRegister() {
   document.getElementById('reg-error').textContent = '';
   if (!nombre || !email || !pwd) { document.getElementById('reg-error').textContent = 'Completá todos los campos'; return; }
   if (pwd.length < 6) { document.getElementById('reg-error').textContent = 'La contraseña debe tener al menos 6 caracteres'; return; }
-  const { data, error } = await supa.auth.signUp({ email, password: pwd });
+  const { data, error } = await supa.auth.signUp({ email, password: pwd, options: { data: { full_name: nombre }, emailRedirectTo: location.origin + '/clientes' } });
   if (error) { document.getElementById('reg-error').textContent = error.message; return; }
+  if (!data.session) {
+    // Confirmación por mail obligatoria
+    const re = document.getElementById('reg-error');
+    re.style.color = '#5DBF87';
+    re.innerHTML = '✉ Te mandamos un link de confirmación a <b>' + email + '</b>. Abrilo para activar la cuenta y después iniciá sesión.';
+    return;
+  }
   currentUser = data.user;
   // Crear perfil inicial
   await supa.from('clientes').insert([{ id: currentUser.id, nombre, email }]);
@@ -988,11 +996,9 @@ async function subirAvatar(input) {
   const ext = file.name.split('.').pop().toLowerCase();
   const path = `${currentUser.id}/avatar.${ext}`;
   // Delete existing first to avoid conflicts
-  await supa.storage.from('avatares').remove([path]);
-  const { data: upData, error: upError } = await supa.storage.from('avatares').upload(path, file, { contentType: file.type });
+  const { data: upData, error: upError } = await supa.storage.from('avatares').upload(path, file, { contentType: file.type, upsert: true });
   if (upError) { showToast('Error: ' + upError.message); console.error(upError); return; }
-  const { data: urlData } = supa.storage.from('avatares').getPublicUrl(path);
-  const avatarUrl = urlData.publicUrl + '?t=' + Date.now();
+  const avatarUrl = 'avatares:' + path + '?t=' + Date.now();
   const { error: dbError } = await supa.from('clientes').update({ avatar_url: avatarUrl }).eq('email', currentUser.email);
   if (dbError) { showToast('Error guardando URL: ' + dbError.message); return; }
   const el = document.getElementById('avatar-display');

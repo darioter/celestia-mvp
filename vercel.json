@@ -170,7 +170,10 @@
       "source": "/ARCHIVOS SEGURIDAD/:path*",
       "destination": "/",
       "permanent": false
-    }
+    },
+    { "source": "/clientes/index-cliente.html", "destination": "/clientes", "permanent": true },
+    { "source": "/chef/index-chef.html", "destination": "/chef", "permanent": true },
+    { "source": "/chef-registro/chefregistroindex.html", "destination": "/chef-registro", "permanent": true }
   ],
   "rewrites": [
     {

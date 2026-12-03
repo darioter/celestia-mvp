@@ -3737,7 +3737,7 @@ async function registrarseYContinuar() {
   const pass = document.getElementById('auth-pass-reg').value;
   btn.textContent = 'Creando cuenta...'; btn.disabled = true;
   errEl.style.display = 'none';
-  const { data, error } = await supa.auth.signUp({ email, password: pass, options: { data: { full_name: nombre } } });
+  const { data, error } = await supa.auth.signUp({ email, password: pass, options: { data: { full_name: nombre }, emailRedirectTo: location.origin + '/' } });
   if (error) {
     errEl.textContent = error.message.includes('already') ? t('err_email_registrado') : error.message;
     errEl.style.display = 'block';
@@ -3749,6 +3749,15 @@ async function registrarseYContinuar() {
     errEl.textContent = 'Error al crear la cuenta. Intentá de nuevo.';
     errEl.style.display = 'block';
     btn.textContent = 'Crear cuenta y continuar →'; btn.disabled = false;
+    return;
+  }
+  if (!data.session) {
+    // Confirmación por mail obligatoria: la cuenta queda activa cuando abre el link
+    errEl.innerHTML = (LANG === 'en'
+      ? '✉ We sent a confirmation link to <b>' + email + '</b>. Open it to activate your account, then sign in.'
+      : '✉ Te mandamos un link de confirmación a <b>' + email + '</b>. Abrilo para activar la cuenta y después iniciá sesión.');
+    errEl.style.cssText += ';display:block;color:#5DBF87;';
+    btn.textContent = LANG === 'en' ? 'Check your email' : 'Revisá tu mail'; btn.disabled = true;
     return;
   }
   const token = data.session?.access_token || SUPA_KEY;
