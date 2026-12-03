@@ -3997,7 +3997,7 @@ async function cargarFechasBloqueadas() {
   const headers = { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY };
   try {
     const [resReservas, resBloqueos] = await Promise.all([
-      fetch(SUPA_URL + '/rest/v1/reservas?select=fecha,turno,estado&estado=in.(reservada,confirmada,ofrecida,aceptada)', { headers }).then(r => r.json()),
+      fetch(SUPA_URL + '/rest/v1/reservas_publicas?select=fecha,turno,estado', { headers }).then(r => r.json()),
       fetch(SUPA_URL + '/rest/v1/bloqueos?select=fecha', { headers }).then(r => r.json())
     ]);
     fechasBloqueadas = {};
@@ -6022,9 +6022,9 @@ async function verificarCuponDisponible() {
     if (!email) { state.cuponAplicado = null; return; }
     const hoy = new Date().toISOString().slice(0, 10);
     const headers = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
-    const resReservas = await fetch(SUPA_URL + '/rest/v1/reservas?email=eq.' + encodeURIComponent(email) + '&select=id&limit=1', { headers });
-    const reservasPrevias = await resReservas.json();
-    if (Array.isArray(reservasPrevias) && reservasPrevias.length > 0) { state.cuponAplicado = null; return; }
+    const resReservas = await fetch(SUPA_URL + '/rest/v1/rpc/tiene_reservas', { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
+    const yaReservo = await resReservas.json();
+    if (yaReservo !== false) { state.cuponAplicado = null; return; }
     const resCupon = await fetch(SUPA_URL + '/rest/v1/cupones_descuento?auto_primera_compra=eq.true&activo=eq.true&select=*&order=created_at.desc&limit=1', { headers });
     const cupones = await resCupon.json();
     if (!Array.isArray(cupones) || cupones.length === 0) { state.cuponAplicado = null; return; }

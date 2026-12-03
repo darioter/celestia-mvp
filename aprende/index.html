@@ -515,7 +515,7 @@ var minD=new Date();minD.setHours(0,0,0,0);minD.setDate(minD.getDate()+2);
 async function cargar(){
   var h={apikey:S.key,Authorization:'Bearer '+S.key};
   try{
-    var r=await Promise.all([fetch(S.url+'/rest/v1/reservas?select=fecha,turno,estado&estado=in.(reservada,confirmada,ofrecida,aceptada)',{headers:h}).then(function(x){return x.json();}),
+    var r=await Promise.all([fetch(S.url+'/rest/v1/reservas_publicas?select=fecha,turno,estado',{headers:h}).then(function(x){return x.json();}),
       fetch(S.url+'/rest/v1/bloqueos?select=fecha',{headers:h}).then(function(x){return x.json();})]);
     ocupados={};bloq={};
     (Array.isArray(r[0])?r[0]:[]).forEach(function(x){if(x.fecha)ocupados[x.fecha.slice(0,10)]=1;});

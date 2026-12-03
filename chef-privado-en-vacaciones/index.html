@@ -518,7 +518,7 @@ document.addEventListener('click',function(e){
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener');}
 });
 var hd={apikey:SK,Authorization:'Bearer '+SK};
-Promise.all([fetch(SU+'/rest/v1/reservas?select=fecha,estado&estado=in.(reservada,confirmada,ofrecida,aceptada)&fecha=gte.'+anio+'-01-01&fecha=lte.'+anio+'-02-28',{headers:hd}).then(function(r){return r.ok?r.json():[];}),
+Promise.all([fetch(SU+'/rest/v1/reservas_publicas?select=fecha,estado&fecha=gte.'+anio+'-01-01&fecha=lte.'+anio+'-02-28',{headers:hd}).then(function(r){return r.ok?r.json():[];}),
              fetch(SU+'/rest/v1/bloqueos?select=fecha&fecha=gte.'+anio+'-01-01&fecha=lte.'+anio+'-02-28',{headers:hd}).then(function(r){return r.ok?r.json():[];})])
  .then(function(x){x[0].concat(x[1]).forEach(function(r){var k=(r.fecha||'').slice(0,10);if(k)OC[k]=1;});pintar();}).catch(function(){pintar();});
 pintar();

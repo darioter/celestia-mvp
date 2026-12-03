@@ -32,7 +32,7 @@ async function fechasLibres(anonKey) {
   try {
     const h = { apikey: anonKey, Authorization: 'Bearer ' + anonKey };
     const [res, blo] = await Promise.all([
-      fetch(SUPA_URL + '/rest/v1/reservas?select=fecha,turno,estado&estado=in.(reservada,confirmada,ofrecida,aceptada)', { headers: h }).then(r => r.json()),
+      fetch(SUPA_URL + '/rest/v1/reservas_publicas?select=fecha,turno,estado', { headers: h }).then(r => r.json()),
       fetch(SUPA_URL + '/rest/v1/bloqueos?select=fecha', { headers: h }).then(r => r.json())
     ]);
     const ocup = {}; (Array.isArray(res) ? res : []).forEach(r => { const k = (r.fecha || '').slice(0, 10); if (k) (ocup[k] = ocup[k] || []).push(r.turno || 'dia'); });
