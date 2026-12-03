@@ -200,3 +200,14 @@ create policy "docs chefs propios" on storage.objects for all to authenticated
     or ((storage.foldername(name))[1] = 'facturas' and exists (select 1 from public.reservas r where r.id::text = (storage.foldername(name))[2] and r.chef_id = auth.uid()))));
 create policy "docs chefs admin" on storage.objects for all to authenticated
   using (bucket_id = 'docs-chefs' and public.es_admin()) with check (bucket_id = 'docs-chefs' and public.es_admin());
+
+-- ───────── 2026-12-03 (2): todo privado ─────────
+-- Fotos de perfil: el bucket "avatares" pasa a privado; en la base se guarda "avatares:<ruta>"
+-- y /priv-files.js arma links firmados. Los DNI/CV/títulos originales se borraron del bucket público
+-- (copias en "docs-chefs", privado). "casos-exito" queda público: son las fotos de la web.
+update public.chefs set foto_url = 'avatares:' || split_part(split_part(foto_url, '/storage/v1/object/public/avatares/', 2), '?', 1)
+  where foto_url like '%/storage/v1/object/public/avatares/%';
+update public.clientes set avatar_url = 'avatares:' || split_part(split_part(avatar_url, '/storage/v1/object/public/avatares/', 2), '?', 1)
+  where avatar_url like '%/storage/v1/object/public/avatares/%';
+update storage.buckets set public = false where id = 'avatares';
+-- Auth: "Confirm email" activado en el panel (Sign In / Providers).
