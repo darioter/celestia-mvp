@@ -19,13 +19,15 @@
     var home = res[0], cj = res[1], bj = res[2];
     var d3 = num(txtDe(home, /cel-desde" data-m="1">([^<]+)</)) || 480000, d7 = num(txtDe(home, /cel-desde" data-m="2">([^<]+)</)) || 720000;
     var L = [];
-    function add(col, id, nombre, precio, desde, desc, link, img, fondo) { L.push({ col: col, id: id, nombre: nombre, precio: precio, desde: !!desde, desc: desc, link: SITE + link, img: img, fondo: fondo || '' }); }
+    function add(col, id, nombre, precio, desde, desc, link, img, fondo) { L.push({ col: col, id: id, nombre: nombre, precio: precio, desde: !!desde, desc: desc, link: SITE + link, img: img, fondo: fondo || '', unidad: '', cond: [] }); return L[L.length - 1]; }
+    // unidad = a qué corresponde el precio; cond = condiciones que van en la placa (mínimos, qué no incluye)
+    function cnd(it, unidad, cond) { if (it) { it.unidad = unidad || ''; it.cond = cond || []; } }
 
     /* Experiencias en casa */
-    add('Experiencias en casa', 'exp-3-pasos', 'Experiencia de 3 pasos en casa', d3, 1,
-      'Desde ' + $f(d3) + ' para 2 personas, todo incluido.\nEntrada, principal y postre cocinados en tu casa con presentación de restaurante. Compras, cocina y emplatado incluidos: llevamos y retiramos los platos. Armar la mesa y servir bebidas es un adicional. De 2 a 12 personas, en CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.\nReservar no tiene costo: la fecha se confirma con la seña.', '/?reservar=3', U('/img/svc-3pasos.webp'));
-    add('Experiencias en casa', 'exp-7-pasos', 'Degustación de 7 pasos en casa', d7, 1,
-      'Desde ' + $f(d7) + ' para 2 personas, todo incluido.\nUn menú degustación completo, del bocado de bienvenida al postre: técnica, producto y emoción. Ideal para aniversarios y fechas especiales. CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.', '/?reservar=7', U('/img/svc-7pasos.webp'));
+    cnd(add('Experiencias en casa', 'exp-3-pasos', 'Experiencia de 3 pasos en casa', d3, 1,
+      'Desde ' + $f(d3) + ' para 2 personas, todo incluido.\nEntrada, principal y postre cocinados en tu casa con presentación de restaurante. Compras, cocina y emplatado incluidos: llevamos y retiramos los platos. Armar la mesa y servir bebidas es un adicional. De 2 a 12 personas, en CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.\nReservar no tiene costo: la fecha se confirma con la seña.', '/?reservar=3', U('/img/svc-3pasos.webp')), 'para 2 personas', ['De 2 a 12 personas', 'Ingredientes incluidos', 'No incluye IVA']);
+    cnd(add('Experiencias en casa', 'exp-7-pasos', 'Degustación de 7 pasos en casa', d7, 1,
+      'Desde ' + $f(d7) + ' para 2 personas, todo incluido.\nUn menú degustación completo, del bocado de bienvenida al postre: técnica, producto y emoción. Ideal para aniversarios y fechas especiales. CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.', '/?reservar=7', U('/img/svc-7pasos.webp')), 'para 2 personas', ['De 2 a 12 personas', 'Ingredientes incluidos', 'No incluye IVA']);
     /* Chef semanal */
     add('Chef semanal', 'chef-semanal', 'Chef semanal', 480000, 1,
       'Desde $480.000 por jornada.\nCocino en tu casa unas 6–7 hs: entre 10 y 12 preparaciones y comida para unos 4 días, refrigerada y congelada. Ordeno y limpio antes de irme. Ingredientes y viáticos aparte.', '/?reservar=semanal', U('/img/svc-viandas.webp'));
@@ -51,9 +53,17 @@
       var oc = (c.ocasiones || []).map(function (k) { return OC[k] && OC[k].nombre; }).filter(Boolean);
       var menu = (c.menu || []).filter(function (m) { return m[0] !== 'Incluye'; }).map(function (m) { return m[0] + ': ' + m[1]; }).join('\n');
       var desde = c.tipo === 'pp' ? 'Desde ' + $f(c.pp) + ' por persona.' : (opts.length > 1 ? 'Desde ' + $f(min) + '.' : $f(min) + '.');
-      add('Cajas para ocasiones', 'caja-' + c.id, c.nombre, c.tipo === 'pp' ? c.pp : min, opts.length > 1 || c.tipo === 'pp',
+      var itC = add('Cajas para ocasiones', 'caja-' + c.id, c.nombre, c.tipo === 'pp' ? c.pp : min, opts.length > 1 || c.tipo === 'pp',
         desde + ' ' + lead + '\n\n' + menu + '\n\nOpciones: ' + opts.map(function (o) { return o.label + ' ' + $f(o.precio); }).join(' · ') + (oc.length ? '\nPara: ' + oc.join(', ') + '.' : '') + notaFiestas + '\nEl menú se puede adaptar a tus gustos, alergias o restricciones.\nSe reserva con el 50%; el resto al recibir.',
         '/cajas' + (c.ocasiones && c.ocasiones.length === 1 ? '?ocasion=' + c.ocasiones[0] : ''), U(c.img, 1080, 1080));
+      var ps = opts.map(function (o) { return o.personas || parseInt(o.label, 10) || 0; }).filter(Boolean), pMin = ps.length ? Math.min.apply(null, ps) : 0, pMax = ps.length ? Math.max.apply(null, ps) : 0;
+      var cc = [];
+      if (c.tipo === 'pp') cc.push('Mínimo ' + (pMin || '') + ' personas' + (soloFiestas ? ' (hasta ' + pmax + ')' : ''));
+      else if (pMin && pMax && pMin !== pMax) cc.push('De ' + pMin + ' a ' + pMax + ' personas');
+      else if (pMin) cc.push('Para ' + pMin + ' personas');
+      if (!soloFiestas && conMin.length && c.tipo === 'pp') cc.push('Navidad y Año Nuevo: de ' + MINO[conMin[0]] + ' a ' + (MAXO[conMin[0]] || '') + ' personas');
+      cc.push('No incluye IVA');
+      cnd(itC, c.tipo === 'pp' ? 'por persona' : (opts.length > 1 && pMin ? 'para ' + pMin + ' personas' : ''), cc);
     });
     MERC.filter(function (m) { return !m.cat; }).forEach(function (m) {
       add('Mercadito', 'merc-' + m.id, m.nombre, m.precio, 0, $f(m.precio) + ' · ' + m.det + '.\nPlato del mercadito Celestia: llega listo para regenerar. Se pide solo o junto con una caja.', '/cajas#mercadito', U(m.img, 1080, 1080));
@@ -70,20 +80,33 @@
     add('Corporativos', 'corporativos', 'Eventos y cenas corporativas', null, 0,
       'A consultar: propuesta a medida.\nTeam buildings, cierres de año, cenas con clientes y grupos de más de 12 personas. Nos juntamos, conocemos el espacio y armamos la propuesta con staff y tiempos.', '/?consulta=corporativo', U('/img/svc-corporativos.webp'));
     add('Aprendé', 'curso-6-clases', 'Curso de cocina: 6 clases en tu casa', 180000, 1,
-      'Desde $180.000 por clase (3 hs) + viáticos e ingredientes. Pack de 6 clases con 10% de descuento.\nYo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo. Después de la clase 6, cocinás vos.', '/aprende', U('photo-1492739159057-7d1896b3c63f', 1080, 1080));
-    add('Aprendé', 'clase-pro', 'Clase Pro de 3 hs', 180000, 0,
-      '$180.000 + viáticos e ingredientes según el plato.\nClases puntuales para seguir aprendiendo después del curso, coordinadas por WhatsApp.', '/aprende', U('photo-1492739159057-7d1896b3c63f', 1080, 1080));
+      'Desde $180.000 por clase (3 hs) + viáticos e ingredientes. Pack de 6 clases con 10% de descuento.\nYo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo. Después de la clase 6, cocinás vos.', '/aprende', U('/img/galeria/pasta-fresca-c01621dd.webp'));
+    add('Aprendé', 'clase-pro', 'Clase Pro de 3 hs', 240000, 0,
+      '$240.000 + viáticos e ingredientes según el plato.\nClases puntuales para seguir aprendiendo después del curso, coordinadas por WhatsApp.', '/aprende', U('/img/galeria/pasta-fresca-c01621dd.webp'));
     add('Management', 'mg-diagnostico', 'Diagnóstico para tu negocio gastronómico', null, 0,
-      'A medida: armá tu presupuesto en la web.\nConsultoría para restaurantes, cafés y emprendimientos: concepto, carta, costos, espacio, equipo y lanzamiento. De la idea al crecimiento.', '/management#diagnostico', U('/img/management/hero.webp'));
+      'A medida: armá tu presupuesto en la web.\nConsultoría para restaurantes, cafés y emprendimientos: concepto, carta, costos, espacio, equipo y lanzamiento. De la idea al crecimiento.', '/management#diagnostico', U('/img/management/daro-h-sm.webp'));
     add('Management', 'mg-curso-emprendimiento', 'Curso: Claves para armar tu emprendimiento', 49000, 0,
-      '$49.000 · pago único, acceso permanente.\nTodo lo que necesitás saber antes de abrir: local, equipamiento, proveedores, equipo y un plan de negocio concreto.', '/management#cursos', U('/img/management/hero.webp'));
+      '$49.000 · pago único, acceso permanente.\nTodo lo que necesitás saber antes de abrir: local, equipamiento, proveedores, equipo y un plan de negocio concreto.', '/management#cursos', U('/img/management/daro-h-sm.webp'));
     add('Management', 'mg-curso-marketing', 'Curso: Marketing gastronómico y redes', 69000, 0,
-      '$69.000 · pago único, acceso permanente.\nPosicioná tu negocio, construí una marca con identidad y conseguí clientes reales con estrategias para el mercado argentino.', '/management#cursos', U('/img/management/hero.webp'));
+      '$69.000 · pago único, acceso permanente.\nPosicioná tu negocio, construí una marca con identidad y conseguí clientes reales con estrategias para el mercado argentino.', '/management#cursos', U('/img/management/daro-h-sm.webp'));
     add('Management', 'mg-curso-administracion', 'Curso: Administración de negocios gastronómicos', 79000, 0,
-      '$79.000 · pago único, acceso permanente.\nCostos, food cost, prime cost, auditoría interna, sistemas de gestión y rentabilidad por plato.', '/management#cursos', U('/img/management/hero.webp'));
+      '$79.000 · pago único, acceso permanente.\nCostos, food cost, prime cost, auditoría interna, sistemas de gestión y rentabilidad por plato.', '/management#cursos', U('/img/management/daro-h-sm.webp'));
     add('Management', 'mg-guia-costeo', 'Guía de costeo y food cost (PDF + Excel)', 9900, 0,
-      '$9.900 · descarga inmediata.\nLa herramienta práctica para costear cada plato y fijar precios con criterio.', '/management/guia', U('/img/management/hero.webp'));
+      '$9.900 · descarga inmediata.\nLa herramienta práctica para costear cada plato y fijar precios con criterio.', '/management/guia', U('/img/management/daro-h-sm.webp'));
     ITEMS = L;
+    var pj = num(txtDe(home, /const MP_PJ = \{ basico: (\d+)/)) || 480000, mh = num(txtDe(home, /const MP_HORA = (\d+)/)) || 45000;
+    var mm = home.match(/const MP_MULT = \{ '1-2': ([\d.]+), '3-4': ([\d.]+), '5-6': ([\d.]+) \}/), m34 = mm ? +mm[2] : 1.15, m56 = mm ? +mm[3] : 1.35;
+    var r1k = function (n) { return Math.round(n / 1000) * 1000; };
+    L.forEach(function (x) {
+      if (x.id === 'chef-semanal') cnd(x, 'por jornada · 1 a 2 personas', ['3 a 4 personas ' + $f(r1k(pj * m34)) + ' · 5 a 6 personas ' + $f(r1k(pj * m56)), 'Ingredientes, compras y viáticos aparte', 'No incluye IVA']);
+      else if (x.id === 'mise-en-place') cnd(x, 'media jornada (4 hs) · 1 a 2 personas', ['Jornada de 8 hs ' + $f(mh * 8) + ' · sube con más personas', 'Solo lavado, corte y porcionado', 'Ingredientes, compras y viáticos aparte · No incluye IVA']);
+      else if (x.col === 'Mercadito') cnd(x, '', ['Se pide solo o junto con una caja', 'No incluye IVA']);
+      else if (x.col === 'Bebidas') cnd(x, '', ['Llega fría con tu pedido', 'Alcohol solo para mayores de 18', 'No incluye IVA']);
+      else if (x.id === 'corporativos') cnd(x, '', ['Grupos de más de 12 personas', 'Propuesta a medida']);
+      else if (x.id === 'curso-6-clases') cnd(x, 'por clase · 1 persona', ['2 personas $220.000 · 3: $260.000 · 4: $300.000', 'Viáticos e ingredientes aparte · No incluye IVA']);
+      else if (x.id === 'clase-pro') cnd(x, 'por clase', ['Viáticos e ingredientes aparte', 'No incluye IVA']);
+      else if (x.col === 'Management' && !x.cond.length) cnd(x, '', x.precio == null ? ['Presupuesto a medida'] : ['No incluye IVA']);
+    });
     COLS = []; L.forEach(function (x) { if (COLS.indexOf(x.col) < 0) COLS.push(x.col); });
   }
 
@@ -138,7 +161,7 @@
     return out;
   }
   function msgCliente(x) {
-    return '*' + x.nombre + '*\n' + precioTxt(x) + '\n\n' + x.desc + '\n\n👉 ' + x.link + '\n\nCualquier duda, escribime. ¡Abrazo!\nDaro · Celestia Chef Privado';
+    return '*' + x.nombre + '*\n' + precioTxt(x) + (x.unidad ? ' ' + x.unidad : '') + '\n\n' + x.desc + (x.cond && x.cond.length ? '\n\n' + x.cond.map(function (c) { return '• ' + c; }).join('\n') : '') + '\n\n👉 ' + x.link + '\n\nCualquier duda, escribime. ¡Abrazo!\nDaro · Celestia Chef Privado';
   }
   async function placa(x) {
     toast('Armando la placa…');
@@ -166,16 +189,19 @@
       var adapta = /Experiencias|Cajas|Chef semanal/i.test(x.col), X = 72, MW = W - 144, top = FH + 20, bottom = H - 130 - (adapta ? 52 : 0);
       g.font = '400 60px "DM Serif Display", Georgia, serif'; var tl = lineas(g, x.nombre, MW).slice(0, 2);
       g.font = '400 27px "DM Sans", sans-serif';
-      var desc = String(x.desc).replace(/^(Desde \$[\d.]+|A consultar)[^\n]*\n/, ''); if (adapta) desc = desc.split('\n').filter(function (l) { return !/^El menú (lo armamos|se puede adaptar)/.test(l); }).join('\n'); var ls = lineas(g, desc, MW);
-      var fijo = 44 + tl.length * 66 + 64, maxL = Math.max(2, Math.floor((bottom - top - fijo) / 38));
+      var desc = String(x.desc).replace(/^(Desde \$[\d.]+|\$[\d.]+ ·|A consultar)[^.\n]*\.?[ \t]*/, '').replace(/^\s+/, ''); if (adapta) desc = desc.split('\n').filter(function (l) { return !/^El menú (lo armamos|se puede adaptar)/.test(l); }).join('\n'); var ls = lineas(g, desc, MW);
+      var conds = x.cond || [], fijo = 44 + tl.length * 66 + 64 + (conds.length ? 14 + conds.length * 34 : 0), maxL = Math.max(2, Math.floor((bottom - top - fijo) / 38));
       if (ls.length > maxL) { ls = ls.slice(0, maxL); ls[maxL - 1] = ls[maxL - 1].replace(/\s+\S*$/, '') + '…'; }
       var alto = fijo + ls.length * 38, y = top + Math.max(0, (bottom - top - alto) / 2) + 22; g.textBaseline = 'alphabetic';
       g.fillStyle = '#E8C96B'; g.font = '600 22px "DM Sans", sans-serif'; g.fillText(String(x.col).toUpperCase(), X, y); y += 72;
       g.fillStyle = '#FAF6EF'; g.font = '400 60px "DM Serif Display", Georgia, serif';
       tl.forEach(function (l) { g.fillText(l, X, y); y += 66; });
-      y += 2; g.fillStyle = '#E8C96B'; g.font = '600 44px "DM Sans", sans-serif'; g.fillText(precioTxt(x), X, y); y += 56;
+      y += 2; g.fillStyle = '#E8C96B'; g.font = '600 44px "DM Sans", sans-serif'; var pt = precioTxt(x); g.fillText(pt, X, y);
+      if (x.unidad) { var pw = g.measureText(pt).width; g.fillStyle = 'rgba(250,246,239,.75)'; g.font = '500 26px "DM Sans", sans-serif'; g.fillText(x.unidad, X + pw + 14, y); }
+      y += 56;
       g.fillStyle = 'rgba(250,246,239,.82)'; g.font = '400 27px "DM Sans", sans-serif';
       ls.forEach(function (l) { if (l) g.fillText(l, X, y); y += 38; });
+      if (conds.length) { y += 10; g.font = '600 23px "DM Sans", sans-serif'; conds.forEach(function (cnd) { g.fillStyle = '#E8C96B'; g.fillText('•', X, y); g.fillStyle = 'rgba(250,246,239,.9)'; g.fillText(cnd, X + 22, y); y += 34; }); }
       if (adapta) { g.fillStyle = '#E8C96B'; g.font = 'italic 500 25px "DM Sans", sans-serif'; g.fillText('✎ El menú se adapta a tus gustos y preferencias', X, H - 128); }
       // pie
       g.fillStyle = 'rgba(232,201,107,.35)'; g.fillRect(X, H - 104, MW, 2);
