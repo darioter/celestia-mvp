@@ -93,7 +93,7 @@
           var i = ITEMS.indexOf(x);
           return '<div class="cws-it"><div class="cws-im' + (x.fondo ? ' ct' : '') + '" style="background-image:url(\'' + esc(x.img) + '\')"></div><div class="cws-b">' +
             '<b>' + esc(x.nombre) + '</b><span class="cws-p">' + precioTxt(x) + '</span><p>' + esc(x.desc).replace(/\n/g, '<br>') + '</p>' +
-            '<div class="cws-acc"><button type="button" data-cws-copy="nombre" data-i="' + i + '">Nombre</button><button type="button" data-cws-copy="precio" data-i="' + i + '">Precio</button><button type="button" data-cws-copy="desc" data-i="' + i + '">Descripción</button><button type="button" data-cws-copy="link" data-i="' + i + '">Link</button><button type="button" class="cws-foto" data-cws-foto="' + i + '">⬇ Foto 1080</button></div></div></div>';
+            '<div class="cws-acc"><button type="button" data-cws-copy="nombre" data-i="' + i + '">Nombre</button><button type="button" data-cws-copy="precio" data-i="' + i + '">Precio</button><button type="button" data-cws-copy="desc" data-i="' + i + '">Descripción</button><button type="button" data-cws-copy="link" data-i="' + i + '">Link</button><button type="button" class="cws-foto" data-cws-foto="' + i + '">⬇ Foto 1080</button><button type="button" class="cws-placa" data-cws-placa="' + i + '">📲 Placa para cliente</button></div></div></div>';
         }).join('') + '</div></div>';
     }).join('');
   }
@@ -117,6 +117,72 @@
     img.onerror = function () { window.open(x.img, '_blank'); toast('Abrí la foto en otra pestaña: guardala desde ahí'); };
     img.src = x.img + (x.img.indexOf('?') > 0 ? '&' : '?') + 'cws=1';
   }
+  /* Placa para mandarle al cliente: foto + nombre + precio + descripción + link en una imagen 1080×1350,
+     y el texto del mensaje listo. En el celu abre "Compartir" (WhatsApp) con la placa y el texto; en la compu la descarga y copia el texto. */
+  function lineas(g, txt, maxW) {
+    var out = [];
+    String(txt).split('\n').forEach(function (par) {
+      var ws = par.split(/\s+/).filter(Boolean), l = '';
+      ws.forEach(function (w) { var t = l ? l + ' ' + w : w; if (g.measureText(t).width > maxW && l) { out.push(l); l = w; } else l = t; });
+      if (l) out.push(l); else out.push('');
+    });
+    return out;
+  }
+  function msgCliente(x) {
+    return '*' + x.nombre + '*\n' + precioTxt(x) + '\n\n' + x.desc + '\n\n👉 ' + x.link + '\n\nCualquier duda, escribime. ¡Abrazo!\nDaro · Celestia Chef Privado';
+  }
+  async function placa(x) {
+    toast('Armando la placa…');
+    try { await document.fonts.load('400 60px "DM Serif Display"'); await document.fonts.load('500 30px "DM Sans"'); } catch (e) {}
+    var img = new Image(); img.crossOrigin = 'anonymous';
+    img.onerror = function () { toast('No pude cargar la foto de este artículo'); };
+    img.onload = async function () {
+      var W = 1080, H = 1350, FH = 700, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
+      g.fillStyle = '#0D1B2A'; g.fillRect(0, 0, W, H);
+      // foto
+      g.save(); g.beginPath(); g.rect(0, 0, W, FH); g.clip();
+      if (x.fondo === 'contain') {
+        var gr = g.createRadialGradient(540, 330, 60, 540, 350, 640); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#eadcbd'); g.fillStyle = gr; g.fillRect(0, 0, W, FH);
+        var s = Math.min(760 / img.width, 600 / img.height), w = img.width * s, h = img.height * s; g.globalCompositeOperation = 'multiply'; g.drawImage(img, (W - w) / 2, (FH - h) / 2, w, h); g.globalCompositeOperation = 'source-over';
+      } else {
+        var s2 = Math.max(W / img.width, FH / img.height), w2 = img.width * s2, h2 = img.height * s2; g.drawImage(img, (W - w2) / 2, (FH - h2) / 2, w2, h2);
+      }
+      var sh = g.createLinearGradient(0, FH - 220, 0, FH); sh.addColorStop(0, 'rgba(13,27,42,0)'); sh.addColorStop(1, 'rgba(13,27,42,1)'); g.fillStyle = sh; g.fillRect(0, FH - 220, W, 220);
+      g.restore();
+      // marca arriba
+      g.fillStyle = 'rgba(13,27,42,.72)'; g.beginPath(); if (g.roundRect) g.roundRect(48, 44, 330, 64, 32); else g.rect(48, 44, 330, 64); g.fill();
+      g.fillStyle = '#E8C96B'; g.font = '400 34px "DM Serif Display", Georgia, serif'; g.textBaseline = 'middle'; g.fillText('Celestia', 76, 77);
+      g.fillStyle = 'rgba(250,246,239,.8)'; g.font = '500 17px "DM Sans", sans-serif'; g.fillText('CHEF PRIVADO', 218, 79);
+      // textos: se miden primero para centrarlos entre la foto y el pie
+      var X = 72, MW = W - 144, top = FH + 20, bottom = H - 130;
+      g.font = '400 60px "DM Serif Display", Georgia, serif'; var tl = lineas(g, x.nombre, MW).slice(0, 2);
+      g.font = '400 27px "DM Sans", sans-serif';
+      var desc = String(x.desc).replace(/^(Desde \$[\d.]+|A consultar)[^\n]*\n/, ''), ls = lineas(g, desc, MW);
+      var fijo = 44 + tl.length * 66 + 64, maxL = Math.max(2, Math.floor((bottom - top - fijo) / 38));
+      if (ls.length > maxL) { ls = ls.slice(0, maxL); ls[maxL - 1] = ls[maxL - 1].replace(/\s+\S*$/, '') + '…'; }
+      var alto = fijo + ls.length * 38, y = top + Math.max(0, (bottom - top - alto) / 2) + 22; g.textBaseline = 'alphabetic';
+      g.fillStyle = '#E8C96B'; g.font = '600 22px "DM Sans", sans-serif'; g.fillText(String(x.col).toUpperCase(), X, y); y += 72;
+      g.fillStyle = '#FAF6EF'; g.font = '400 60px "DM Serif Display", Georgia, serif';
+      tl.forEach(function (l) { g.fillText(l, X, y); y += 66; });
+      y += 2; g.fillStyle = '#E8C96B'; g.font = '600 44px "DM Sans", sans-serif'; g.fillText(precioTxt(x), X, y); y += 56;
+      g.fillStyle = 'rgba(250,246,239,.82)'; g.font = '400 27px "DM Sans", sans-serif';
+      ls.forEach(function (l) { if (l) g.fillText(l, X, y); y += 38; });
+      // pie
+      g.fillStyle = 'rgba(232,201,107,.35)'; g.fillRect(X, H - 104, MW, 2);
+      g.fillStyle = '#FAF6EF'; g.font = '600 28px "DM Sans", sans-serif'; g.fillText('chefprivado.ar', X, H - 54);
+      g.fillStyle = 'rgba(250,246,239,.7)'; g.font = '400 24px "DM Sans", sans-serif'; g.textAlign = 'right'; g.fillText('Reservá sin costo · CABA y GBA', W - X, H - 54); g.textAlign = 'left';
+      var texto = msgCliente(x), nombre = 'celestia-' + slug(x.nombre) + '.jpg';
+      c.toBlob(async function (b) {
+        try {
+          var f = new File([b], nombre, { type: 'image/jpeg' });
+          if (navigator.canShare && navigator.canShare({ files: [f] }) && /Mobi|Android/i.test(navigator.userAgent)) { await navigator.share({ files: [f], text: texto }); return; }
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+        copiar(texto, 'Placa descargada y mensaje copiado: pegalo en WhatsApp');
+      }, 'image/jpeg', 0.92);
+    };
+    img.src = x.img + (x.img.indexOf('?') > 0 ? '&' : '?') + 'cws=2';
+  }
   function csv() {
     var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
     var rows = [['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand', 'custom_label_0']];
@@ -126,7 +192,8 @@
     toast('CSV descargado: ' + ITEMS.length + ' artículos');
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-cws-col],[data-cws-copy],[data-cws-foto],#cws-csv,#cws-recargar'); if (!t) return;
+    var t = e.target.closest && e.target.closest('[data-cws-col],[data-cws-copy],[data-cws-foto],[data-cws-placa],#cws-csv,#cws-recargar'); if (!t) return;
+    if (t.hasAttribute('data-cws-placa')) { placa(ITEMS[+t.getAttribute('data-cws-placa')]); return; }
     if (t.id === 'cws-csv') { csv(); return; }
     if (t.id === 'cws-recargar') { window.cargarCatalogoWS(true); return; }
     if (t.hasAttribute('data-cws-col')) { filtro = t.getAttribute('data-cws-col'); pintar(); return; }
