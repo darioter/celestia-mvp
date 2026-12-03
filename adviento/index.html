@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los 12 días de Celestia · Calendario de Adviento</title>
+<meta name="description" content="Un juego de cocina por día, del 13 al 24 de diciembre. Resolvé las 12 puertas, armá tu recetario de las fiestas y llevate 10% en tu próxima reserva con Celestia.">
+<meta property="og:title" content="Los 12 días de Celestia · Calendario de Adviento">
+<meta property="og:description" content="12 juegos de cocina, 12 recetas de chef para las fiestas y 10% en tu próxima reserva.">
+<meta property="og:image" content="https://www.chefprivado.ar/img/hero-daro-h.webp">
+<link rel="icon" href="/img/icon-7f6ecf63.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-578D98JM6M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-578D98JM6M');</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/turnstile.js?v=2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0D1B2A;--navy2:#13263A;--navy3:#1C3550;--gold:#C9A84C;--gold2:#E8C96A;--cream:#FAF6EF;--cream2:#EDE8DF;--txt:#FAF6EF;--mut:rgba(250,246,239,.62);--green:#4CAF7D;--red:#E0735B;--r:18px}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--txt);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(1200px 600px at 80% -10%,rgba(201,168,76,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(76,175,125,.10),transparent 60%);z-index:0}
+.nieve{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;flex-direction:column;text-decoration:none}
+.logo b{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;letter-spacing:.06em;color:var(--gold)}
+.logo span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.hdr-r{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.hdr-r a{text-decoration:none;border:1px solid rgba(250,246,239,.18);padding:8px 14px;border-radius:40px}
+.hdr-r a:hover{border-color:var(--gold);color:var(--gold)}
+.hero{padding:28px 0 18px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.01em}
+h1 em{color:var(--gold);font-style:italic}
+.lead{margin-top:16px;font-size:17px;line-height:1.6;color:var(--mut);max-width:560px}
+.lead b{color:var(--txt);font-weight:600}
+.premio{background:linear-gradient(160deg,rgba(201,168,76,.16),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.35);border-radius:var(--r);padding:22px}
+.premio h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;margin-bottom:10px}
+.premio ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--mut)}
+.premio li{display:flex;gap:10px}
+.premio li i{font-style:normal;color:var(--gold)}
+/* barra / login */
+.panel{margin:22px 0 8px;background:var(--navy2);border:1px solid rgba(250,246,239,.08);border-radius:var(--r);padding:18px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.panel .yo{flex:1;min-width:220px}
+.panel .yo b{font-weight:600}
+.panel .yo small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.prog{flex:1.4;min-width:240px}
+.prog-t{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px}
+.prog-t b{color:var(--gold)}
+.bar{height:10px;background:rgba(250,246,239,.08);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:10px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.racha{font-size:13px;color:var(--mut);white-space:nowrap}
+.btn{appearance:none;border:0;cursor:pointer;font:600 14px 'DM Sans',sans-serif;border-radius:40px;padding:12px 20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-gh{background:transparent;color:var(--txt);border:1px solid rgba(250,246,239,.25)}
+.btn-gh:hover{border-color:var(--gold);color:var(--gold)}
+.btn-w{background:#fff;color:#1f1f1f}
+.btn[disabled]{opacity:.5;cursor:default}
+/* puertas */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 40px}
+.door{position:relative;aspect-ratio:1/1.08;border-radius:var(--r);border:1px solid rgba(250,246,239,.1);background:linear-gradient(165deg,var(--navy3),var(--navy2));cursor:pointer;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-align:left;color:var(--txt);font-family:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.door:hover{transform:translateY(-3px)}
+.door .num{font-family:'DM Serif Display',serif;font-size:clamp(44px,6vw,64px);line-height:.9}
+.door .dc{display:none}.door .dia{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.door .est{font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.door .tipo{position:absolute;top:14px;right:14px;font-size:20px;opacity:.85}
+.door.lock{cursor:default;opacity:.55}
+.door.lock:hover{transform:none}
+.door.lock .num{color:rgba(250,246,239,.5)}
+.door.hoy{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 12px 40px -12px rgba(201,168,76,.55)}
+.door.hoy .num{color:var(--gold)}
+.door.hoy::after{content:'HOY';position:absolute;left:16px;top:16px;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--navy);background:var(--gold);padding:3px 8px;border-radius:20px}
+.door.hoy .dia{margin-top:22px}
+.door.ok{background:linear-gradient(165deg,#173a33,#12302a);border-color:rgba(76,175,125,.45)}
+.door.ok .num{color:var(--green)}
+.door.ok .est{color:#9fe0bf}
+.door.pend .est{color:var(--gold2)}
+.door .rt{font-size:12px;color:var(--mut);line-height:1.35;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* recetario */
+.sec-t{font-family:'DM Serif Display',serif;font-weight:400;font-size:32px;margin:6px 0 6px}
+.sec-s{color:var(--mut);margin-bottom:18px}
+.recetario{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.rc{background:var(--cream);color:#1A1A2E;border-radius:var(--r);padding:18px;cursor:pointer;transition:transform .2s}
+.rc:hover{transform:translateY(-2px)}
+.rc small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8A7A4A}
+.rc h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:19px;line-height:1.2;margin-top:6px}
+.rc.vacio{background:transparent;border:1px dashed rgba(250,246,239,.18);color:var(--mut);cursor:default;display:flex;align-items:center;justify-content:center;font-size:13px;min-height:64px}
+.final{display:none;background:linear-gradient(150deg,#C9A84C,#E8C96A);color:var(--navy);border-radius:24px;padding:28px;margin:0 0 40px;gap:24px;grid-template-columns:1.3fr 1fr;align-items:center}
+.final.on{display:grid}
+.final h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:34px;line-height:1.05}
+.final p{margin-top:8px;line-height:1.55}
+.cupon{background:var(--navy);color:var(--cream);border-radius:16px;padding:18px;text-align:center}
+.cupon small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.cupon .cod{font-family:'DM Serif Display',serif;font-size:34px;letter-spacing:.06em;color:var(--gold);margin:6px 0}
+.cupon .acc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 50px}
+.como div{background:var(--navy2);border-radius:var(--r);padding:18px;border:1px solid rgba(250,246,239,.06)}
+.como b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;margin-bottom:6px;color:var(--gold)}
+.como p{color:var(--mut);font-size:14px;line-height:1.55}
+footer{color:var(--mut);font-size:13px;padding:24px 0 40px;border-top:1px solid rgba(250,246,239,.08);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(5,12,20,.72);backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+@media(min-width:720px){.ov{align-items:center}}
+.md{background:var(--cream);color:#1A1A2E;width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:26px 24px 22px;position:relative;animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:720px){.md{border-radius:24px;padding:32px}}
+@keyframes sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.md .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#EDE8DF;cursor:pointer;font-size:18px}
+.md .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8A7A4A;display:flex;gap:10px;align-items:center}
+.md .kick span{background:#0D1B2A;color:#C9A84C;padding:3px 9px;border-radius:20px;letter-spacing:.08em}
+.md h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;line-height:1.12;margin:10px 0 10px;color:#0D1B2A;padding-right:30px}
+.md .q{font-size:16px;line-height:1.6;color:#33334d}
+.md .pista{margin-top:14px;font-size:14px;background:#fff;border:1px solid #EDE8DF;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.md .pista a{color:#8A6A1A;font-weight:600}
+.juego{margin:18px 0 6px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid #EDE8DF;background:#fff;border-radius:14px;padding:14px 16px;font:500 15px 'DM Sans',sans-serif;cursor:pointer;color:#1A1A2E;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#C9A84C}
+.opt.sel{border-color:#0D1B2A;background:#0D1B2A;color:#FAF6EF}
+.slots{display:grid;gap:8px;margin-bottom:12px;counter-reset:s}
+.slot{min-height:50px;border:2px dashed #D8CFBF;border-radius:12px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:500;color:#9a937f;background:rgba(255,255,255,.5)}
+.slot::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:#EDE8DF;color:#6b6450;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.slot.lleno{border-style:solid;border-color:#0D1B2A;color:#0D1B2A;background:#fff}
+.slot.lleno::before{background:#0D1B2A;color:#C9A84C}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:#0D1B2A;color:#FAF6EF;border-radius:30px;padding:11px 16px;font:500 14px 'DM Sans',sans-serif;cursor:pointer}
+.chip:disabled{opacity:.18;cursor:default}
+.mini{background:none;border:0;color:#8A6A1A;font:600 13px 'DM Sans',sans-serif;cursor:pointer;margin-top:8px}
+.letras{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.letra{width:48px;height:56px;border-radius:12px;border:0;background:#0D1B2A;color:#C9A84C;font:400 26px 'DM Serif Display',serif;cursor:pointer}
+.letra:disabled{opacity:.15}
+.palabra{display:flex;gap:6px;justify-content:center;margin:4px 0 16px;flex-wrap:wrap}
+.palabra i{width:42px;height:50px;border-bottom:3px solid #C9A84C;display:flex;align-items:center;justify-content:center;font:400 28px 'DM Serif Display',serif;font-style:normal;color:#0D1B2A}
+.pares{display:grid;gap:10px}
+.par{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:8px}
+.par b{background:#0D1B2A;color:#FAF6EF;border-radius:12px;padding:12px 14px;font-weight:500}
+.par span{text-align:center;color:#C9A84C;font-weight:700}
+.par select{width:100%;padding:12px;border-radius:12px;border:2px solid #EDE8DF;font:500 15px 'DM Sans',sans-serif;background:#fff;color:#1A1A2E}
+.inp{width:100%;padding:16px;border-radius:14px;border:2px solid #EDE8DF;font:600 22px 'DM Sans',sans-serif;text-align:center;color:#0D1B2A;background:#fff}
+.inp:focus,.par select:focus{outline:0;border-color:#C9A84C}
+.acc-md{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.acc-md .btn-gold{background:#0D1B2A;color:#C9A84C}
+.msg{font-size:14px;font-weight:600;min-height:20px}
+.msg.mal{color:#C0533B}
+.msg.bien{color:#2D7A4F}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.receta{margin-top:6px}
+.receta .rint{font-size:15px;color:#4A4A6A;line-height:1.55;margin-bottom:14px}
+.receta h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8A7A4A;margin:14px 0 8px}
+.receta ul,.receta ol{padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.5;color:#2a2a40}
+.receta .tip{margin-top:14px;background:#FDF6E3;border-left:3px solid #C9A84C;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.5}
+.festejo{text-align:center;padding:6px 0 4px}
+.festejo .big{font-size:44px}
+.festejo b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;color:#2D7A4F;margin-top:4px}
+.login{display:grid;gap:10px;margin-top:16px}
+.login input{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #EDE8DF;font:500 15px 'DM Sans',sans-serif;background:#fff}
+.login input:focus{outline:0;border-color:#C9A84C}
+.login .sep{display:flex;align-items:center;gap:10px;color:#8A8AAA;font-size:12px;margin:4px 0}
+.login .sep::before,.login .sep::after{content:'';flex:1;height:1px;background:#EDE8DF}
+.login .alt{font-size:13px;color:#4A4A6A;text-align:center}
+.login .alt button{background:none;border:0;color:#8A6A1A;font-weight:700;cursor:pointer;font-size:13px}
+.confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr);gap:12px}.recetario{grid-template-columns:1fr 1fr}.final{grid-template-columns:1fr}.como{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 16px}.grid{gap:10px}.door{padding:12px;border-radius:14px}.door .tipo{top:10px;right:10px;font-size:16px}.door .est{font-size:11px}.door .rt{display:none}.door.hoy::after{left:12px;top:12px}.recetario{grid-template-columns:1fr}.rc.vacio{display:none}.door .dl{display:none}.door .dc{display:inline}.hdr-r .hide-m{display:none}.panel{padding:16px}.md h3{font-size:24px}.letra{width:40px;height:50px;font-size:22px}.palabra i{width:34px;height:44px;font-size:24px}}
+@media print{body{background:#fff;color:#000}body::before,.nieve,header,.hero,.panel,.grid,.como,footer,.final .acc,.ov{display:none!important}.rc{break-inside:avoid;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<canvas class="nieve" id="nieve"></canvas>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><b>CELESTIA</b><span>Chef Privado</span></a>
+    <div class="hdr-r"><a class="hide-m" href="/blog/">Blog de recetas</a><a href="/">← Volver a la web</a></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="tag">✦ Calendario de Adviento · 13 al 24 de diciembre</div>
+      <h1>Los 12 días<br>de <em>Celestia</em></h1>
+      <p class="lead">Cada día se abre una puerta con un <b>juego de cocina</b>: lógica, ingenio y algo de escuela. Algunas respuestas están escondidas en el <b>blog</b>. Ganás y se desbloquea una <b>receta mía para las fiestas</b>.</p>
+    </div>
+    <div class="premio">
+      <h3>Si completás las 12</h3>
+      <ul>
+        <li><i>✦</i> Tu recetario de las fiestas, con las 12 recetas</li>
+        <li><i>✦</i> <span><b style="color:var(--txt)">10% de descuento</b> en tu próxima reserva (válido hasta el 31/01)</span></li>
+        <li><i>✦</i> Las puertas atrasadas se pueden abrir: nunca es tarde para sumarte</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="panel" id="panel"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="final" id="final"></section>
+
+  <h2 class="sec-t">Tu recetario de las fiestas</h2>
+  <p class="sec-s" id="rec-s">Cada puerta que resolvés suma una receta acá.</p>
+  <div class="recetario" id="recetario"></div>
+
+  <div class="como">
+    <div><b>1 · Entrá</b><p>Iniciá sesión con Google o con tu mail. Así tu avance queda guardado aunque cambies de celular.</p></div>
+    <div><b>2 · Jugá</b><p>Una puerta por día. Si te trabás, la pista te lleva a la nota del blog donde está la respuesta.</p></div>
+    <div><b>3 · Ganá</b><p>Con las 12 resueltas tenés tu recetario completo y un cupón del 10% a tu nombre.</p></div>
+  </div>
+
+  <footer>
+    <span>Celestia · Chef Privado · Daro Castello</span>
+    <span>Seguime en <a href="https://instagram.com/celestiachefprivado" target="_blank" rel="noopener">@celestiachefprivado</a>: algunas pistas están en mis historias.</span>
+  </footer>
+</div>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<canvas class="confeti" id="confeti"></canvas>
+
+<script>
+const SUPA_URL = 'https://qolpnuscpmzqeacshfvu.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvbHBudXNjcG16cWVhY3NoZnZ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3NjQ3OTQsImV4cCI6MjA5MTM0MDc5NH0.BJOz5Gwkeb1NqID_gkGKD5YlymifMtOwaf8iQMaBCx8';
+const supa = supabase.createClient(SUPA_URL, SUPA_KEY);
+const RECETAS = {"1": {"titulo": "Manteca de hierbas para el pavo (o el pollo)", "intro": "El secreto para que la pechuga no salga seca: grasa y aroma debajo de la piel.", "ingredientes": ["150 g de manteca pomada", "1 cucharada de salvia picada", "1 cucharada de tomillo", "1 cucharadita de romero picado", "1 diente de ajo rallado", "Ralladura de 1 limón", "Sal y pimienta"], "pasos": ["Pisá la manteca con un tenedor y sumá todo lo demás hasta que quede pareja.", "Despegá la piel de la pechuga con los dedos, sin romperla.", "Repartí la manteca por debajo de la piel y masajeá desde afuera para emparejarla.", "Lo que sobra, por encima y en la cavidad. Al horno moderado y guiate por el termómetro."], "tip": "Hacela el día anterior y guardala en la heladera envuelta en film como un chorizo: se corta en rodajas y también sirve para un bife o un choclo a la parrilla."}, "2": {"titulo": "Chutney de durazno para quesos y carnes frías", "intro": "Diciembre es el mes del durazno: este chutney dura semanas en la heladera y transforma una tabla.", "ingredientes": ["4 duraznos en macedonia (cubos de 5 mm)", "1 cebolla morada en brunoise", "100 g de azúcar mascabo", "80 cc de vinagre de manzana", "1 cucharadita de jengibre rallado", "1 pizca de ají molido, sal"], "pasos": ["Rehogá la cebolla a fuego bajo hasta que esté transparente.", "Sumá el durazno, el azúcar, el vinagre, el jengibre y el ají.", "Cociná 35 a 40 minutos a fuego bajo, revolviendo de vez en cuando, hasta que espese y brille.", "Envasá caliente en frascos limpios y tapalos enseguida."], "tip": "Va perfecto con queso de cabra, con lechón frío o con un brie tibio."}, "3": {"titulo": "Vitel toné como el original", "intro": "El vitello tonnato piamontés no llevaba mayonesa: la salsa se hacía con los jugos de la cocción. Esta versión está en el medio, y es la que más pido.", "ingredientes": ["1 peceto de 1,2 kg", "1 zanahoria, 1 cebolla, 1 rama de apio, laurel", "500 cc de vino blanco", "1 lata de atún al natural", "4 filetes de anchoa", "2 cucharadas de alcaparras", "2 yemas duras", "200 g de mayonesa", "Caldo de la cocción"], "pasos": ["Cociná el peceto con las verduras, el vino y agua que lo cubra, a fuego bajo, 1 hora y media.", "Dejalo enfriar dentro del caldo: así no se seca.", "Procesá el atún, las anchoas, las alcaparras y las yemas con 4 a 6 cucharadas de caldo colado.", "Sumá la mayonesa y ajustá la textura con más caldo hasta que quede como una crema.", "Cortá el peceto bien fino, cubrí con la salsa y dejá asentar en la heladera hasta el día siguiente."], "tip": "Mejora de un día para el otro. Y en la mesa del 24, que no pase más de 1 hora afuera si hace calor."}, "4": {"titulo": "Ensalada rusa que no parece rusa", "intro": "La Olivier nació en Moscú; acá la hicimos nuestra. El truco de restaurante: cortes parejos y verduras al dente.", "ingredientes": ["600 g de papa en macedonia", "2 zanahorias en macedonia", "150 g de arvejas frescas o congeladas", "2 huevos duros", "200 g de mayonesa", "1 cucharadita de mostaza", "Jugo de medio limón", "Ciboulette o perejil"], "pasos": ["Cociná papa y zanahoria por separado en agua con sal, empezando en agua fría, hasta que estén tiernas pero firmes.", "Las arvejas, 3 minutos en agua hirviendo y a agua con hielo.", "Mezclá la mayonesa con la mostaza y el limón.", "Uní todo en frío con el huevo picado y terminá con la ciboulette."], "tip": "Si cortás todo del mismo tamaño, se cocina parejo y queda linda en el plato. Es de las que más cuidado piden con el calor: a la heladera hasta el último momento."}, "5": {"titulo": "Huevos mollet con mayonesa de hierbas", "intro": "El huevo relleno de siempre, en versión de chef: yema cremosa y una mayonesa verde.", "ingredientes": ["8 huevos", "150 g de mayonesa", "1 puñado de albahaca y perejil", "1 cucharadita de mostaza de Dijon", "Sal en escamas, pimienta", "Pan tostado o crackers"], "pasos": ["Hervé agua, bajá los huevos fríos con una espumadera y contá 7 minutos exactos.", "Pasalos directo a un bol con agua y hielo.", "Procesá la mayonesa con las hierbas y la mostaza.", "Pelá los huevos con cuidado, cortalos al medio y serví con una cucharada de mayonesa verde y sal en escamas."], "tip": "Huevos con algunos días se pelan mucho mejor que los recién puestos."}, "6": {"titulo": "Bearnesa para el lomo de las fiestas", "intro": "La hija más famosa de la holandesa. Con un lomo frío o tibio, es de restaurante.", "ingredientes": ["3 yemas", "200 g de manteca clarificada tibia", "1 chalota picada", "60 cc de vinagre de vino blanco", "2 cucharadas de estragón picado", "Pimienta en grano machacada, sal"], "pasos": ["Reducí el vinagre con la chalota, la pimienta y la mitad del estragón hasta que queden 2 cucharadas. Colá.", "En un bol a baño María, batí las yemas con la reducción hasta que espesen y dejen marca.", "Fuera del fuego, sumá la manteca en hilo, batiendo sin parar.", "Salá y terminá con el resto del estragón."], "tip": "Si se corta: otra yema en un bol limpio y volvé a incorporar la salsa de a poco. Se recupera."}, "7": {"titulo": "Lomo frío con mostaza y miel", "intro": "El principal ideal para una noche de 30 grados: se hace antes y se sirve frío.", "ingredientes": ["1 lomo de 1,5 kg limpio", "3 cucharadas de mostaza a la antigua", "2 cucharadas de miel", "1 cucharada de aceite de oliva", "Romero, sal y pimienta"], "pasos": ["Atá el lomo para que quede parejo, salpimentá y sellalo bien en una sartén muy caliente.", "Pintalo con la mostaza mezclada con la miel y el romero.", "Horno a 200 °C unos 20 a 25 minutos, hasta 54–56 °C en el centro.", "Dejalo enfriar, envolvé en film y a la heladera. Cortalo bien fino al servir."], "tip": "Calculá 200 a 250 g cocido por persona si es el principal."}, "8": {"titulo": "Sal de romero y limón", "intro": "Un frasquito que sirve para regalar y para terminar carnes, papas y tomates.", "ingredientes": ["200 g de sal gruesa o en escamas", "3 ramas de romero (solo las hojas)", "Ralladura de 2 limones", "1 cucharadita de pimienta negra en grano"], "pasos": ["Procesá o machacá en mortero las hojas de romero con la ralladura y unas cucharadas de sal.", "Mezclá con el resto de la sal y la pimienta machacada.", "Secala en una placa en el horno al mínimo, con la puerta entreabierta, 40 minutos.", "Dejala enfriar y guardala en frascos bien cerrados."], "tip": "Seca dura meses. Probala sobre una papa al horno o un tomate de diciembre con aceite de oliva."}, "9": {"titulo": "Bife a la parrilla con chimichurri de hierbas frescas", "intro": "Para los días entre fiestas: un bife a punto, sin cortarlo para espiar.", "ingredientes": ["2 bifes de chorizo de 3 cm", "Sal gruesa", "1 puñado de perejil", "Orégano fresco, ají molido", "1 diente de ajo", "100 cc de aceite de oliva", "40 cc de vinagre de vino"], "pasos": ["Sacá los bifes de la heladera 30 minutos antes.", "Fuego fuerte: 4 a 5 minutos por lado, sin moverlos.", "Tocá el centro y comparalo con tu mano: pulgar y dedo mayor es a punto.", "Reposo de 5 a 8 minutos. Mientras, picá todo y mezclalo para el chimichurri."], "tip": "Sacalo un poquito antes: durante el reposo sigue subiendo 2 o 3 °C."}, "10": {"titulo": "Pavlova de cerezas y frutos rojos", "intro": "El postre del verano argentino: crocante afuera, tipo malvavisco adentro.", "ingredientes": ["4 claras a temperatura ambiente", "240 g de azúcar", "1 cucharadita de fécula de maíz", "1 cucharadita de vinagre blanco", "300 cc de crema", "Cerezas, frutillas y arándanos"], "pasos": ["Batí las claras y sumá el azúcar en lluvia hasta que esté brillante y sin granitos.", "Agregá la fécula y el vinagre con movimientos envolventes.", "Formá un disco sobre papel y horneá a 100–110 °C durante 1 hora y media. Dejala enfriar adentro del horno apagado.", "Antes de servir, crema batida apenas dulce y la fruta por encima."], "tip": "El disco se hace el día anterior; se arma a último momento para que no se humedezca."}, "11": {"titulo": "Almendras garrapiñadas con canela", "intro": "Infaltables en la mesa dulce de medianoche, y caseras se notan.", "ingredientes": ["250 g de almendras con piel", "200 g de azúcar", "100 cc de agua", "1 cucharadita de canela", "1 pizca de sal"], "pasos": ["Poné todo en una sartén amplia a fuego medio y revolvé sin parar.", "Primero el almíbar hierve, después se seca y el azúcar se vuelve arena: seguí.", "Bajá el fuego: el azúcar empieza a caramelizar y a brillar sobre las almendras.", "Volcalas sobre papel manteca y separalas rápido. Que se enfríen del todo antes de guardarlas."], "tip": "Guardadas en frasco hermético duran semanas; con humedad se ponen pegajosas."}, "12": {"titulo": "Sangría blanca de espumante para el brindis", "intro": "Para cerrar los 12 días: un brindis fresco con frutas de estación. ¡Feliz Navidad!", "ingredientes": ["1 botella de espumante extra brut bien frío", "1 botella de vino blanco frío", "2 duraznos en cubos", "1 taza de cerezas descarozadas", "1 naranja en rodajas", "60 cc de almíbar (partes iguales de agua y azúcar, frío)", "Menta y mucho hielo"], "pasos": ["Poné la fruta con el almíbar y el vino blanco en una jarra y dejala macerar 1 hora en la heladera.", "Al momento de servir, sumá el hielo y completá con el espumante.", "Terminá con hojas de menta."], "tip": "Para enfriar el espumante rápido: frapera con agua, hielo y un puñado de sal gruesa. En 20 minutos está perfecto."}};
+const B = s => '/blog/' + s;
+const PUERTAS = [
+  { n:1, fecha:'2026-12-13', icono:'🦃', tipo:'numero', titulo:'El pavo que llegó congelado',
+    q:'Compraste un pavo congelado de <b>7,5 kg</b> para el 24. Se descongela en la heladera a razón de <b>un día completo cada 2,5 kg</b>. ¿Cuántos días antes lo tenés que pasar del freezer a la heladera?',
+    pista:['La regla del descongelado está en', 'Cómo cocinar un pavo entero jugoso', B('como-cocinar-un-pavo-entero-jugoso')], unidad:'días' },
+  { n:2, fecha:'2026-12-14', icono:'🔪', tipo:'orden', titulo:'El cuchillo manda',
+    q:'Ordená estos cortes clásicos <b>del más chico al más grande</b>.',
+    items:[['mirepoix','Mirepoix'],['brunoise','Brunoise'],['parmentier','Parmentier'],['macedonia','Macedonia']],
+    pista:['Las medidas de cada corte están en', 'Cortes de cuchillo y cocción', B('cortes-de-cuchillo-y-coccion')] },
+  { n:3, fecha:'2026-12-15', icono:'🥂', tipo:'orden', titulo:'La mesa de protocolo',
+    q:'Mesa de Navidad según el protocolo clásico: ordená las copas <b>de izquierda a derecha</b>, empezando sobre la punta del cuchillo.',
+    items:[['blanco','Vino blanco'],['flauta','Flauta de champagne'],['agua','Agua'],['tinto','Vino tinto']],
+    pista:['El orden de las copas está en', 'Cómo poner la mesa de Navidad según protocolo', B('como-poner-la-mesa-de-navidad-segun-protocolo')] },
+  { n:4, fecha:'2026-12-16', icono:'🥗', tipo:'anagrama', titulo:'La rusa que no era rusa',
+    q:'Antes de llamarse "ensalada rusa", esta ensalada llevaba el apellido del chef que la inventó en un restaurante de Moscú del siglo XIX. Ordená las letras.',
+    letras:'VIOLIER', largo:7,
+    pista:['La historia de cada plato del 24 está en', 'Por qué en Argentina la Navidad se come fría', B('por-que-en-argentina-la-navidad-es-fria')] },
+  { n:5, fecha:'2026-12-17', icono:'🥚', tipo:'opciones', titulo:'Tres huevos en un vaso',
+    q:'Ponés tres huevos en un vaso con agua fría. <b>A</b> se va al fondo y queda acostado. <b>B</b> se hunde pero queda parado. <b>C</b> flota. Querés hacer huevos poché perfectos: ¿cuál usás?',
+    opciones:[['a','El huevo A'],['b','El huevo B'],['c','El huevo C'],['todos','Cualquiera, da lo mismo']],
+    pista:['La prueba del agua está en', 'Lo que no sabés del huevo', B('lo-que-no-sabes-del-huevo')] },
+  { n:6, fecha:'2026-12-18', icono:'🫕', tipo:'pares', titulo:'Madres e hijas',
+    q:'Escoffier ordenó las salsas en cinco "madres". Uní cada una con una de sus <b>hijas</b>.',
+    izq:[['bechamel','Bechamel'],['veloute','Velouté'],['espanola','Española'],['holandesa','Holandesa'],['tomate','Tomate']],
+    der:[['bearnesa','Bearnesa'],['provenzal','Provenzal'],['mornay','Mornay'],['bordelesa','Bordelesa'],['suprema','Suprema']],
+    pista:['La tabla de madres y derivadas está en', 'Las 5 salsas madre', B('las-5-salsas-madre')] },
+  { n:7, fecha:'2026-12-19', icono:'🍾', tipo:'numero', titulo:'La cuenta del brindis',
+    q:'Nochebuena con <b>10 adultos y 4 chicos</b>. Para calcular, <b>dos chicos cuentan como un adulto</b>. Cada adulto brinda con <b>2 copas</b> y una botella de espumante rinde <b>6 copas</b> flauta. ¿Cuántas botellas comprás como mínimo?',
+    pista:['Las cantidades por persona están en', 'Cuánta comida por persona para Navidad y Año Nuevo', B('cantidades-por-persona-para-navidad-y-ano-nuevo')], unidad:'botellas' },
+  { n:8, fecha:'2026-12-20', icono:'🌿', tipo:'texto', titulo:'Adiviná la hierba', largo:6,
+    q:'Soy de <b>hoja dura</b> y por eso entro desde el principio de la cocción. Me llevo bárbaro con el cordero, la focaccia y las papas al horno. Tengo 6 letras. ¿Quién soy?',
+    pista:['Hoy la pista extra está en mis historias de Instagram: <a href="https://instagram.com/celestiachefprivado" target="_blank" rel="noopener">@celestiachefprivado</a>. Y la regla de las hierbas duras y tiernas está en', 'Especias y hierbas', B('especias-y-hierbas-guia-para-usarlas')] },
+  { n:9, fecha:'2026-12-21', icono:'🥩', tipo:'opciones', titulo:'El truco de la mano',
+    q:'Juntás la yema del pulgar con la del <b>dedo mayor</b> y tocás la base del pulgar con la otra mano. Esa firmeza es la de un bife…',
+    opciones:[['jugoso','Jugoso'],['apunto','A punto'],['tres','Tres cuartos'],['cocido','Cocido']],
+    pista:['El truco completo está en', 'Cómo saber el punto de la carne sin cortarla', B('punto-de-la-carne-sin-cortarla-truco-de-la-mano')] },
+  { n:10, fecha:'2026-12-22', icono:'🍰', tipo:'orden', titulo:'El merengue más difícil',
+    q:'Merengue italiano para la pavlova: ordená los pasos.',
+    items:[['hilo','A 118–121 °C, volcás el almíbar en hilo fino sobre las claras'],['claras','Cuando el almíbar ronda los 110 °C, empezás a batir las claras'],['picos','Batís a máxima velocidad hasta que se enfríe y forme picos'],['almibar','Llevás el azúcar con el agua a almíbar, sin revolver']],
+    pista:['Los tres merengues, paso a paso, en', 'Merengue francés, suizo e italiano', B('merengue-frances-suizo-e-italiano')] },
+  { n:11, fecha:'2026-12-23', icono:'⏱️', tipo:'opciones', titulo:'Contrarreloj en el patio',
+    q:'Sacaste el vitel toné a la mesa del patio a las <b>22:00</b> y hace <b>34 °C</b>. ¿Hasta qué hora es seguro dejarlo afuera?',
+    opciones:[['2300','Hasta las 23:00'],['0000','Hasta las 00:00'],['0200','Hasta las 02:00'],['noche','Toda la noche, si no huele raro']],
+    pista:['La regla de las 2 horas (y qué cambia con más de 32 °C) está en', 'Cuánto tiempo puede estar la comida fuera de la heladera', B('cuanto-tiempo-puede-estar-la-comida-fuera-de-la-heladera')] },
+  { n:12, fecha:'2026-12-24', icono:'✨', tipo:'orden', titulo:'El brindis final',
+    q:'Último desafío antes de las 12: ordená los espumantes <b>del más seco al más dulce</b>.',
+    items:[['brut','Brut'],['demisec','Demi-Sec'],['nature','Brut Nature'],['extrabrut','Extra Brut']],
+    pista:['La tabla de azúcar por litro está en', 'Espumantes: champenoise o charmat', B('espumantes-metodo-champenoise-y-charmat')] },
+];
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fDia = iso => { const [y,m,d] = iso.split('-').map(Number); return d + ' de ' + MES[m-1]; };
+const hoyART = () => new Date(Date.now() - 3*3600*1000).toISOString().slice(0,10);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const track = (e, p) => { try { gtag('event', e, p || {}); } catch (x) {} };
+
+let user = null, nombre = '', EST = { hoy: hoyART(), admin: false, completas: [], cupon: null };
+const hecha = n => EST.completas.some(c => c.n === n);
+const abierta = p => EST.admin || p.fecha <= EST.hoy;
+
+async function cargar() {
+  const { data: { session } } = await supa.auth.getSession();
+  user = session?.user || null;
+  nombre = (user?.user_metadata?.full_name || user?.user_metadata?.name || (user?.email || '').split('@')[0] || '').split(' ')[0];
+  if (user) {
+    const { data, error } = await supa.rpc('adviento_estado');
+    if (!error && data) EST = data;
+  } else {
+    EST = { hoy: hoyART(), admin: false, completas: [], cupon: null };
+  }
+  pintar();
+}
+
+function racha() {
+  const dias = new Set(EST.completas.map(c => (c.at || '').slice(0,10)));
+  let r = 0, d = new Date(EST.hoy + 'T12:00:00');
+  while (dias.has(d.toISOString().slice(0,10))) { r++; d.setDate(d.getDate() - 1); }
+  return r;
+}
+
+function pintar() {
+  const nOk = EST.completas.length;
+  const empezo = PUERTAS[0].fecha <= EST.hoy || EST.admin;
+  // panel
+  if (!user) {
+    $('panel').innerHTML = `<div class="yo"><b>${empezo ? 'Entrá para jugar' : 'Empieza el 13 de diciembre'}</b><small>Necesitás tu cuenta de Celestia para guardar tu avance y recibir el 10%.</small></div>
+      <button class="btn btn-gold" onclick="abrirLogin()">Entrar y jugar</button>`;
+  } else {
+    const r = racha();
+    $('panel').innerHTML = `<div class="yo"><b>¡Hola${nombre ? ', ' + esc(nombre) : ''}!</b><small>${nOk === 12 ? 'Completaste el calendario 🎉' : empezo ? 'Hay puertas esperándote.' : 'El calendario arranca el 13 de diciembre.'} <a href="#" onclick="salir();return false" style="color:var(--mut)">Salir</a></small></div>
+      <div class="prog"><div class="prog-t"><span>Tu avance</span><b>${nOk} / 12</b></div><div class="bar"><i style="width:${nOk/12*100}%"></i></div></div>
+      ${r >= 2 ? `<div class="racha">🔥 ${r} días seguidos</div>` : ''}`;
+  }
+  // puertas
+  $('grid').innerHTML = PUERTAS.map(p => {
+    const ok = hecha(p.n), ab = abierta(p), hoy = p.fecha === EST.hoy;
+    const cls = ok ? 'ok' : !ab ? 'lock' : hoy ? 'hoy' : 'pend';
+    const est = ok ? '✓ Resuelta' : !ab ? '🔒 Se abre el ' + fDia(p.fecha) : hoy ? 'Jugá la de hoy →' : 'Atrasada · jugala →';
+    return `<button class="door ${cls}" onclick="abrir(${p.n})" ${!ab && !ok ? 'aria-disabled="true"' : ''} aria-label="Puerta ${p.n}">
+      <span class="tipo">${ok || ab ? p.icono : '🎁'}</span>
+      <span class="dia"><span class="dl">${fDia(p.fecha)}</span><span class="dc">${+p.fecha.slice(8)} dic</span></span>
+      <span><span class="num">${p.n}</span><span class="est">${est}</span>${ok ? `<span class="rt">${esc(RECETAS[p.n].titulo)}</span>` : ''}</span>
+    </button>`;
+  }).join('');
+  // recetario
+  $('recetario').innerHTML = PUERTAS.map(p => hecha(p.n)
+    ? `<div class="rc" onclick="verReceta(${p.n})"><small>Día ${p.n} · ${fDia(p.fecha)}</small><h4>${esc(RECETAS[p.n].titulo)}</h4></div>`
+    : `<div class="rc vacio">Puerta ${p.n} · por desbloquear</div>`).join('');
+  $('rec-s').textContent = nOk ? `Llevás ${nOk} de 12 recetas. ${nOk === 12 ? '¡Completo!' : 'Seguí abriendo puertas.'}` : 'Cada puerta que resolvés suma una receta acá.';
+  // final
+  const f = $('final');
+  if (nOk === 12 && EST.cupon) {
+    f.classList.add('on');
+    f.innerHTML = `<div><h2>¡Completaste los 12 días${nombre ? ', ' + esc(nombre) : ''}!</h2>
+        <p>Tu recetario de las fiestas está listo abajo. Y como prometí, tenés <b>10% de descuento</b> en tu próxima reserva.</p>
+        <div class="acc" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-gh" style="color:var(--navy);border-color:rgba(13,27,42,.35)" onclick="window.print()">🖨️ Guardar recetario en PDF</button><button class="btn btn-gh" style="color:var(--navy);border-color:rgba(13,27,42,.35)" onclick="compartir()">Compartir el juego</button></div></div>
+      <div class="cupon"><small>Tu cupón personal</small><div class="cod">${esc(EST.cupon.codigo)}</div><small>${EST.cupon.usado ? 'Ya lo usaste 🙌' : 'Válido hasta el 31 de enero · un uso'}</small>
+        <div class="acc"><button class="btn btn-gold" onclick="copiar('${esc(EST.cupon.codigo)}')">Copiar código</button><a class="btn btn-gh" href="/#reservar">Reservar</a></div>
+        <small style="margin-top:10px;text-transform:none;letter-spacing:0">Experiencias: se aplica solo al reservar con tu cuenta. Cajas: pegalo en "Código de descuento". Chef semanal o clases: pasame el código por WhatsApp.</small></div>`;
+  } else { f.classList.remove('on'); f.innerHTML = ''; }
+}
+
+function abrirMd(html) { $('md').innerHTML = '<button class="x" onclick="cerrar()" aria-label="Cerrar">✕</button>' + html; $('ov').classList.add('on'); document.body.style.overflow = 'hidden'; }
+function cerrar() { $('ov').classList.remove('on'); document.body.style.overflow = ''; }
+$('ov').addEventListener('click', e => { if (e.target.id === 'ov') cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+/* ───── login ───── */
+function abrirLogin(modo) {
+  const reg = modo === 'registro';
+  abrirMd(`<div class="kick">Calendario de Adviento</div><h3>${reg ? 'Creá tu cuenta' : 'Entrá para jugar'}</h3>
+    <p class="q">Tu avance queda guardado en tu cuenta y, cuando completes las 12 puertas, el cupón sale a tu nombre.</p>
+    <div class="login">
+      <button class="btn btn-w" style="justify-content:center;border:1px solid #ddd" onclick="google()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Seguir con Google</button>
+      <div class="sep">o con tu mail</div>
+      ${reg ? '<input id="l-nom" placeholder="Tu nombre" autocomplete="name">' : ''}
+      <input id="l-mail" type="email" placeholder="tu@mail.com" autocomplete="email">
+      <input id="l-pass" type="password" placeholder="${reg ? 'Elegí una contraseña (mín. 6)' : 'Contraseña'}" autocomplete="${reg ? 'new-password' : 'current-password'}">
+      <button class="btn btn-gold" id="l-btn" style="justify-content:center;background:#0D1B2A;color:#C9A84C" onclick="${reg ? 'registrar()' : 'entrar()'}">${reg ? 'Crear cuenta' : 'Entrar'}</button>
+      <div class="msg" id="l-msg"></div>
+      <div class="alt">${reg ? '¿Ya tenés cuenta? <button onclick="abrirLogin()">Entrá</button>' : '¿No tenés cuenta? <button onclick="abrirLogin(\'registro\')">Creala en un minuto</button> · <a href="/clientes" style="color:#8A6A1A">Olvidé mi contraseña</a>'}</div>
+    </div>`);
+  track('adviento_login_abrir');
+}
+async function google() {
+  track('adviento_login_google');
+  await supa.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/adviento' } });
+}
+const cap = () => (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+async function entrar() {
+  const m = $('l-msg'), b = $('l-btn'); m.className = 'msg'; m.textContent = '';
+  const email = $('l-mail').value.trim(), password = $('l-pass').value;
+  if (!email || !password) { m.className = 'msg mal'; m.textContent = 'Completá mail y contraseña.'; return; }
+  b.disabled = true; b.textContent = 'Entrando…';
+  const captchaToken = await cap();
+  const { error } = await supa.auth.signInWithPassword({ email, password, options: { captchaToken } });
+  b.disabled = false; b.textContent = 'Entrar';
+  if (error) { m.className = 'msg mal'; m.textContent = /confirm/i.test(error.message) ? 'Todavía no confirmaste tu mail: revisá tu casilla.' : 'Mail o contraseña incorrectos.'; return; }
+  cerrar(); await cargar(); track('adviento_login_ok', { via: 'mail' });
+}
+async function registrar() {
+  const m = $('l-msg'), b = $('l-btn'); m.className = 'msg'; m.textContent = '';
+  const full_name = $('l-nom').value.trim(), email = $('l-mail').value.trim(), password = $('l-pass').value;
+  if (!full_name || !email || password.length < 6) { m.className = 'msg mal'; m.textContent = 'Completá nombre, mail y una contraseña de 6 caracteres o más.'; return; }
+  b.disabled = true; b.textContent = 'Creando…';
+  const captchaToken = await cap();
+  const { data, error } = await supa.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: location.origin + '/adviento', captchaToken } });
+  b.disabled = false; b.textContent = 'Crear cuenta';
+  if (error) { m.className = 'msg mal'; m.textContent = /registered|exists/i.test(error.message) ? 'Ese mail ya tiene cuenta: entrá con tu contraseña.' : 'No pudimos crear la cuenta. Probá de nuevo.'; return; }
+  if (!data.session) { m.className = 'msg bien'; m.innerHTML = '✉ Te mandamos un link a <b>' + esc(email) + '</b>. Abrilo para activar la cuenta y volvés directo al calendario.'; track('adviento_registro'); return; }
+  cerrar(); await cargar();
+}
+async function salir() { await supa.auth.signOut(); await cargar(); }
+
+/* ───── juegos ───── */
+let J = { p: null, sel: null, orden: [], letras: [], pares: {} };
+function abrir(n) {
+  const p = PUERTAS[n-1];
+  if (hecha(n)) return verReceta(n);
+  if (!abierta(p)) { abrirMd(`<div class="kick">Puerta ${n}</div><h3>Todavía no 🎁</h3><p class="q">Esta puerta se abre el <b>${fDia(p.fecha)}</b>. Mientras, podés jugar las que ya están abiertas.</p>`); return; }
+  if (!user) return abrirLogin();
+  J = { p, sel: null, orden: [], letras: [], pares: {} };
+  const [pre, txt, url] = p.pista;
+  abrirMd(`<div class="kick"><span>Día ${p.n}</span>${fDia(p.fecha)}</div>
+    <h3>${p.icono} ${esc(p.titulo)}</h3>
+    <p class="q">${p.q}</p>
+    <div class="juego" id="juego"></div>
+    <div class="acc-md"><button class="btn btn-gold" id="resp" onclick="responder()">Responder</button><span class="msg" id="msg"></span></div>
+    <div class="pista">💡 <span>${pre} <a href="${url}" target="_blank" rel="noopener">${esc(txt)} ↗</a></span></div>`);
+  pintarJuego();
+  track('adviento_puerta_abrir', { puerta: n });
+}
+const mezclar = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function pintarJuego() {
+  const p = J.p, g = $('juego');
+  if (p.tipo === 'opciones') {
+    g.innerHTML = '<div class="opts">' + p.opciones.map(([id, t]) => `<button class="opt ${J.sel === id ? 'sel' : ''}" onclick="J.sel='${id}';pintarJuego()">${esc(t)}</button>`).join('') + '</div>';
+  } else if (p.tipo === 'orden') {
+    const nombreDe = id => p.items.find(x => x[0] === id)[1];
+    g.innerHTML = '<div class="slots">' + p.items.map((_, i) => J.orden[i] ? `<div class="slot lleno">${esc(nombreDe(J.orden[i]))}</div>` : '<div class="slot">Tocá una opción</div>').join('') + '</div>'
+      + '<div class="chips">' + p.items.map(([id, t]) => `<button class="chip" ${J.orden.includes(id) ? 'disabled' : ''} onclick="J.orden.push('${id}');pintarJuego()">${esc(t)}</button>`).join('') + '</div>'
+      + (J.orden.length ? '<button class="mini" onclick="J.orden.pop();pintarJuego()">↶ Deshacer</button> <button class="mini" onclick="J.orden=[];pintarJuego()">Empezar de nuevo</button>' : '');
+  } else if (p.tipo === 'anagrama') {
+    if (!J.mez) J.mez = mezclar(p.letras.split('').map((l, i) => ({ l, i })));
+    const usadas = J.letras.map(x => x.i);
+    g.innerHTML = '<div class="palabra">' + Array.from({ length: p.largo }, (_, i) => `<i>${J.letras[i] ? J.letras[i].l : ''}</i>`).join('') + '</div>'
+      + '<div class="letras">' + J.mez.map(x => `<button class="letra" ${usadas.includes(x.i) ? 'disabled' : ''} onclick="J.letras.push({l:'${x.l}',i:${x.i}});pintarJuego()">${x.l}</button>`).join('') + '</div>'
+      + (J.letras.length ? '<div style="text-align:center"><button class="mini" onclick="J.letras.pop();pintarJuego()">↶ Borrar letra</button></div>' : '');
+  } else if (p.tipo === 'pares') {
+    if (!J.der) J.der = mezclar(p.der);
+    g.innerHTML = '<div class="pares">' + p.izq.map(([id, t]) => `<div class="par"><b>${esc(t)}</b><span>→</span><select onchange="J.pares['${id}']=this.value"><option value="">Elegí…</option>${J.der.map(([d, dt]) => `<option value="${d}" ${J.pares[id] === d ? 'selected' : ''}>${esc(dt)}</option>`).join('')}</select></div>`).join('') + '</div>';
+  } else if (p.tipo === 'numero') {
+    g.innerHTML = `<input class="inp" id="inp" type="number" inputmode="numeric" min="0" placeholder="?" onkeydown="if(event.key==='Enter')responder()"><div style="text-align:center;color:#8A8AAA;font-size:13px;margin-top:6px">${p.unidad || ''}</div>`;
+  } else if (p.tipo === 'texto') {
+    g.innerHTML = `<input class="inp" id="inp" type="text" maxlength="${p.largo || 20}" autocomplete="off" autocapitalize="characters" placeholder="${'_ '.repeat(p.largo || 6).trim()}" style="letter-spacing:.2em;text-transform:uppercase" onkeydown="if(event.key==='Enter')responder()">`;
+  }
+}
+function armarRespuesta() {
+  const p = J.p;
+  if (p.tipo === 'opciones') return J.sel;
+  if (p.tipo === 'orden') return J.orden.length === p.items.length ? J.orden.join(',') : null;
+  if (p.tipo === 'anagrama') return J.letras.length === p.largo ? J.letras.map(x => x.l).join('') : null;
+  if (p.tipo === 'pares') return p.izq.every(([id]) => J.pares[id]) ? p.izq.map(([id]) => id + ':' + J.pares[id]).join(',') : null;
+  const v = ($('inp')?.value || '').trim(); return v || null;
+}
+const MAL = ['Casi… probá de nuevo.', 'Mmm, no. ¿Le diste una mirada a la pista?', 'No es esa. La respuesta está en el blog 😉', 'Todavía no. ¡Otra vuelta!'];
+let malN = 0;
+async function responder() {
+  const r = armarRespuesta(), m = $('msg'), b = $('resp');
+  if (!r) { m.className = 'msg mal'; m.textContent = 'Completá tu respuesta primero.'; return; }
+  b.disabled = true; b.textContent = 'Revisando…';
+  const { data, error } = await supa.rpc('adviento_responder', { p_n: J.p.n, p_resp: r });
+  b.disabled = false; b.textContent = 'Responder';
+  if (error || !data) { m.className = 'msg mal'; m.textContent = 'Se cortó la conexión. Probá de nuevo.'; return; }
+  if (data.error === 'login') return abrirLogin();
+  if (data.error === 'cerrada') { m.className = 'msg mal'; m.textContent = 'Esta puerta todavía no abrió.'; return; }
+  if (data.error === 'intentos') { m.className = 'msg mal'; m.textContent = 'Muchos intentos por hoy en esta puerta. Mirá la pista y volvé más tarde.'; return; }
+  if (!data.ok) {
+    m.className = 'msg mal'; m.textContent = MAL[malN++ % MAL.length];
+    $('md').classList.remove('shake'); void $('md').offsetWidth; $('md').classList.add('shake');
+    track('adviento_respuesta_mal', { puerta: J.p.n }); return;
+  }
+  track('adviento_puerta_ok', { puerta: J.p.n, total: data.total });
+  if (!hecha(J.p.n)) EST.completas.push({ n: J.p.n, at: new Date().toISOString() });
+  if (data.cupon) { const { data: e } = await supa.rpc('adviento_estado'); if (e) EST = e; track('adviento_completo'); }
+  pintar(); confeti(data.total === 12);
+  verReceta(J.p.n, true, data.total);
+}
+function verReceta(n, recien, total) {
+  const r = RECETAS[n], p = PUERTAS[n-1];
+  const tope = recien ? `<div class="festejo"><div class="big">${total === 12 ? '🎉' : '🎁'}</div><b>${total === 12 ? '¡Completaste los 12 días!' : '¡Bien ahí! Puerta ' + n + ' resuelta'}</b><p style="color:#4A4A6A;font-size:14px;margin-top:4px">${total === 12 ? 'Tu cupón del 10% ya está listo.' : 'Llevás ' + total + ' de 12. Esta es tu receta:'}</p></div>` : '';
+  abrirMd(`${tope}<div class="kick"><span>Día ${n}</span>Receta desbloqueada</div><h3>${esc(r.titulo)}</h3>
+    <div class="receta"><p class="rint">${esc(r.intro)}</p>
+    <h5>Ingredientes</h5><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    <h5>Paso a paso</h5><ol>${r.pasos.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
+    <div class="tip">👨‍🍳 ${esc(r.tip)}</div></div>
+    <div class="acc-md">${total === 12 ? '<button class="btn btn-gold" onclick="cerrar();document.getElementById(\'final\').scrollIntoView({behavior:\'smooth\'})">Ver mi cupón</button>' : ''}<button class="btn btn-gh" style="color:#0D1B2A;border-color:#D8CFBF" onclick="cerrar()">Volver al calendario</button><a class="btn btn-gh" style="color:#0D1B2A;border-color:#D8CFBF" href="${p.pista[2]}" target="_blank" rel="noopener">Leer la nota ↗</a></div>`);
+}
+function copiar(c) { navigator.clipboard?.writeText(c); const t = event?.target; if (t) { const o = t.textContent; t.textContent = '✓ Copiado'; setTimeout(() => t.textContent = o, 1500); } }
+function compartir() {
+  const d = { title: 'Los 12 días de Celestia', text: '12 juegos de cocina, 12 recetas para las fiestas y 10% de regalo. ¿Te animás?', url: location.origin + '/adviento' };
+  if (navigator.share) navigator.share(d).catch(() => {}); else { navigator.clipboard?.writeText(d.url); alert('Link copiado: ' + d.url); }
+  track('adviento_compartir');
+}
+
+/* ───── efectos ───── */
+function confeti(grande) {
+  const c = $('confeti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const col = ['#C9A84C', '#E8C96A', '#FAF6EF', '#4CAF7D', '#E0735B'];
+  const P = Array.from({ length: grande ? 220 : 90 }, () => ({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, c: col[Math.floor(Math.random() * col.length)], r: Math.random() * 6 }));
+  let t = 0; (function f() { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); x.restore(); }); if (++t < 140) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height); })();
+}
+(function nieve() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('nieve'), x = c.getContext('2d'); let W, H; const F = [];
+  const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; rs(); addEventListener('resize', rs);
+  for (let i = 0; i < 60; i++) F.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, v: Math.random() * .4 + .15 });
+  (function f() { x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(232,201,106,.55)'; F.forEach(p => { p.y += p.v; p.x += Math.sin(p.y / 40) * .2; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.3); x.fill(); }); requestAnimationFrame(f); })();
+})();
+
+supa.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') cargar(); });
+pintar(); cargar();
+track('adviento_vista');
+</script>
+</body>
+</html>

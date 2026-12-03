@@ -1,1 +1,5 @@
 __pycache__/
+
+# respuestas del calendario: nunca al repo (es público)
+supabase/*privado*.sql
+supabase/adviento.sql

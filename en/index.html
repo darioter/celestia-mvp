@@ -6030,6 +6030,13 @@ function collectForm4() {
 // marcado como auto_primera_compra dentro de su vigencia.
 async function verificarCuponDisponible() {
   try {
+    // Cupón del Calendario de Adviento (10%, a nombre del usuario logueado)
+    if ((typeof _session !== 'undefined' && _session) || (typeof clientePerfil !== 'undefined' && clientePerfil)) {
+      try {
+        const { data: adv } = await supa.rpc('mi_cupon_adviento');
+        if (Array.isArray(adv) && adv[0]) { state.cuponAplicado = { ...adv[0], _adviento: true }; return; }
+      } catch (e) {}
+    }
     const email = state.email || clientePerfil?.email;
     if (!email) { state.cuponAplicado = null; return; }
     const hoy = new Date().toISOString().slice(0, 10);
@@ -6106,7 +6113,7 @@ async function renderResumen() {
     ${ingredientes ? `
     ${descuentoCupon > 0 ? `
     <div class="resumen-row">
-      <div class="resumen-label" style="color:#4caf7d;">✦ Descuento de bienvenida</div>
+      <div class="resumen-label" style="color:#4caf7d;">✦ ${state.cuponAplicado && state.cuponAplicado._adviento ? 'Calendario de Adviento · 10%' : 'Descuento de bienvenida'}</div>
       <div class="resumen-val" style="color:#4caf7d;">−${fmt(descuentoCupon)}</div>
     </div>` : ''}
     ${extrasHTML}
@@ -6146,7 +6153,7 @@ async function renderResumen() {
     `*Turno:* ${state.turno === 'almuerzo' ? t('almuerzo_label') : t('cena_label')}\n` +
     `*Personas:* ${state.personas}\n` +
     `*Direccion:* ${state.dir}\n\n` +
-    (descuentoCupon > 0 ? `*Descuento de bienvenida:* -${fmt(descuentoCupon)}\n` : '') +
+    (descuentoCupon > 0 ? `*${state.cuponAplicado && state.cuponAplicado._adviento ? 'Calendario de Adviento (' + state.cuponAplicado.codigo + ')' : 'Descuento de bienvenida'}:* -${fmt(descuentoCupon)}\n` : '') +
     `*Total (todo incluido):* ${fmt(totalFinal)}\n` +
     `\n*Contacto:* ${state.nombre}\n` +
     `*Telefono:* ${state.tel}\n` +
@@ -8695,6 +8702,7 @@ html.lang-en .b-es{display:none!important}html:not(.lang-en) .b-en{display:none!
 @media(max-width:900px){#beta-landing #bl-aprende{padding:44px 18px 0!important}#beta-landing #bl-capsulas{padding-top:40px!important}#beta-landing .bl-ap{grid-template-columns:1fr!important}#beta-landing .bl-ap-img{min-height:220px!important}#beta-landing .bl-ap-img::after{background:linear-gradient(180deg,rgba(13,27,42,0) 50%,#0D1B2A)!important}#beta-landing .bl-ap-tx{padding:24px 22px 28px!important}#beta-landing .bl-ap-h{font-size:26px!important}}
 </style>
 <script src="/js/i18n.js"></script>
+<!--ADVIENTO-START--><style>html body #adv-pill.on{display:inline-flex!important}#adv-pill{position:fixed;left:16px;bottom:18px;z-index:900;display:none;align-items:center;gap:10px;background:#0D1B2A;color:#FAF6EF;border:1px solid #C9A84C;border-radius:999px;padding:8px 10px 8px 8px;font:600 13px 'DM Sans',sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:advIn .6s .8s both}#adv-pill b{background:#C9A84C;color:#0D1B2A;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}#adv-pill small{display:block;font-weight:400;font-size:11px;color:rgba(250,246,239,.65)}#adv-pill .adv-x{margin-left:4px;color:rgba(250,246,239,.5);font-size:14px;padding:2px 4px}@keyframes advIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}@media(max-width:520px){#adv-pill{left:12px;bottom:14px;font-size:12px}}</style><a id="adv-pill" href="/adviento?utm_source=home&amp;utm_medium=pill&amp;utm_campaign=adviento" data-no-tr><b>🎁</b><span>Los 12 días de Celestia<small>Jugá y llevate 10%</small></span><span class="adv-x" role="button" aria-label="Cerrar" onclick="event.preventDefault();event.stopPropagation();this.parentNode.classList.remove('on');try{sessionStorage.setItem('advX','1')}catch(e){}">✕</span></a><script>(function(){var d=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);var x=false;try{x=sessionStorage.getItem('advX')}catch(e){}if(d>='2026-12-03'&&d<='2027-01-06'&&!x&&location.pathname.indexOf('/en')!==0){var p=document.getElementById('adv-pill');if(d<'2026-12-13')p.querySelector('small').textContent='Arranca el 13/12 · ganá 10%';var bl=document.getElementById('beta-landing');if(bl)bl.appendChild(p);p.classList.add('on');}})();</script><!--ADVIENTO-END-->
 </body>
 </html>
 

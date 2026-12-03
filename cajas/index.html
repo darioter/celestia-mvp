@@ -1002,7 +1002,7 @@ async function aplicarCupon(cod, silencioso) {
   const msg = t => { const m = document.getElementById('cup-msg'); if (m && !silencioso) { m.className = 'cup-msg'; m.textContent = t; } };
   if (!cod) return msg('Escribí el código.');
   try {
-    const r = await fetch(SUPA.url + '/rest/v1/cupones_descuento?codigo=ilike.' + encodeURIComponent(cod) + '&activo=eq.true&select=id,codigo,tipo,valor,fecha_inicio,fecha_fin,usos_maximos,usos_actuales&limit=1', { headers: HDR });
+    const r = await fetch(SUPA.url + '/rest/v1/rpc/validar_cupon', { method: 'POST', headers: { ...HDR, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_codigo: cod }) });
     const j = r.ok ? await r.json() : [], c = j && j[0], hoy = iso(new Date());
     if (!c) return msg('Ese código no existe o ya no está activo.');
     if ((c.fecha_inicio && c.fecha_inicio > hoy) || (c.fecha_fin && c.fecha_fin < hoy)) return msg('Ese cupón no está vigente.');
