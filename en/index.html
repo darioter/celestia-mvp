@@ -8196,9 +8196,9 @@ a.mc2-btn{display:block;text-align:center;text-decoration:none;box-sizing:border
     if(!mostrar)return;
     var per=parseInt(st.personas)||st.calcPersonas||4;
     var fin=(st.calcDia||'finde')==='finde';try{if(st.fecha&&typeof esFinde==='function')fin=esFinde(st.fecha);}catch(_){}
-    var tot='';try{var h=calcHonorario(st.menu.id,per,fin);var ing=calcIngredientes(st.menu,per)||0;tot=fmt(h.total+ing);}catch(_){}
+    var tot='',exs=[];try{var h=calcHonorario(st.menu.id,per,fin);var ing=calcIngredientes(st.menu,per)||0;var ex={total:0,items:[]};try{if(typeof calcExtras==='function')ex=calcExtras(per)||ex;}catch(_){}exs=ex.items||[];tot=fmt(h.total+ing+(ex.total||0));}catch(_){}
     var turno=st.turno==='almuerzo'?'Almuerzo':st.turno==='cena'?'Cena':'';
-    var key=[st.menu.id,per,st.fecha,st.turno,tot,st.zona].join('|');if(key===ultimo)return;ultimo=key;
+    var key=[st.menu.id,per,st.fecha,st.turno,tot,st.zona,exs.map(function(x){return x.txt;}).join(',')].join('|');if(key===ultimo)return;ultimo=key;
     var img=st.menu.id===1?'/img/svc-3pasos.webp':'/img/svc-7pasos.webp';
     var ref=window.celestiaMenuRef;
     aside.innerHTML='<div class="rv-img" style="background-image:url(\''+img+'\')"></div><div class="rv-b"><span class="rv-tg">✦ Tu experiencia</span><div class="rv-n">'+(st.menu.nombre||'')+'</div>'+
@@ -8206,6 +8206,7 @@ a.mc2-btn{display:block;text-align:center;text-decoration:none;box-sizing:border
       '<div class="rv-r"><span>Personas</span><span>'+per+'</span></div>'+
       '<div class="rv-r"><span>Fecha</span><span>'+(st.fecha?fechaTxt(st.fecha):'<span class="rv-pend">a elegir</span>')+'</span></div>'+
       '<div class="rv-r"><span>Turno</span><span>'+(turno||'<span class="rv-pend">a elegir</span>')+'</span></div>'+
+      exs.map(function(x){return '<div class="rv-r"><span>+ '+x.txt.replace(/</g,'&lt;')+'</span><span>'+fmt(x.monto)+'</span></div>';}).join('')+
       (tot?'<div class="rv-tot"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,246,239,.55)">Total · todo incluido</span><b>'+tot+'</b></div>':'')+
       '<div class="rv-nota">Servicio, asistentes e ingredientes incluidos'+(fin?' (tarifa fin de semana)':'')+'. El importe puede variar según el menú: lo confirmamos antes de la seña.</div></div>';
   }
