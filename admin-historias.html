@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicom.jpg">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/turnstile.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="/js/mp4-muxer.js"></script>
 <style>
@@ -321,7 +322,8 @@ const marcarUsado = (k) => { USADOS[k] = Date.now(); try { localStorage.setItem(
 /* ───────── sesión ───────── */
 async function login() {
   const email = document.getElementById('l-email').value.trim(), password = document.getElementById('l-pwd').value;
-  const { error } = await supa.auth.signInWithPassword({ email, password });
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+  const { error } = await supa.auth.signInWithPassword({ email, password, options: { captchaToken } });
   if (error) { document.getElementById('l-err').style.display = 'block'; return; }
   entrar();
 }

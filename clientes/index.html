@@ -6,6 +6,7 @@
 <title>Celestia · Mi perfil</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/turnstile.js?v=1"></script>
 <script src="/priv-files.js?v=1"></script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -629,8 +630,9 @@ async function doReset() {
   document.getElementById('reset-error').textContent = '';
   document.getElementById('reset-ok').style.display = 'none';
   if (!email) { document.getElementById('reset-error').textContent = 'Ingresá tu email'; return; }
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
   const { error } = await supa.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + '/clientes'
+    redirectTo: window.location.origin + '/clientes', captchaToken
   });
   if (error) { document.getElementById('reset-error').textContent = error.message; return; }
   document.getElementById('reset-ok').style.display = 'block';
@@ -647,7 +649,8 @@ async function doLogin() {
   const email = document.getElementById('login-email').value.trim();
   const pwd = document.getElementById('login-pwd').value;
   document.getElementById('login-error').textContent = '';
-  const { data, error } = await supa.auth.signInWithPassword({ email, password: pwd });
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+  const { data, error } = await supa.auth.signInWithPassword({ email, password: pwd, options: { captchaToken } });
   if (error) { document.getElementById('login-error').textContent = 'Email o contraseña incorrectos'; return; }
   currentUser = data.user;
   mostrarPortal();
@@ -660,7 +663,7 @@ async function doRegister() {
   document.getElementById('reg-error').textContent = '';
   if (!nombre || !email || !pwd) { document.getElementById('reg-error').textContent = 'Completá todos los campos'; return; }
   if (pwd.length < 6) { document.getElementById('reg-error').textContent = 'La contraseña debe tener al menos 6 caracteres'; return; }
-  const { data, error } = await supa.auth.signUp({ email, password: pwd, options: { data: { full_name: nombre }, emailRedirectTo: location.origin + '/clientes' } });
+  const { data, error } = await supa.auth.signUp({ email, password: pwd, options: { data: { full_name: nombre }, emailRedirectTo: location.origin + '/clientes', captchaToken: await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined) } });
   if (error) { document.getElementById('reg-error').textContent = error.message; return; }
   if (!data.session) {
     // Confirmación por mail obligatoria

@@ -6,6 +6,7 @@
 <title>Celestia · Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/turnstile.js?v=1"></script>
 <script src="/priv-files.js?v=1"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -2363,7 +2364,8 @@ async function olvideClave() {
   const email = (document.getElementById('email-input').value || '').trim();
   const m = document.getElementById('login-msg');
   if (!/.+@.+\..+/.test(email)) { m.textContent = 'Escribí tu email arriba y volvé a tocar el link.'; m.style.display = 'block'; return; }
-  const { error } = await supa.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/admin' });
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+  const { error } = await supa.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/admin', captchaToken });
   m.textContent = error ? 'No se pudo enviar: ' + error.message : '✓ Te mandamos un mail con el link para crear una contraseña nueva.'; m.style.display = 'block';
 }
 supa.auth.onAuthStateChange(async (ev) => {
@@ -3008,7 +3010,8 @@ function entrarAdmin() {
 async function login() {
   const email = document.getElementById('email-input').value;
   const pwd = document.getElementById('pwd-input').value;
-  const { data: li, error } = await supa.auth.signInWithPassword({ email, password: pwd });
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+  const { data: li, error } = await supa.auth.signInWithPassword({ email, password: pwd, options: { captchaToken } });
   if (!error && !esAdminEmail(li.user && li.user.email)) { await supa.auth.signOut(); document.getElementById('login-error').textContent = 'Ese usuario no tiene acceso al admin'; document.getElementById('login-error').style.display = 'block'; return; }
   if (!error) {
     document.getElementById('login-screen').style.display = 'none';

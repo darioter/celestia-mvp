@@ -3286,6 +3286,7 @@ programar();
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/turnstile.js?v=1"></script>
 <script>
 
 
@@ -3737,7 +3738,7 @@ async function registrarseYContinuar() {
   const pass = document.getElementById('auth-pass-reg').value;
   btn.textContent = 'Creando cuenta...'; btn.disabled = true;
   errEl.style.display = 'none';
-  const { data, error } = await supa.auth.signUp({ email, password: pass, options: { data: { full_name: nombre }, emailRedirectTo: location.origin + '/' } });
+  const { data, error } = await supa.auth.signUp({ email, password: pass, options: { data: { full_name: nombre }, emailRedirectTo: location.origin + '/', captchaToken: await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined) } });
   if (error) {
     errEl.textContent = error.message.includes('already') ? t('err_email_registrado') : error.message;
     errEl.style.display = 'block';
@@ -3802,7 +3803,8 @@ async function loginYContinuar() {
   const pass = document.getElementById('auth-pass-login').value;
   btn.textContent = 'Ingresando...'; btn.disabled = true;
   errEl.style.display = 'none';
-  const { data, error } = await supa.auth.signInWithPassword({ email, password: pass });
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+  const { data, error } = await supa.auth.signInWithPassword({ email, password: pass, options: { captchaToken } });
   if (error) {
     errEl.textContent = error.message.includes('Invalid') ? t('err_credenciales') : error.message;
     errEl.style.display = 'block';
@@ -5600,7 +5602,8 @@ async function mpLoginMidFlow() {
   const pass = document.getElementById('mp-auth-pwd').value;
   btn.textContent = 'Ingresando...'; btn.disabled = true;
   errEl.style.display = 'none';
-  const { data, error } = await supa.auth.signInWithPassword({ email, password: pass });
+  const captchaToken = await (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
+  const { data, error } = await supa.auth.signInWithPassword({ email, password: pass, options: { captchaToken } });
   if (error) {
     errEl.textContent = error.message.includes('Invalid') ? t('err_credenciales') : error.message;
     errEl.style.display = 'block';

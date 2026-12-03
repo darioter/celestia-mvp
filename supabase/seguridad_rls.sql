@@ -211,3 +211,27 @@ update public.clientes set avatar_url = 'avatares:' || split_part(split_part(ava
   where avatar_url like '%/storage/v1/object/public/avatares/%';
 update storage.buckets set public = false where id = 'avatares';
 -- Auth: "Confirm email" activado en el panel (Sign In / Providers).
+
+-- ───────── alertas: aviso por mail en cada alta de cuenta o pedido de reseteo ─────────
+-- El endpoint /api/alerta-auth verifica el evento contra Supabase antes de mandar el mail.
+create or replace function public.tg_alerta_auth() returns trigger
+language plpgsql security definer set search_path = public, net as $$
+declare ev text;
+begin
+  if tg_op = 'INSERT' then ev := 'alta';
+  elsif new.recovery_sent_at is distinct from old.recovery_sent_at and new.recovery_sent_at is not null then ev := 'recuperacion';
+  else return new; end if;
+  begin
+    perform net.http_post(
+      url := 'https://www.chefprivado.ar/api/alerta-auth',
+      body := jsonb_build_object('user_id', new.id, 'evento', ev),
+      headers := '{"Content-Type":"application/json"}'::jsonb,
+      timeout_milliseconds := 5000);
+  exception when others then null; -- nunca frenar un alta o login por la alerta
+  end;
+  return new;
+end $$;
+drop trigger if exists alerta_auth_alta on auth.users;
+drop trigger if exists alerta_auth_recupero on auth.users;
+create trigger alerta_auth_alta after insert on auth.users for each row execute function public.tg_alerta_auth();
+create trigger alerta_auth_recupero after update of recovery_sent_at on auth.users for each row execute function public.tg_alerta_auth();
