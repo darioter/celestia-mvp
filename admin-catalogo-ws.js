@@ -34,8 +34,17 @@
 
     /* Cajas */
     var CAJAS = arr(cj, 'const CAJAS = ['), MERC = arr(cj, 'const MERCADITO = ['), OC = obj(cj, 'const OCASIONES = {');
+    // Mínimos y máximos por ocasión (Navidad y Año Nuevo: 8 a 12), leídos de /cajas
+    var MINO = {}, MAXO = {};
+    try { var mo = cj.match(/const MIN_OCASION = (\{[^}]*\}), MAX_OCASION = (\{[^}]*\})/); if (mo) { MINO = new Function('return ' + mo[1])(); MAXO = new Function('return ' + mo[2])(); } } catch (e) {}
     CAJAS.forEach(function (c) {
-      var opts = c.tipo === 'pp' ? (c.personas || []).map(function (p) { return { label: p + ' personas', precio: p * c.pp }; }) : (c.opciones || []);
+      var ocs = c.ocasiones || [], conMin = ocs.filter(function (k) { return MINO[k]; }), soloFiestas = ocs.length && conMin.length === ocs.length;
+      var pmin = soloFiestas ? Math.max.apply(null, conMin.map(function (k) { return MINO[k]; })) : 0, pmax = soloFiestas ? Math.min.apply(null, conMin.map(function (k) { return MAXO[k] || 99; })) : 99;
+      var pers = (c.personas || []).filter(function (p) { return p >= pmin && p <= pmax; });
+      if (soloFiestas && pers.indexOf(pmin) < 0) pers.unshift(pmin);
+      if (soloFiestas && pmax < 99 && pers.indexOf(pmax) < 0) pers.push(pmax);
+      var opts = c.tipo === 'pp' ? pers.map(function (p) { return { label: p + ' personas', precio: p * c.pp }; }) : (c.opciones || []);
+      var notaFiestas = (!soloFiestas && conMin.length && c.tipo === 'pp') ? '\nPara ' + conMin.map(function (k) { return OC[k] && OC[k].nombre; }).filter(Boolean).join(' y ') + ': de ' + MINO[conMin[0]] + ' a ' + (MAXO[conMin[0]] || '') + ' personas.' : (soloFiestas ? '\nDe ' + pmin + ' a ' + pmax + ' personas; para otra cantidad, consultanos.' : '');
       if (!opts.length) return;
       var min = Math.min.apply(null, opts.map(function (o) { return o.precio; }));
       var lead = String(c.lead || '').replace('{mesa}', (opts[0] && opts[0].mesa) || 'para compartir');
@@ -43,7 +52,7 @@
       var menu = (c.menu || []).filter(function (m) { return m[0] !== 'Incluye'; }).map(function (m) { return m[0] + ': ' + m[1]; }).join('\n');
       var desde = c.tipo === 'pp' ? 'Desde ' + $f(c.pp) + ' por persona.' : (opts.length > 1 ? 'Desde ' + $f(min) + '.' : $f(min) + '.');
       add('Cajas para ocasiones', 'caja-' + c.id, c.nombre, c.tipo === 'pp' ? c.pp : min, opts.length > 1 || c.tipo === 'pp',
-        desde + ' ' + lead + '\n\n' + menu + '\n\nOpciones: ' + opts.map(function (o) { return o.label + ' ' + $f(o.precio); }).join(' · ') + (oc.length ? '\nPara: ' + oc.join(', ') + '.' : '') + '\nSe reserva con el 50%; el resto al recibir.',
+        desde + ' ' + lead + '\n\n' + menu + '\n\nOpciones: ' + opts.map(function (o) { return o.label + ' ' + $f(o.precio); }).join(' · ') + (oc.length ? '\nPara: ' + oc.join(', ') + '.' : '') + notaFiestas + '\nSe reserva con el 50%; el resto al recibir.',
         '/cajas' + (c.ocasiones && c.ocasiones.length === 1 ? '?ocasion=' + c.ocasiones[0] : ''), U(c.img, 1080, 1080));
     });
     MERC.filter(function (m) { return !m.cat; }).forEach(function (m) {
