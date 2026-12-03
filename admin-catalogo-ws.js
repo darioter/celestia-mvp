@@ -23,9 +23,9 @@
 
     /* Experiencias en casa */
     add('Experiencias en casa', 'exp-3-pasos', 'Experiencia de 3 pasos en casa', d3, 1,
-      'Desde ' + $f(d3) + ' para 2 personas, todo incluido.\nEntrada, principal y postre cocinados en tu casa con presentación de restaurante. Compras, cocina, servicio y limpieza incluidos. De 2 a 12 personas, en CABA y GBA.\nReservar no tiene costo: la fecha se confirma con la seña.', '/?reservar=3', U('/img/svc-3pasos.webp'));
+      'Desde ' + $f(d3) + ' para 2 personas, todo incluido.\nEntrada, principal y postre cocinados en tu casa con presentación de restaurante. Compras, cocina, servicio y limpieza incluidos. De 2 a 12 personas, en CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.\nReservar no tiene costo: la fecha se confirma con la seña.', '/?reservar=3', U('/img/svc-3pasos.webp'));
     add('Experiencias en casa', 'exp-7-pasos', 'Degustación de 7 pasos en casa', d7, 1,
-      'Desde ' + $f(d7) + ' para 2 personas, todo incluido.\nUn menú degustación completo, del bocado de bienvenida al postre: técnica, producto y emoción. Ideal para aniversarios y fechas especiales. CABA y GBA.', '/?reservar=7', U('/img/svc-7pasos.webp'));
+      'Desde ' + $f(d7) + ' para 2 personas, todo incluido.\nUn menú degustación completo, del bocado de bienvenida al postre: técnica, producto y emoción. Ideal para aniversarios y fechas especiales. CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.', '/?reservar=7', U('/img/svc-7pasos.webp'));
     /* Chef semanal */
     add('Chef semanal', 'chef-semanal', 'Chef semanal', 480000, 1,
       'Desde $480.000 por jornada.\nCocino en tu casa unas 6–7 hs: entre 10 y 12 preparaciones y comida para unos 4 días, refrigerada y congelada. Ordeno y limpio antes de irme. Ingredientes y viáticos aparte.', '/?reservar=semanal', U('/img/svc-viandas.webp'));
@@ -52,7 +52,7 @@
       var menu = (c.menu || []).filter(function (m) { return m[0] !== 'Incluye'; }).map(function (m) { return m[0] + ': ' + m[1]; }).join('\n');
       var desde = c.tipo === 'pp' ? 'Desde ' + $f(c.pp) + ' por persona.' : (opts.length > 1 ? 'Desde ' + $f(min) + '.' : $f(min) + '.');
       add('Cajas para ocasiones', 'caja-' + c.id, c.nombre, c.tipo === 'pp' ? c.pp : min, opts.length > 1 || c.tipo === 'pp',
-        desde + ' ' + lead + '\n\n' + menu + '\n\nOpciones: ' + opts.map(function (o) { return o.label + ' ' + $f(o.precio); }).join(' · ') + (oc.length ? '\nPara: ' + oc.join(', ') + '.' : '') + notaFiestas + '\nSe reserva con el 50%; el resto al recibir.',
+        desde + ' ' + lead + '\n\n' + menu + '\n\nOpciones: ' + opts.map(function (o) { return o.label + ' ' + $f(o.precio); }).join(' · ') + (oc.length ? '\nPara: ' + oc.join(', ') + '.' : '') + notaFiestas + '\nEl menú se puede adaptar a tus gustos, alergias o restricciones.\nSe reserva con el 50%; el resto al recibir.',
         '/cajas' + (c.ocasiones && c.ocasiones.length === 1 ? '?ocasion=' + c.ocasiones[0] : ''), U(c.img, 1080, 1080));
     });
     MERC.filter(function (m) { return !m.cat; }).forEach(function (m) {
