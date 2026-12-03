@@ -3049,7 +3049,7 @@ programar();
           <button type="button" class="mp2-o" id="mpf-compras-cliente" onclick="mpSetCompras('cliente')"><b>Las hacés vos</b><small>Me dejás todo en casa antes de la jornada</small></button>
         </div>
         </div>
-        <style>.mpm-que{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}.mpm-que>div{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#2b3a4a;background:rgba(93,191,135,.1);border:1px solid rgba(93,191,135,.45)}.mpm-que>div+div{background:rgba(232,160,107,.1);border-color:rgba(232,160,107,.5)}.mpm-que b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:#2E8B57}.mpm-que>div+div b{color:#C0622E}.mpm-que a{color:#9A7B2C;font-weight:600}@media(max-width:600px){.mpm-que{grid-template-columns:1fr}}</style><div id="mp2-q-mise" hidden>
+        <style>.mpm-que{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}.mpm-que>div{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#2b3a4a;background:rgba(93,191,135,.1);border:1px solid rgba(93,191,135,.45)}.mpm-que>div+div{background:rgba(232,160,107,.1);border-color:rgba(232,160,107,.5)}.mpm-que b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:#2E8B57}.mpm-que>div+div b{color:#C0622E}.mpm-que a{color:#9A7B2C;font-weight:600}@media(max-width:600px){.mpm-que{grid-template-columns:1fr}}</style><style>.alc-exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;text-align:left}.alc-exp>div{border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45;background:rgba(93,191,135,.1);border:1px solid rgba(93,191,135,.45)}.alc-exp>div+div{background:rgba(232,160,107,.1);border-color:rgba(232,160,107,.5)}.alc-exp b{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;color:#4FAE7A}.alc-exp>div+div b{color:#D4844F}.alc-exp em{font-style:normal;font-weight:600}@media(max-width:600px){.alc-exp{grid-template-columns:1fr}}</style><div id="mp2-q-mise" hidden>
         <div class="mp2-q"><span class="mp2-qn">2</span><div><span class="mp2-qt">¿Cuántas jornadas de mise en place?</span><span class="mp2-qs">Se cobra por jornada: en ese tiempo te dejo lavado, cortado y porcionado todo lo que se pueda. Abajo ves cuánto rinde, aproximado.</span></div></div>
         <div class="mpm-que"><div><b>✓ Incluye</b><span>Lavar, pelar, cortar, porcionar, envasar y etiquetar. Te queda todo listo en la heladera y el freezer para cocinar rápido.</span></div><div><b>✕ No incluye</b><span>Cocciones, salsas, masas, marinados ni armado de platos. Si querés los platos terminados, elegí <a href="#" onclick="event.preventDefault();mpModo('comidas')">Comidas listas</a>.</span></div></div>
         <div class="mp2-opts mp2-4">
@@ -4415,6 +4415,11 @@ const state = {
 // El servicio dura lo mismo en almuerzo o cena: 2 h (3 pasos) o 3 h (7 pasos) desde el inicio, + 1 h de llegada antes.
 const VALOR_HORA_EQUIPO = 40000;                 // por persona del equipo, por hora o fracción
 function horasServicio(menu) { return menu && menu.id === 2 ? 3 : 2; }
+// Alcance del servicio en las experiencias: qué hace el equipo durante la cena y qué es el adicional "Servicio de mesa"
+function alcanceExpHTML() {
+  return '<div class="alc-exp"><div><b>✓ Durante la experiencia</b><span>Emplatamos cada paso, llevamos los platos a la mesa, los retiramos y cambiamos los cubiertos cuando hace falta, hasta el postre.</span></div>' +
+    '<div><b>✕ No incluye</b><span>Armar ni poner la mesa (mantel, vajilla, copas, decoración) ni servir agua, vinos u otras bebidas durante la cena. Para eso está el adicional <em>Servicio de mesa</em>.</span></div></div>';
+}
 function calcExtras(personas) {
   const n = parseInt(personas) || 4;
   const equipo = 1 + cantAsistentes(n);          // chef + asistentes
@@ -4974,7 +4979,7 @@ function renderDesglose() {
       </div>
       <div class="calc-pp">~${fmt(Math.round(total / personas))} por persona</div>
       <div class="calc-context">Incluye la planificación del menú, la visita previa a tu domicilio, las compras y los ingredientes, el mise en place, el servicio completo con asistentes y el cierre. El importe puede variar según el menú y los detalles que definamos: te lo confirmamos junto con el menú, antes de la seña. Las bebidas corren por cuenta del anfitrión; si lo deseás, Daro puede recomendar maridajes según el menú elegido.</div>
-      <div class="calc-context" style="margin-top:8px;opacity:.85">Incluye el emplatado, el pase de los platos a la mesa y el retiro de la vajilla hasta el postre. No incluye el servicio de mesa (armado y decoración de la mesa, fajinado de copas y cristalería, recarga de agua, descorche y servicio de vinos): podés sumarlo como adicional al reservar. Llegamos 1 hora antes del inicio pactado; el servicio dura 2 horas en la experiencia de 3 pasos y 3 horas en la de 7, y termina al retirar el postre (la sobremesa no está incluida). Si el inicio se demora o el servicio se extiende, cada hora extra o fracción se cobra $40.000 por persona del equipo.</div>
+      ${alcanceExpHTML()}<div class="calc-context" style="margin-top:8px;opacity:.85">Llegamos 1 hora antes del inicio pactado; el servicio dura 2 horas en la experiencia de 3 pasos y 3 horas en la de 7, y termina al retirar el postre (la sobremesa no está incluida). Si el inicio se demora o el servicio se extiende, cada hora extra o fracción se cobra $40.000 por persona del equipo.</div>
     </div>`;
 
   document.getElementById('desglose-content').innerHTML = html;
@@ -6058,7 +6063,7 @@ async function renderResumen() {
     <div class="rx-box">
       <div class="rx-tit">Adicionales <span>opcionales</span></div>
       <label class="rx-op"><input type="checkbox" class="rx-ck" ${state.extraMesa ? 'checked' : ''} onchange="setExtra('extraMesa', this.checked)">
-        <span><b>Servicio de mesa</b> · ${mozoTxt}<small>Armado y decoración de la mesa, fajinado de copas y cristalería, recarga de agua, descorche y servicio de vinos.</small></span>
+        <span><b>Servicio de mesa</b> · ${mozoTxt}<small>Armado y decoración de la mesa, fajinado de copas, servicio de agua, vinos y bebidas durante toda la cena, y descorche.</small></span>
         <em>${fmt(ex.mozos * (ex.hs + 1) * VALOR_HORA_EQUIPO)}</em></label>
       <div class="rx-op"><span><b>Sobremesa con el equipo</b><small>El servicio termina al retirar el postre (${ex.hs} h desde el inicio). Si querés que nos quedemos más, cada hora suma ${fmt(VALOR_HORA_EQUIPO)} por persona del equipo.</small></span>
         </div>
@@ -6094,7 +6099,7 @@ async function renderResumen() {
       <div class="resumen-label" style="color:var(--gold-light);">Total · todo incluido</div>
       <div class="resumen-val" style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--gold-light);">${fmt(totalFinal)}</div>
     </div>
-    <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(201,168,76,0.14);border:1px solid rgba(201,168,76,0.45);font-size:12.5px;line-height:1.5;color:inherit">&#9432; Incluye servicio, asistentes e ingredientes. El importe puede variar según el menú y los detalles: te lo confirmamos junto con el menú, antes de la seña.<br><span style="opacity:.85">Incluye el emplatado, el pase de los platos a la mesa y el retiro de la vajilla hasta el postre. No incluye el servicio de mesa (armado y decoración de la mesa, fajinado de copas y cristalería, recarga de agua, descorche y servicio de vinos): podés sumarlo como adicional al reservar. Llegamos 1 hora antes del inicio pactado; el servicio dura 2 horas en la experiencia de 3 pasos y 3 horas en la de 7, y termina al retirar el postre (la sobremesa no está incluida). Si el inicio se demora o el servicio se extiende, cada hora extra o fracción se cobra $40.000 por persona del equipo.</span></div>` : ''}
+    <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(201,168,76,0.14);border:1px solid rgba(201,168,76,0.45);font-size:12.5px;line-height:1.5;color:inherit">&#9432; Incluye servicio, asistentes e ingredientes. El importe puede variar según el menú y los detalles: te lo confirmamos junto con el menú, antes de la seña.<br></div>${alcanceExpHTML()}<div style="font-size:12.5px;line-height:1.5"><span style="opacity:.85">Llegamos 1 hora antes del inicio pactado; el servicio dura 2 horas en la experiencia de 3 pasos y 3 horas en la de 7, y termina al retirar el postre (la sobremesa no está incluida). Si el inicio se demora o el servicio se extiende, cada hora extra o fracción se cobra $40.000 por persona del equipo.</span></div>` : ''}
     <div class="resumen-row">
       <div class="resumen-label">${t('resumen_presencia')}</div>
 

@@ -23,7 +23,7 @@
 
     /* Experiencias en casa */
     add('Experiencias en casa', 'exp-3-pasos', 'Experiencia de 3 pasos en casa', d3, 1,
-      'Desde ' + $f(d3) + ' para 2 personas, todo incluido.\nEntrada, principal y postre cocinados en tu casa con presentación de restaurante. Compras, cocina, servicio y limpieza incluidos. De 2 a 12 personas, en CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.\nReservar no tiene costo: la fecha se confirma con la seña.', '/?reservar=3', U('/img/svc-3pasos.webp'));
+      'Desde ' + $f(d3) + ' para 2 personas, todo incluido.\nEntrada, principal y postre cocinados en tu casa con presentación de restaurante. Compras, cocina y emplatado incluidos: llevamos y retiramos los platos. Armar la mesa y servir bebidas es un adicional. De 2 a 12 personas, en CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.\nReservar no tiene costo: la fecha se confirma con la seña.', '/?reservar=3', U('/img/svc-3pasos.webp'));
     add('Experiencias en casa', 'exp-7-pasos', 'Degustación de 7 pasos en casa', d7, 1,
       'Desde ' + $f(d7) + ' para 2 personas, todo incluido.\nUn menú degustación completo, del bocado de bienvenida al postre: técnica, producto y emoción. Ideal para aniversarios y fechas especiales. CABA y GBA.\nEl menú lo armamos juntos según tus gustos, alergias o restricciones.', '/?reservar=7', U('/img/svc-7pasos.webp'));
     /* Chef semanal */
