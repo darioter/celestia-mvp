@@ -27,8 +27,8 @@
     add('Experiencias en casa', 'exp-7-pasos', 'Degustación de 7 pasos en casa', d7, 1,
       'Desde ' + $f(d7) + ' para 2 personas, todo incluido.\nUn menú degustación completo, del bocado de bienvenida al postre: técnica, producto y emoción. Ideal para aniversarios y fechas especiales. CABA y GBA.', '/?reservar=7', U('/img/svc-7pasos.webp'));
     /* Chef semanal */
-    add('Chef semanal', 'chef-semanal', 'Chef semanal', 400000, 1,
-      'Desde $400.000 por jornada.\nCocino en tu casa unas 6–7 hs: entre 10 y 12 preparaciones y comida para unos 4 días, refrigerada y congelada. Ordeno y limpio antes de irme. Ingredientes y viáticos aparte.', '/?reservar=semanal', U('/img/svc-viandas.webp'));
+    add('Chef semanal', 'chef-semanal', 'Chef semanal', 480000, 1,
+      'Desde $480.000 por jornada.\nCocino en tu casa unas 6–7 hs: entre 10 y 12 preparaciones y comida para unos 4 días, refrigerada y congelada. Ordeno y limpio antes de irme. Ingredientes y viáticos aparte.', '/?reservar=semanal', U('/img/svc-viandas.webp'));
     add('Chef semanal', 'mise-en-place', 'Mise en place en tu casa', 180000, 1,
       'Desde $180.000 la media jornada (4 hs).\nLavo, corto, porciono y etiqueto todo lo que vas a cocinar en la semana. No incluye cocciones ni elaboraciones: vos cocinás con todo listo.', '/?reservar=semanal', U('/img/hx-semanal.webp'));
 

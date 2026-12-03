@@ -19,7 +19,8 @@ def total(menu, p, finde=False):
 mp = re.search(r"const MP_PJ = \{ basico: (\d+), completo: (\d+) \}", IDX)
 MP_PJ = {'basico': int(mp.group(1)), 'completo': int(mp.group(2))}
 COMPRAS = int(re.search(r'const MP_COMPRAS = (\d+)', IDX).group(1))
-MULT = {'1-2': .8, '3-4': 1.0, '5-6': 1.25}
+_mm = re.search(r"const MP_MULT = \{ '1-2': ([\d.]+), '3-4': ([\d.]+), '5-6': ([\d.]+) \}", IDX)
+MULT = {'1-2': float(_mm.group(1)), '3-4': float(_mm.group(2)), '5-6': float(_mm.group(3))}
 def mpp(pp, j, c='basico'): return round(MP_PJ[c] * int(j) * MULT[pp] / 1000) * 1000
 f = lambda n: '$' + f'{n:,}'.replace(',', '.')
 
@@ -95,7 +96,9 @@ def tabla_mp():
 
 VCAL_PRECIOS = None
 def vcal_precios():
-    mult = {2: .8, 3: 1.0, 4: 1.0, 5: 1.25, 6: 1.25, 7: 1.5, 8: 1.5, 9: 1.75, 10: 1.75, 11: 2.0, 12: 2.0}
+    # misma escala que la reserva (MP_MULT) y +0,2 por cada tramo de 2 personas más
+    m12, m34, m56 = MULT['1-2'], MULT['3-4'], MULT['5-6']
+    mult = {2: m12, 3: m34, 4: m34, 5: m56, 6: m56, 7: m56 + .2, 8: m56 + .2, 9: m56 + .4, 10: m56 + .4, 11: m56 + .6, 12: m56 + .6}
     return {p: {'j': round(MP_PJ['basico'] * mult[p] / 1000) * 1000, 'n3': [total(1, p), total(1, p, True)], 'n7': [total(2, p), total(2, p, True)]} for p in range(2, 13)}
 def VCAL():
     return VCAL_TPL.replace('__PRECIOS__', json.dumps(vcal_precios())).replace('__ANON__', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvbHBudXNjcG16cWVhY3NoZnZ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3NjQ3OTQsImV4cCI6MjA5MTM0MDc5NH0.BJOz5Gwkeb1NqID_gkGKD5YlymifMtOwaf8iQMaBCx8')
