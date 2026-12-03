@@ -2,7 +2,7 @@
    La clave de sitio es pública. La secreta va solo en Supabase → Authentication → Attack Protection.
    Mientras SITEKEY esté vacía, celestiaCaptcha() devuelve undefined y todo funciona como antes. */
 (function () {
-  var SITEKEY = '';
+  var SITEKEY = '0x4AAAAAAGekbPatFByBh5T5';
   var cargando = null;
   function cargar() {
     if (window.turnstile) return Promise.resolve();
