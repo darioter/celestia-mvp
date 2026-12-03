@@ -3029,7 +3029,7 @@ programar();
       <div class="mp2-cfg">
       <div class="mp2-modo" role="group" aria-label="Tipo de servicio">
         <button type="button" class="mp2-mo on" id="mp-modo-comidas" onclick="mpModo('comidas')"><i>🍱</i><span><b>Comidas listas</b><small>Cocino y te dejo los platos terminados</small></span></button>
-        <button type="button" class="mp2-mo" id="mp-modo-mise" onclick="mpModo('mise')"><span class="mp2-new">Nuevo</span><i>🔪</i><span><b>Mise en place</b><small>Te dejo todo cortado, porcionado y listo para cocinar</small></span></button>
+        <button type="button" class="mp2-mo" id="mp-modo-mise" onclick="mpModo('mise')"><span class="mp2-new">Nuevo</span><i>🔪</i><span><b>Mise en place</b><small>Lavo, corto y porciono todo: vos cocinás</small></span></button>
       </div>
         <div class="mp2-q"><span class="mp2-qn">1</span><div><span class="mp2-qt">¿Para cuántas personas cocinamos?</span><span class="mp2-qs">Contá a todos los que comen en casa durante la semana.</span></div></div>
         <div class="mp2-opts mp2-3"><button type="button" class="mp2-o" onclick="selectMpFlow('pp','1-2')" id="mpf-pp-1-2"><span class="mp2-ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>1 a 2</b><small>personas</small></button><button type="button" class="mp2-o" onclick="selectMpFlow('pp','3-4')" id="mpf-pp-3-4"><span class="mp2-ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>3 a 4</b><small>personas</small></button><button type="button" class="mp2-o" onclick="selectMpFlow('pp','5-6')" id="mpf-pp-5-6"><span class="mp2-ppl mp2-ppl6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>5 a 6</b><small>personas</small></button></div>
@@ -3049,15 +3049,16 @@ programar();
           <button type="button" class="mp2-o" id="mpf-compras-cliente" onclick="mpSetCompras('cliente')"><b>Las hacés vos</b><small>Me dejás todo en casa antes de la jornada</small></button>
         </div>
         </div>
-        <div id="mp2-q-mise" hidden>
-        <div class="mp2-q"><span class="mp2-qn">2</span><div><span class="mp2-qt">¿Cuántas jornadas de mise en place?</span><span class="mp2-qs">Se cobra por jornada: en ese tiempo te dejo preparado todo lo que se pueda. Abajo ves cuánto rinde, aproximado.</span></div></div>
+        <style>.mpm-que{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}.mpm-que>div{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#2b3a4a;background:rgba(93,191,135,.1);border:1px solid rgba(93,191,135,.45)}.mpm-que>div+div{background:rgba(232,160,107,.1);border-color:rgba(232,160,107,.5)}.mpm-que b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:#2E8B57}.mpm-que>div+div b{color:#C0622E}.mpm-que a{color:#9A7B2C;font-weight:600}@media(max-width:600px){.mpm-que{grid-template-columns:1fr}}</style><div id="mp2-q-mise" hidden>
+        <div class="mp2-q"><span class="mp2-qn">2</span><div><span class="mp2-qt">¿Cuántas jornadas de mise en place?</span><span class="mp2-qs">Se cobra por jornada: en ese tiempo te dejo lavado, cortado y porcionado todo lo que se pueda. Abajo ves cuánto rinde, aproximado.</span></div></div>
+        <div class="mpm-que"><div><b>✓ Incluye</b><span>Lavar, pelar, cortar, porcionar, envasar y etiquetar. Te queda todo listo en la heladera y el freezer para cocinar rápido.</span></div><div><b>✕ No incluye</b><span>Cocciones, salsas, masas, marinados ni armado de platos. Si querés los platos terminados, elegí <a href="#" onclick="event.preventDefault();mpModo('comidas')">Comidas listas</a>.</span></div></div>
         <div class="mp2-opts mp2-4">
           <button type="button" class="mp2-o" id="mpm-jor-05" onclick="mpMise('jor','0.5')"><b>Media jornada</b><small>~4 hs de trabajo</small><span class="mp2-spec"><em id="mpm-pr-05"></em><span class="mpm-rinde" data-j="0.5"></span></span></button>
           <button type="button" class="mp2-o" id="mpm-jor-1" onclick="mpMise('jor','1')"><span class="mp2-badge">Más elegido</span><b>1 jornada</b><small>~8 hs de trabajo</small><span class="mp2-spec"><em id="mpm-pr-1"></em><span class="mpm-rinde" data-j="1"></span></span></button>
           <button type="button" class="mp2-o" id="mpm-jor-2" onclick="mpMise('jor','2')"><b>2 jornadas</b><small>~16 hs de trabajo</small><span class="mp2-spec"><em id="mpm-pr-2"></em><span class="mpm-rinde" data-j="2"></span></span></button>
           <button type="button" class="mp2-o" id="mpm-jor-3" onclick="mpMise('jor','3')"><b>3 jornadas</b><small>~24 hs de trabajo</small><span class="mp2-spec"><em id="mpm-pr-3"></em><span class="mpm-rinde" data-j="3"></span></span></button>
         </div>
-        <div class="mp2-q"><span class="mp2-qn">3</span><div><span class="mp2-qt">¿En qué me enfoco?</span><span class="mp2-qs">Marcá lo que necesitás. No cambia el precio: reparto las horas de la jornada entre lo que elijas. Si la carne o el pollo vienen sin picar, sumá ~2 hs (y hace falta picadora).</span></div></div>
+        <div class="mp2-q"><span class="mp2-qn">3</span><div><span class="mp2-qt">¿En qué me enfoco?</span><span class="mp2-qs">Marcá lo que necesitás. No cambia el precio: reparto las horas de la jornada entre lo que elijas.</span></div></div>
         <div class="mp2-opts mp2-2 mp2-chk" id="mpm-items"></div>
         <div class="mp2-q"><span class="mp2-qn">4</span><div><span class="mp2-qt">¿Quién hace las compras?</span><span class="mp2-qs">Los ingredientes y los insumos de envasado (bolsas zip, separadores, papel, etiquetas) se pagan aparte, al costo, con ticket. Los viáticos dependen de la ubicación y se definen después.</span></div></div>
         <div class="mp2-opts mp2-2">
@@ -5337,7 +5338,7 @@ const mpState = {
   pp: '3-4',
   jornadas: '2',
   comidas: 'basico',
-  modo: 'comidas', mJor: '1', mItems: ['verd','prot','fond','gran','env'], mCompras: 'chef',
+  modo: 'comidas', mJor: '1', mItems: ['verd','prot','arom','env'], mCompras: 'chef',
   fecha: null,
   nombre: '', tel: '', email: '', dir: '', notas: ''
 };
@@ -5351,14 +5352,14 @@ const MP_JMAX = 4;
 // ── Mise en place: se cobra por jornada. Las horas se reparten entre lo elegido y se estima cuánto rinde.
 const MP_HORA = 45000;
 const MISE = {
-  // r = rendimiento por hora, calibrado con pedidos reales (ej.: 7 kg de verdura en ~2,3 hs; 8 kg de hamburguesas en ~1,8 hs)
-  verd: { i: '🥕', t: 'Verduras', d: 'Peladas, cortadas, blanqueadas y embolsadas', h: 0.5, r: 3, u: 'kg' },
-  prot: { i: '🥩', t: 'Proteínas', d: 'Despinadas, porcionadas y marinadas', h: 0.3, r: 3.5, u: 'kg' },
-  form: { i: '🍔', t: 'Hamburguesas y milanesas', d: 'Formadas o empanadas, separadas y listas para el freezer', h: 0.35, r: 4, u: 'kg' },
-  fond: { i: '🍲', t: 'Fondos y salsas base', d: 'Caldos, salsas y aderezos', h: 0.3, r: 2.5, u: 'preparaciones' },
-  gran: { i: '🍚', t: 'Granos y legumbres', d: 'Arroz, quinoa, legumbres cocidas', h: 0.2, r: 2, u: 'kg cocidos' },
-  masa: { i: '🥖', t: 'Masas y panificados', d: 'Masas, tartas, pan, rebozados', h: 0.4, r: 1, u: 'preparaciones' },
-  env:  { i: '🏷️', t: 'Envasado y etiquetado', d: 'Con fecha y uso, ordenado en heladera', h: 0.2, r: 0, u: '' }
+  // Mise en place = SOLO lavado, pelado, corte, porcionado y envasado. Nada de cocciones, salsas, masas, marinados ni armado (eso es "Comidas listas").
+  // r = rendimiento por hora, calibrado con pedidos reales (ej.: 7 kg de verdura en ~2,3 hs)
+  verd: { i: '🥕', t: 'Verduras y hortalizas', d: 'Lavadas, peladas, cortadas y porcionadas', h: 0.45, r: 3, u: 'kg' },
+  prot: { i: '🥩', t: 'Carnes, pollo y pescado', d: 'Desgrasados, despinados, cortados y porcionados', h: 0.3, r: 3.5, u: 'kg' },
+  feta: { i: '🔪', t: 'Fetas para milanesa', d: 'Carne, pollo, berenjena o tofu en fetas, listos para que los empanes', h: 0.2, r: 4, u: 'kg' },
+  arom: { i: '🧄', t: 'Aromáticos y hierbas', d: 'Cebolla, ajo, morrón y hierbas picados; cítricos exprimidos', h: 0.15, r: 2, u: 'kg' },
+  frut: { i: '🍓', t: 'Frutas', d: 'Lavadas, peladas y cortadas para la semana', h: 0.15, r: 4, u: 'kg' },
+  env:  { i: '🏷️', t: 'Envasado y etiquetado', d: 'Con fecha y uso, ordenado en heladera y freezer', h: 0.2, r: 0, u: '' }
 };
 const MISE_PP = { '1-2': 0.75, '3-4': 1, '5-6': 1.3 };
 const MISE_COMPRAS = 60000;
@@ -5396,7 +5397,7 @@ function mpModo(m) {
   if (qc) qc.hidden = m === 'mise'; if (qm) qm.hidden = m !== 'mise';
   const t = document.querySelector('#mp-screen-1 .section-title'), st = document.querySelector('#mp-screen-1 .section-sub');
   if (t) t.textContent = m === 'mise' ? 'Armá tu mise en place' : 'Armá tu semana';
-  if (st) st.textContent = m === 'mise' ? 'Vos cocinás, yo te dejo todo listo: cortado, porcionado, con fondos y salsas base. Calculá el costo al instante.' : 'Tres elecciones y listo: cocino en tu casa y te dejo comida para varios días, refrigerada y congelada.';
+  if (st) st.textContent = m === 'mise' ? 'Vos cocinás, yo te dejo todo lavado, cortado, porcionado y etiquetado. Calculá el costo al instante.' : 'Tres elecciones y listo: cocino en tu casa y te dejo comida para varios días, refrigerada y congelada.';
   if (m === 'mise') mpMise(); else selectMpFlow('comidas', mpState.comidas);
 }
 function mpMise(param, valor) {

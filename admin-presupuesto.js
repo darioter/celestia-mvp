@@ -41,7 +41,7 @@
     opciones: 1, modo: 'menus', menuNombreB: '', platosB: ['', '', ''], etiquetas: null, reservaId: '', pegado: '',
     intro: 'Gracias por pensar en Celestia para esta ocasión. Te comparto la propuesta: un menú diseñado para la fecha, cocinado y servido en tu casa.',
     notas: '', bebidas: 'Bebidas a cargo del anfitrión; sugerimos maridaje para cada paso.',
-    servicio: 'exp', spp: '3-4', sjor: '2', compras: true, mjor: '1', mitems: ['verd', 'prot', 'fond', 'gran', 'env'],
+    servicio: 'exp', spp: '3-4', sjor: '2', compras: true, mjor: '1', mitems: ['verd', 'prot', 'arom', 'env'],
     caja: '', cajaOp: 0, envio: 'z1', extras: [{ d: '', m: '' }, { d: '', m: '' }, { d: '', m: '' }], horario: '', dir: ''
   };
   var f = JSON.parse(JSON.stringify(DEF));
@@ -127,9 +127,10 @@
   // Ingredientes estimados por jornada de chef semanal (10–12 preparaciones, comida para ~4 días). Se ajusta con el índice de la canasta.
   var ING_SEM = { '1-2': 150000, '3-4': 250000, '5-6': 330000 };
   var PP_TXT = { '1-2': '1 a 2 personas', '3-4': '3 a 4 personas', '5-6': '5 a 6 personas' };
-  var MISE = { verd: ['Verduras', 'Peladas, cortadas, blanqueadas y embolsadas'], prot: ['Proteínas', 'Despinadas, porcionadas y marinadas'],
-    form: ['Hamburguesas y milanesas', 'Formadas o empanadas, separadas y listas para el freezer'], fond: ['Fondos y salsas base', 'Caldos, salsas y aderezos'],
-    gran: ['Granos y legumbres', 'Arroz, quinoa, legumbres cocidas'], masa: ['Masas y panificados', 'Masas, tartas, pan, rebozados'], env: ['Envasado y etiquetado', 'Con fecha y uso, ordenado en heladera'] };
+  // Mise en place = solo lavado, corte, porcionado y envasado (sin cocciones ni elaboraciones)
+  var MISE = { verd: ['Verduras y hortalizas', 'Lavadas, peladas, cortadas y porcionadas'], prot: ['Carnes, pollo y pescado', 'Desgrasados, despinados, cortados y porcionados'],
+    feta: ['Fetas para milanesa', 'Carne, pollo, berenjena o tofu en fetas, listos para empanar'], arom: ['Aromáticos y hierbas', 'Cebolla, ajo, morrón y hierbas picados; cítricos exprimidos'],
+    frut: ['Frutas', 'Lavadas, peladas y cortadas para la semana'], env: ['Envasado y etiquetado', 'Con fecha y uso, ordenado en heladera y freezer'] };
   var CAJAS = [], ENVIO = { z1: 12000, z2: 16000, z3: 22000 }, ENVIO_GRATIS = 250000, ENVIO_TXT = { z1: 'CABA', z2: 'GBA cercano', z3: 'GBA más lejos' };
   // Las cajas se leen de la página /cajas, así el presupuesto usa siempre los mismos precios y menús.
   fetch('/cajas/').then(function (r) { return r.text(); }).then(function (h) {
@@ -640,7 +641,7 @@
   var INTRO = {
     exp: DEF.intro,
     semanal: 'Gracias por pensar en Celestia. Te comparto la propuesta de chef semanal: cocino en tu casa y te dejo comida casera para varios días, refrigerada y congelada, con un menú pensado para vos.',
-    mise: 'Gracias por pensar en Celestia. Te comparto la propuesta de mise en place: preparo en tu cocina todo lo que necesitás para cocinar la semana, cortado, porcionado y etiquetado.',
+    mise: 'Gracias por pensar en Celestia. Te comparto la propuesta de mise en place: en tu cocina lavo, corto, porciono y etiqueto todo lo que necesitás para cocinar la semana. No incluye cocciones ni elaboraciones: vos cocinás con todo listo.',
     caja: 'Gracias por pensar en Celestia. Te comparto la propuesta: una caja de chef elaborada artesanalmente, que llega lista para regenerar y servir.',
     libre: 'Gracias por pensar en Celestia. Te comparto la propuesta armada a medida para tu pedido.'
   };

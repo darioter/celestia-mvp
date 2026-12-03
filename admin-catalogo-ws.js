@@ -29,8 +29,8 @@
     /* Chef semanal */
     add('Chef semanal', 'chef-semanal', 'Chef semanal', 400000, 1,
       'Desde $400.000 por jornada.\nCocino en tu casa unas 6–7 hs: entre 10 y 12 preparaciones y comida para unos 4 días, refrigerada y congelada. Ordeno y limpio antes de irme. Ingredientes y viáticos aparte.', '/?reservar=semanal', U('/img/svc-viandas.webp'));
-    add('Chef semanal', 'mise-en-place', 'Mise en place en tu casa', 100000, 1,
-      'Desde $100.000 la media jornada (4 hs).\nTe dejo todo cortado, porcionado y listo para cocinar en la semana: vos solo terminás la cocción.', '/?reservar=semanal', U('/img/hx-semanal.webp'));
+    add('Chef semanal', 'mise-en-place', 'Mise en place en tu casa', 180000, 1,
+      'Desde $180.000 la media jornada (4 hs).\nLavo, corto, porciono y etiqueto todo lo que vas a cocinar en la semana. No incluye cocciones ni elaboraciones: vos cocinás con todo listo.', '/?reservar=semanal', U('/img/hx-semanal.webp'));
 
     /* Cajas */
     var CAJAS = arr(cj, 'const CAJAS = ['), MERC = arr(cj, 'const MERCADITO = ['), OC = obj(cj, 'const OCASIONES = {');
