@@ -2,18 +2,31 @@
 -- Idempotente: se puede correr de nuevo sin romper nada.
 
 -- ───────── helpers ─────────
-create or replace function public.es_admin() returns boolean
-language sql stable security definer set search_path = public as $$
-  select lower(coalesce(auth.jwt()->>'email','')) in ('dario@dali-arquitectura.com.ar','celestiachefs@gmail.com')
-$$;
 
 create or replace function public.es_chef_activo() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.chefs c where c.user_id = auth.uid() and c.estado = 'activo')
 $$;
 
+-- Mail del usuario SOLO si está verificado: entró con Google, confirmó el mail de verdad,
+-- o es una cuenta anterior al 2026-12-03 (las de prueba se borraron). Sin esto, cualquiera podría
+-- registrarse con el mail de un cliente (la confirmación por mail está apagada) y ver sus reservas.
 create or replace function public.mi_email() returns text
-language sql stable as $$ select lower(coalesce(auth.jwt()->>'email','')) $$;
+language sql stable security definer set search_path = public, auth as $$
+  select coalesce((
+    select lower(u.email) from auth.users u
+    where u.id = auth.uid() and (
+      exists (select 1 from auth.identities i where i.user_id = u.id and i.provider = 'google' and lower(i.identity_data->>'email') = lower(u.email))
+      or u.email_confirmed_at > u.created_at + interval '10 seconds'
+      or u.created_at < '2026-12-03'::date)
+  ), '-sin-verificar-')
+$$;
+
+create or replace function public.es_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.mi_email() in ('dario@dali-arquitectura.com.ar','celestiachefs@gmail.com')
+$$;
+
 
 -- ───────── calendario público: solo fecha / turno / estado ─────────
 create or replace view public.reservas_publicas as
@@ -170,3 +183,20 @@ create policy "avatares propios" on storage.objects for all to authenticated
     or ((storage.foldername(name))[1] = 'facturas' and exists (select 1 from public.reservas r where r.id::text = (storage.foldername(name))[2] and r.chef_id = auth.uid()))));
 create policy "avatares admin" on storage.objects for all to authenticated
   using (bucket_id = 'avatares' and public.es_admin()) with check (bucket_id = 'avatares' and public.es_admin());
+
+-- ───────── documentos de chefs (DNI, CV, título, facturas) en bucket PRIVADO ─────────
+-- Antes estaban en "avatares" (público): con el id del chef se podía armar la URL del DNI.
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('docs-chefs', 'docs-chefs', false, 10485760)
+on conflict (id) do update set public = false;
+drop policy if exists "docs chefs propios" on storage.objects;
+drop policy if exists "docs chefs admin" on storage.objects;
+create policy "docs chefs propios" on storage.objects for all to authenticated
+  using (bucket_id = 'docs-chefs' and (
+    ((storage.foldername(name))[1] = 'chefs' and (storage.foldername(name))[2] = auth.uid()::text)
+    or ((storage.foldername(name))[1] = 'facturas' and exists (select 1 from public.reservas r where r.id::text = (storage.foldername(name))[2] and r.chef_id = auth.uid()))))
+  with check (bucket_id = 'docs-chefs' and (
+    ((storage.foldername(name))[1] = 'chefs' and (storage.foldername(name))[2] = auth.uid()::text)
+    or ((storage.foldername(name))[1] = 'facturas' and exists (select 1 from public.reservas r where r.id::text = (storage.foldername(name))[2] and r.chef_id = auth.uid()))));
+create policy "docs chefs admin" on storage.objects for all to authenticated
+  using (bucket_id = 'docs-chefs' and public.es_admin()) with check (bucket_id = 'docs-chefs' and public.es_admin());

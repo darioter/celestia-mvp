@@ -4064,5 +4064,17 @@ async function pagoCaja(id, quitar) {
 </script>
 <script src="/js/menus-ejemplo.js"></script>
 <script src="/admin-presupuesto.js?v=20261203d"></script><script src="/admin-catalogo-ws.js?v=11"></script><script src="/admin-wa-bot.js?v=6"></script><script src="/admin-menus-subir.js?v=20261202b"></script>
+<script>
+/* Documentos privados (DNI, CV, facturas): se guardan como "docs-chefs:<ruta>" y se abren con link firmado de 5 min */
+document.addEventListener('click', async function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="docs-chefs:"]'); if (!a) return;
+  e.preventDefault();
+  var w = window.open('', '_blank');
+  var path = a.getAttribute('href').slice('docs-chefs:'.length).split('?')[0];
+  var r = await supa.storage.from('docs-chefs').createSignedUrl(path, 300);
+  if (r.data && r.data.signedUrl) { if (w) w.location = r.data.signedUrl; else location.href = r.data.signedUrl; }
+  else { if (w) w.close(); alert('No se pudo abrir el documento' + (r.error ? ': ' + r.error.message : '')); }
+}, true);
+</script>
 </body>
 </html>

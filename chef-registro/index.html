@@ -426,24 +426,21 @@ async function enviarSolicitud() {
     // Subir CV
     let cvUrl = null;
     if (uploads['cv']) {
-      await supa.storage.from('avatares').upload(`chefs/${uid}/cv.pdf`, uploads['cv'], {upsert:true});
-      const { data: u } = supa.storage.from('avatares').getPublicUrl(`chefs/${uid}/cv.pdf`);
-      cvUrl = u.publicUrl;
+      await supa.storage.from('docs-chefs').upload(`chefs/${uid}/cv.pdf`, uploads['cv'], {upsert:true});
+      cvUrl = `docs-chefs:chefs/${uid}/cv.pdf`;
     }
 
     // Subir DNI
     let dniFUrl = null, dniDUrl = null;
     if (uploads['dni-f']) {
       const ext = uploads['dni-f'].name.split('.').pop().toLowerCase();
-      await supa.storage.from('avatares').upload(`chefs/${uid}/dni_frente.${ext}`, uploads['dni-f'], {upsert:true});
-      const { data: u } = supa.storage.from('avatares').getPublicUrl(`chefs/${uid}/dni_frente.${ext}`);
-      dniFUrl = u.publicUrl;
+      await supa.storage.from('docs-chefs').upload(`chefs/${uid}/dni_frente.${ext}`, uploads['dni-f'], {upsert:true});
+      dniFUrl = `docs-chefs:chefs/${uid}/dni_frente.${ext}`;
     }
     if (uploads['dni-d']) {
       const ext = uploads['dni-d'].name.split('.').pop().toLowerCase();
-      await supa.storage.from('avatares').upload(`chefs/${uid}/dni_dorso.${ext}`, uploads['dni-d'], {upsert:true});
-      const { data: u } = supa.storage.from('avatares').getPublicUrl(`chefs/${uid}/dni_dorso.${ext}`);
-      dniDUrl = u.publicUrl;
+      await supa.storage.from('docs-chefs').upload(`chefs/${uid}/dni_dorso.${ext}`, uploads['dni-d'], {upsert:true});
+      dniDUrl = `docs-chefs:chefs/${uid}/dni_dorso.${ext}`;
     }
 
     // Guardar en tabla chefs
