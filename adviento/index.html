@@ -370,7 +370,8 @@ function abrirLogin(modo) {
 }
 async function google() {
   track('adviento_login_google');
-  await supa.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/adviento' } });
+  try { sessionStorage.setItem('volverA', '/adviento'); } catch (e) {}
+  await supa.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/clientes' } });
 }
 const cap = () => (window.celestiaCaptcha ? celestiaCaptcha().catch(() => undefined) : undefined);
 async function entrar() {
@@ -390,10 +391,11 @@ async function registrar() {
   if (!full_name || !email || password.length < 6) { m.className = 'msg mal'; m.textContent = 'Completá nombre, mail y una contraseña de 6 caracteres o más.'; return; }
   b.disabled = true; b.textContent = 'Creando…';
   const captchaToken = await cap();
-  const { data, error } = await supa.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: location.origin + '/adviento', captchaToken } });
+  try { sessionStorage.setItem('volverA', '/adviento'); } catch (e) {}
+  const { data, error } = await supa.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: location.origin + '/clientes', captchaToken } });
   b.disabled = false; b.textContent = 'Crear cuenta';
   if (error) { m.className = 'msg mal'; m.textContent = /registered|exists/i.test(error.message) ? 'Ese mail ya tiene cuenta: entrá con tu contraseña.' : 'No pudimos crear la cuenta. Probá de nuevo.'; return; }
-  if (!data.session) { m.className = 'msg bien'; m.innerHTML = '✉ Te mandamos un link a <b>' + esc(email) + '</b>. Abrilo para activar la cuenta y volvés directo al calendario.'; track('adviento_registro'); return; }
+  if (!data.session) { m.className = 'msg bien'; m.innerHTML = '✉ Te mandamos un link a <b>' + esc(email) + '</b>. Abrilo para activar la cuenta y después volvé a chefprivado.ar/adviento para jugar.'; track('adviento_registro'); return; }
   cerrar(); await cargar();
 }
 async function salir() { await supa.auth.signOut(); await cargar(); }

@@ -2016,5 +2016,13 @@ async function doNuevaPassword() {
   </div>
 </div>
 
+<script>
+/* Volver a la página desde donde se inició sesión con Google (p. ej. /adviento) */
+(function(){
+  function volver(){ var v=null; try{ v=sessionStorage.getItem('volverA'); }catch(e){} if(!v || !/^\/[a-z0-9\-\/]*$/.test(v)) return; try{ sessionStorage.removeItem('volverA'); }catch(e){} location.replace(v); }
+  supa.auth.getSession().then(function(r){ if(r.data && r.data.session) volver(); });
+  supa.auth.onAuthStateChange(function(ev, ses){ if(ses) volver(); });
+})();
+</script>
 </body>
 </html>
