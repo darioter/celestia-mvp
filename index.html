@@ -2079,8 +2079,8 @@ function Cal(root,opt){
   if(mode==='mes'){start=new Date(ref);var off=(start.getDay()+6)%7;for(var v=0;v<off;v++)h+='<span class="cc-d vac" style="--i:0"></span>';end=new Date(ref.getFullYear(),ref.getMonth()+1,0,12);titulo=(en()?MEN:MES)[ref.getMonth()]+' '+ref.getFullYear();}
   else{start=new Date(ref);end=new Date(ref);end.setDate(end.getDate()+13);var m1=start.getMonth(),m2=end.getMonth();titulo=m1===m2?(en()?MEN:MES)[m1]+' '+start.getFullYear():(en()?MCE:MC)[m1]+' – '+(en()?MCE:MC)[m2]+' '+end.getFullYear();}
   for(var d=new Date(start);d<=end;d.setDate(d.getDate()+1)){var k=iso(d),w=d.getDay(),pas=k<mk,ok=!pas&&libre(k),we=(w===0||w===5||w===6);
-   var gi=(!pas&&window.celFechaInfo)?celFechaInfo(k):null,gp=!!(gi&&!ok&&(gi.estado==='prereserva'||gi.estado==='reservada'));
-   h+='<button type="button" class="cc-d g-cell'+(we?' we':'')+(d.getMonth()<2?' ver':'')+(k===hoy?' hoy':'')+(!pas&&!ok?' oc':'')+(gp?(gi.estado==='prereserva'?' g-pre':' g-res'):'')+(sel===k?' on':'')+'" style="--i:'+(i++)+'" data-k="'+k+'"'+(ok?'':(gp?' aria-disabled="true"':' disabled'))+' aria-label="'+lab(k)+' · '+(gi?celEtiqueta(gi):(en()?'not available':'no disponible'))+'">'+d.getDate()+(gi&&(gp||ok)?celGlobito(gi,true):'')+'</button>';}
+   var gi=(!pas&&window.celFechaInfo)?celFechaInfo(k):null,gp=!!(gi&&!ok&&(gi.estado==='prereserva'||gi.estado==='reservada'||gi.estado==='consultar'));
+   h+='<button type="button" class="cc-d g-cell'+(we?' we':'')+(d.getMonth()<2?' ver':'')+(k===hoy?' hoy':'')+(!pas&&!ok?' oc':'')+(gp?(gi.estado==='reservada'?' g-res':' g-pre'):'')+(sel===k?' on':'')+'" style="--i:'+(i++)+'" data-k="'+k+'"'+(ok?'':(gp?' aria-disabled="true"':' disabled'))+' aria-label="'+lab(k)+' · '+(gi?celEtiqueta(gi):(en()?'not available':'no disponible'))+'">'+d.getDate()+(gi&&(gp||ok)?celGlobito(gi,true):'')+'</button>';}
   var sig=h+'|'+mode;if(sig!==root._sig||anim){root._sig=sig;grid.classList.toggle('cc-still',!anim&&root._drawn);grid.innerHTML=h;root._drawn=true;}
   var mo=q('.cc-mo');if(mo.textContent!==titulo||anim)mo.innerHTML='<span>'+titulo+'</span>';
   var ver=mode==='mes'?ref.getMonth()<2:(start.getMonth()<2||end.getMonth()<2);
@@ -4009,7 +4009,7 @@ async function cargarFechasBloqueadas() {
   try {
     const [resReservas, resBloqueos] = await Promise.all([
       fetch(SUPA_URL + '/rest/v1/reservas_publicas?select=fecha,turno,estado', { headers }).then(r => r.json()),
-      fetch(SUPA_URL + '/rest/v1/bloqueos?select=fecha', { headers }).then(r => r.json())
+      fetch(SUPA_URL + '/rest/v1/bloqueos?select=fecha,motivo', { headers }).then(r => r.json())
     ]);
     fechasBloqueadas = {};
     if (Array.isArray(resReservas)) {
@@ -4022,6 +4022,10 @@ async function cargarFechasBloqueadas() {
     }
     diasBloqueados = Array.isArray(resBloqueos)
       ? resBloqueos.map(b => b.fecha ? b.fecha.slice(0, 10) : null).filter(Boolean)
+      : [];
+    // Bloqueos con motivo "consultar…": no se pueden reservar, pero se muestran "A consultar" con link a WhatsApp
+    window.diasConsultar = Array.isArray(resBloqueos)
+      ? resBloqueos.filter(b => b.fecha && /^consultar/i.test(b.motivo || '')).map(b => b.fecha.slice(0, 10))
       : [];
     console.log('Fechas bloqueadas:', fechasBloqueadas);
   } catch(e) { console.error('Error cargando fechas:', e); }
@@ -4041,7 +4045,7 @@ function celFechaInfo(k) {
   let estado = 'libre';
   if (est.some(e => e === 'confirmada' || e === 'aceptada')) estado = 'reservada';
   else if (est.length) estado = 'prereserva';
-  else if (manual) estado = 'bloqueo';
+  else if (manual) estado = (window.diasConsultar || []).includes(k) ? 'consultar' : 'bloqueo';
   const d = new Date(k + 'T12:00:00'), w = d.getDay();
   const fiesta = CEL_FIESTAS[k.slice(5)] || '';
   const demanda = estado === 'libre' && (w === 5 || w === 6 || !!fiesta);
@@ -4054,6 +4058,8 @@ function celGlobito(info, mini) {
     return `<span class="g-glo g-glo-res${mini ? ' g-mini' : ''}" aria-hidden="true"><i>✓</i><b>${en ? 'Booked' : 'Reservada'}</b></span>`;
   if (info.estado === 'prereserva')
     return `<span class="g-glo g-glo-pre${mini ? ' g-mini' : ''}" aria-hidden="true"><i class="g-dots"><u></u><u></u><u></u></i><b>${en ? 'On hold' : 'Pre-reserva'}</b></span>`;
+  if (info.estado === 'consultar')
+    return `<span class="g-glo g-glo-pre${mini ? ' g-mini' : ''}" aria-hidden="true"><i>💬</i><b>${en ? 'Ask' : 'Consultar'}</b></span>`;
   if (info.demanda)
     return `<span class="g-fl" aria-hidden="true" title="${en ? 'High demand' : 'Alta demanda'}">🔥</span>`;
   return '';
@@ -4063,6 +4069,7 @@ function celEtiqueta(info) {
   if (info.estado === 'reservada') return en ? 'Booked' : 'Reservada';
   if (info.estado === 'prereserva') return en ? 'On hold · may free up' : 'Pre-reservada · puede liberarse';
   if (info.estado === 'bloqueo') return en ? 'Not available' : 'No disponible';
+  if (info.estado === 'consultar') return en ? 'Ask us' : 'A consultar';
   if (info.demanda) return info.fiesta ? (info.fiesta + (en ? ' · high demand' : ' · alta demanda')) : (en ? 'High demand' : 'Alta demanda');
   return en ? 'Available' : 'Disponible';
 }
@@ -4080,6 +4087,12 @@ function celNotaOcupada(k) {
     return `<b>${lab} · ${en ? 'on hold' : 'pre-reservada'}</b>` +
       `<span>${en ? 'Someone requested this date and hasn’t confirmed with the deposit yet. If it frees up, it goes back on the calendar.' : 'Alguien la pidió y todavía no confirmó con la seña. Si no se confirma, vuelve a quedar libre.'}</span>` +
       `<a href="${celAvisoLink(k)}" target="_blank" rel="noopener">${en ? 'Let me know if it frees up →' : 'Avisame si se libera →'}</a>`;
+  }
+  if (info.estado === 'consultar') {
+    const wa = 'https://wa.me/' + CEL_WA + '?text=' + encodeURIComponent('Hola Daro! Quiero consultar por el ' + lab + '.');
+    return `<b>${lab} · ${en ? 'ask us' : 'a consultar'}</b>` +
+      `<span>${en ? 'This date isn’t open for online booking. Write to me and we’ll see if it’s possible.' : 'Esta fecha no se reserva online. Escribime y vemos si es posible.'}</span>` +
+      `<a href="${wa}" target="_blank" rel="noopener">${en ? 'Ask on WhatsApp →' : 'Consultar por WhatsApp →'}</a>`;
   }
   if (info.estado === 'reservada') {
     return `<b>${lab} · ${en ? 'booked' : 'reservada'}</b><span>${en ? 'This date is already confirmed. Pick another one: the nearest free dates are on the calendar.' : 'Esta fecha ya está confirmada. Elegí otra: tenés las más cercanas en el calendario.'}</span>`;
@@ -4112,6 +4125,7 @@ function celLeyendaHTML() {
   const en = celEn();
   return `<span class="g-ley-i"><span class="g-glo g-glo-res g-mini g-static"><i>✓</i></span>${en ? 'Booked' : 'Reservada'}</span>` +
     `<span class="g-ley-i"><span class="g-glo g-glo-pre g-mini g-static"><i class="g-dots"><u></u><u></u><u></u></i></span>${en ? 'On hold (may free up)' : 'Pre-reserva (puede liberarse)'}</span>` +
+    ((window.diasConsultar || []).length ? `<span class="g-ley-i"><span class="g-glo g-glo-pre g-mini g-static"><i>💬</i></span>${en ? 'Ask us' : 'A consultar'}</span>` : '') +
     `<span class="g-ley-i"><span class="g-fl g-static">🔥</span>${en ? 'High demand' : 'Alta demanda'}</span>`;
 }
 window.celFechaInfo = celFechaInfo; window.celGlobito = celGlobito; window.celEtiqueta = celEtiqueta;
@@ -5195,9 +5209,9 @@ function renderCalendar() {
     el.textContent = d;
     const gi = !isBefore48 ? celFechaInfo(dateStr) : null;
     if (gi) {
-      const gOcup = isFechaBloqueada && (gi.estado === 'prereserva' || gi.estado === 'reservada');
+      const gOcup = isFechaBloqueada && (gi.estado === 'prereserva' || gi.estado === 'reservada' || gi.estado === 'consultar');
       if (gOcup) {
-        el.classList.add('g-cell', gi.estado === 'prereserva' ? 'g-pre' : 'g-res');
+        el.classList.add('g-cell', gi.estado === 'reservada' ? 'g-res' : 'g-pre');
         el.insertAdjacentHTML('beforeend', celGlobito(gi, window.innerWidth < 700));
         el.onclick = () => celNotaPaso(dateStr, true);
       } else if (!isBlocked && gi.demanda) {
@@ -6568,9 +6582,9 @@ function resetFlow() {
       el.dataset.fecha = dateStr;
       var gi = (!esPasado && window.celFechaInfo) ? celFechaInfo(dateStr) : null;
       if (gi) {
-        var gOcup = noDisponible && (gi.estado === 'prereserva' || gi.estado === 'reservada');
+        var gOcup = noDisponible && (gi.estado === 'prereserva' || gi.estado === 'reservada' || gi.estado === 'consultar');
         if (gOcup) {
-          el.classList.add('g-cell', gi.estado === 'prereserva' ? 'g-pre' : 'g-res');
+          el.classList.add('g-cell', gi.estado === 'reservada' ? 'g-res' : 'g-pre');
           el.insertAdjacentHTML('beforeend', celGlobito(gi, window.innerWidth < 700));
           el.addEventListener('click', function() { blNotaOcupada(this.dataset.fecha); });
         } else if (!noDisponible && gi.demanda) {
