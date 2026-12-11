@@ -8792,7 +8792,68 @@ html.lang-en .b-es{display:none!important}html:not(.lang-en) .b-en{display:none!
 @media(max-width:900px){#beta-landing #bl-aprende{padding:44px 18px 0!important}#beta-landing #bl-capsulas{padding-top:40px!important}#beta-landing .bl-ap{grid-template-columns:1fr!important}#beta-landing .bl-ap-img{min-height:220px!important}#beta-landing .bl-ap-img::after{background:linear-gradient(180deg,rgba(13,27,42,0) 50%,#0D1B2A)!important}#beta-landing .bl-ap-tx{padding:24px 22px 28px!important}#beta-landing .bl-ap-h{font-size:26px!important}}
 </style>
 <script src="/js/i18n.js"></script>
-<!--ADVIENTO-START--><style>html body #adv-pill.on{display:inline-flex!important}#adv-pill{position:fixed;left:16px;bottom:18px;z-index:900;display:none;align-items:center;gap:10px;background:#0D1B2A;color:#FAF6EF;border:1px solid #C9A84C;border-radius:999px;padding:8px 10px 8px 8px;font:600 13px 'DM Sans',sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:advIn .6s .8s both}#adv-pill b{background:#C9A84C;color:#0D1B2A;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}#adv-pill small{display:block;font-weight:400;font-size:11px;color:rgba(250,246,239,.65)}#adv-pill .adv-x{margin-left:4px;color:rgba(250,246,239,.5);font-size:14px;padding:2px 4px}@keyframes advIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}@media(max-width:520px){#adv-pill{left:12px;bottom:14px;font-size:12px}}</style><a id="adv-pill" href="/adviento?utm_source=home&amp;utm_medium=pill&amp;utm_campaign=adviento" data-no-tr><b>🎁</b><span>Los 12 días de Celestia<small>Jugá y llevate 10%</small></span><span class="adv-x" role="button" aria-label="Cerrar" onclick="event.preventDefault();event.stopPropagation();this.parentNode.classList.remove('on');try{sessionStorage.setItem('advX','1')}catch(e){}">✕</span></a><script>(function(){var d=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);var x=false;try{x=sessionStorage.getItem('advX')}catch(e){}if(d>='2026-12-03'&&d<='2027-01-06'&&!x&&location.pathname.indexOf('/en')!==0){var p=document.getElementById('adv-pill');if(d<'2026-12-13')p.querySelector('small').textContent='Arranca el 13/12 · ganá 10%';var bl=document.getElementById('beta-landing');if(bl)bl.appendChild(p);p.classList.add('on');}})();</script><!--ADVIENTO-END-->
+<!--ADVIENTO-START--><style>html body #adv-pill.on{display:inline-flex!important}#adv-pill{position:fixed;left:16px;bottom:18px;z-index:900;display:none;align-items:center;gap:10px;background:#0D1B2A;color:#FAF6EF;border:1px solid #C9A84C;border-radius:999px;padding:8px 10px 8px 8px;font:600 13px 'DM Sans',sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:advIn .6s .8s both}#adv-pill b{background:#C9A84C;color:#0D1B2A;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}#adv-pill small{display:block;font-weight:400;font-size:11px;color:rgba(250,246,239,.65)}#adv-pill .adv-x{margin-left:4px;color:rgba(250,246,239,.5);font-size:14px;padding:2px 4px}@keyframes advIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}@media(max-width:520px){#adv-pill{left:12px;bottom:14px;font-size:12px}}</style><a id="adv-pill" href="/adviento?utm_source=home&amp;utm_medium=pill&amp;utm_campaign=adviento" data-no-tr><b>🎁</b><span>Los 12 días de Celestia<small>Jugá y llevate 10%</small></span><span class="adv-x" role="button" aria-label="Cerrar" onclick="event.preventDefault();event.stopPropagation();this.parentNode.classList.remove('on');try{sessionStorage.setItem('advX','1')}catch(e){}">✕</span></a><script>(function(){var d=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);var x=false;try{x=sessionStorage.getItem('advX')}catch(e){}if(d>='2026-12-03'&&d<='2027-01-06'&&!x&&location.pathname.indexOf('/en')!==0){var p=document.getElementById('adv-pill');if(d<'2026-12-13')p.querySelector('small').textContent='Arranca el 13/12 · ganá 10%';var bl=document.getElementById('beta-landing');if(bl)bl.appendChild(p);p.classList.add('on');}})();</script><!--ADVIENTO-END--><!--PROMOS-START--><style>
+html body #adv-pill,html body #adv-pill.on,html body #bl-banner-bienvenida{display:none!important}
+@property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
+#cel-promo{position:fixed;left:18px;bottom:20px;z-index:945;width:min(360px,calc(100vw - 104px));font-family:'DM Sans',sans-serif;color:#FAF6EF;opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1),bottom .35s ease}
+#cel-promo.on{opacity:1;transform:none;pointer-events:auto}
+body:has(#bl-agf.on) #cel-promo{bottom:94px}
+#cel-promo .cp-box{position:relative;border-radius:20px;padding:1.5px;background:conic-gradient(from var(--pa),#E8C96B,var(--ac,#E8C96B) 25%,rgba(232,201,107,.15) 50%,var(--ac,#E8C96B) 75%,#E8C96B);animation:cpGiro 5s linear infinite;box-shadow:0 22px 50px -18px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.2)}
+@keyframes cpGiro{to{--pa:360deg}}
+#cel-promo .cp-in{position:relative;display:block;border-radius:18.5px;background:rgba(13,27,42,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:hidden;min-height:92px}
+#cel-promo .cp-s{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding:12px 40px 14px 12px;text-decoration:none;color:inherit;opacity:0;transform:translateX(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+#cel-promo .cp-s.on{position:relative;opacity:1;transform:none;pointer-events:auto}
+#cel-promo .cp-th{flex:none;width:68px;height:68px;border-radius:14px;background:#13243a center/cover no-repeat;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(250,246,239,.12)}
+#cel-promo .cp-th.adv{background:radial-gradient(circle at 30% 20%,#2c4a6a,#0d1b2a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#cel-promo .cp-th.adv b{font:400 34px 'DM Serif Display',serif;color:#E8C96B}
+#cel-promo .cp-th.adv small{font-size:10px;font-weight:600;color:rgba(250,246,239,.75);margin-top:2px}
+#cel-promo .cp-th.adv i{position:absolute;top:5px;right:6px;font-style:normal;font-size:14px;animation:cpLate 2.4s ease-in-out infinite}
+@keyframes cpLate{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15)}}
+#cel-promo .cp-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+#cel-promo .cp-k{font-size:11.5px;font-weight:600;color:var(--ac,#E8C96B)}
+#cel-promo .cp-t{font:400 18px/1.15 'DM Serif Display',serif;color:#FAF6EF}
+#cel-promo .cp-c{margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#0d1b2a;background:var(--ac,#E8C96B);padding:6px 12px;border-radius:999px;transition:transform .2s}
+#cel-promo .cp-s:hover .cp-c{transform:translateX(3px)}
+#cel-promo .cp-x{position:absolute;top:8px;right:8px;z-index:3;width:26px;height:26px;border-radius:50%;border:0;background:rgba(250,246,239,.08);color:rgba(250,246,239,.7);font-size:13px;cursor:pointer;display:grid;place-items:center}
+#cel-promo .cp-x:hover{background:rgba(250,246,239,.18);color:#fff}
+#cel-promo .cp-bar{position:absolute;left:12px;right:12px;bottom:6px;z-index:3;display:flex;gap:4px}
+#cel-promo .cp-bar i{flex:1;height:2px;border-radius:2px;background:rgba(250,246,239,.18);overflow:hidden}
+#cel-promo .cp-bar i::after{content:"";display:block;height:100%;width:0;background:var(--ac,#E8C96B)}
+#cel-promo .cp-bar i.on::after{animation:cpBar var(--dur,6s) linear forwards}
+#cel-promo .cp-bar i.ok::after{width:100%}
+@keyframes cpBar{to{width:100%}}
+#cel-promo:hover .cp-bar i.on::after{animation-play-state:paused}
+@media(max-width:600px){#cel-promo{left:10px;bottom:12px;width:calc(100vw - 86px)}body:has(#bl-agf.on) #cel-promo{bottom:84px}#cel-promo .cp-th{width:58px;height:58px}#cel-promo .cp-t{font-size:16px}#cel-promo .cp-in{min-height:82px}}
+@media(prefers-reduced-motion:reduce){#cel-promo .cp-box,#cel-promo .cp-th.adv i{animation:none}#cel-promo,#cel-promo .cp-s{transition:none}}
+</style>
+<div id="cel-promo" role="region" aria-label="Novedades"><div class="cp-box"><div class="cp-in"><button type="button" class="cp-x" aria-label="Close">✕</button><div class="cp-bar" aria-hidden="true"></div></div></div></div>
+<script>(function(){var R=document.getElementById('cel-promo');if(!R)return;var IN=R.querySelector('.cp-in'),BAR=R.querySelector('.cp-bar');
+var bl=document.getElementById('beta-landing');if(bl)bl.appendChild(R);
+var promos=[],i=0,t=null,DUR=6500;
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pintar(){IN.querySelectorAll('.cp-s').forEach(function(s,k){s.classList.toggle('on',k===i)});var p=promos[i];if(p)R.style.setProperty('--ac',p.ac);
+BAR.innerHTML=promos.length>1?promos.map(function(_,k){return '<i class="'+(k<i?'ok':k===i?'on':'')+'"></i>'}).join(''):'';R.style.setProperty('--dur',DUR+'ms');
+clearTimeout(t);if(promos.length>1)t=setTimeout(function(){i=(i+1)%promos.length;pintar()},DUR);}
+R.addEventListener('mouseenter',function(){clearTimeout(t)});R.addEventListener('mouseleave',function(){if(promos.length>1){clearTimeout(t);t=setTimeout(function(){i=(i+1)%promos.length;pintar()},DUR/2)}});
+function agregar(p){if(promos.some(function(x){return x.id===p.id}))return;var a=document.createElement('a');a.className='cp-s';a.href=p.href||'#';
+a.innerHTML=p.th+'<span class="cp-tx"><span class="cp-k">'+esc(p.k)+'</span><span class="cp-t">'+esc(p.t)+'</span><span class="cp-c">'+esc(p.c)+' →</span></span>';
+if(p.click)a.addEventListener('click',function(e){e.preventDefault();p.click()});
+IN.insertBefore(a,BAR);promos.push(p);p.el=a;if(promos.length===1)setTimeout(function(){R.classList.add('on')},1200);pintar();}
+R.querySelector('.cp-x').addEventListener('click',function(){var p=promos[i];if(!p)return;try{p.cerrar&&p.cerrar()}catch(e){}p.el.remove();promos.splice(i,1);if(!promos.length){R.classList.remove('on');clearTimeout(t);return}i=i%promos.length;pintar();});
+// 1) Calendario de Adviento (la pastilla vieja decide fechas y si se cerró)
+var adv=document.getElementById('adv-pill');
+if(adv&&adv.classList.contains('on')){var sm=adv.querySelector('small');agregar({id:'adv',ac:'#E8C96B',href:adv.getAttribute('href'),k:'Calendario de Adviento',t:'Los 12 días de Celestia',c:(sm&&/Arranca/.test(sm.textContent))?'Arranca el 13/12 · ganá 10%':'Jugá y llevate 10%',th:'<span class="cp-th adv"><i>🎁</i><b>12</b><small>días</small></span>',cerrar:function(){try{sessionStorage.setItem('advX','1')}catch(e){}}});}
+// 2) Banner de temporada (viene de Supabase: banners_temporada)
+var ban=document.getElementById('bl-banner-bienvenida');
+function leerBanner(){if(!ban||ban.style.display!=='flex')return;var m=(document.getElementById('bl-banner-txt')||{}).textContent||'',cta=document.getElementById('bl-banner-cta'),parts=m.split(/\s+[—–-]\s+/);
+var k=parts.length>1?parts[0]:'Novedad',tt=parts.length>1?parts.slice(1).join(' — '):m;tt=tt.charAt(0).toUpperCase()+tt.slice(1);
+var ic=(document.getElementById('bl-banner-icon')||{}).textContent||'',verano=/verano|mar|costa|playa/i.test(m);
+agregar({id:'temp',ac:verano?'#8EC5E8':'#E8C96B',k:(ic&&ic!=='✦'?ic+' ':'')+k,t:tt,c:(cta&&cta.textContent||'Reservá tu fecha').replace(/\s*→\s*$/,''),
+th:'<span class="cp-th" style="background-image:url(\''+(verano?'https://images.unsplash.com/photo-1586970905459-f96e0da4a2b3?w=240&h=240&fit=crop&q=70&auto=format':'/img/svc-7pasos.webp')+'\')"></span>',
+href:verano?'/chef-privado-en-vacaciones':'#',click:cta&&cta.onclick?function(){cta.onclick()}:null,cerrar:function(){window.cerrarBannerBienvenida&&window.cerrarBannerBienvenida()}});}
+if(ban){leerBanner();new MutationObserver(leerBanner).observe(ban,{attributes:true,attributeFilter:['style']});}
+})();</script><!--PROMOS-END-->
+
 </body>
 </html>
 
