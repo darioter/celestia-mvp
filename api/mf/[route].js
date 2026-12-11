@@ -15,6 +15,8 @@ export default async function handler(req) {
   const headers = { 'Content-Type': req.headers.get('content-type') || 'application/json' };
   const auth = req.headers.get('authorization');
   if (auth) headers.Authorization = auth;
+  // Pasa el origen del navegador: /api/leads solo acepta pedidos desde chefprivado.ar
+  for (const h of ['origin', 'referer']) { const v = req.headers.get(h); if (v) headers[h] = v; }
   const qs = new URLSearchParams(url.search); qs.delete('route');
   const destino = ORIGEN + ruta + (qs.toString() ? '?' + qs.toString() : '');
   try {

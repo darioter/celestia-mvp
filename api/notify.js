@@ -117,7 +117,7 @@ export default async function handler(req) {
   // 1) Gmail de Celestia → celestiachefs@gmail.com y dario@dali-arquitectura.com.ar
   try {
     const g = await fetch('https://metodofermento.vercel.app/api/notificar', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-celestia': 'aviso' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-celestia': process.env.AVISO_SECRET || 'aviso' },
       body: JSON.stringify({ asunto, html, replyTo: d.email }),
     });
     if (g.ok) return json({ ok: true, via: 'gmail' });
