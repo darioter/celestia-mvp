@@ -3,7 +3,7 @@
 // (Gmail de Celestia vía metodofermento; respaldo Resend).
 export const config = { runtime: 'edge' };
 
-import { origenValido, motivoRechazo, limpiar } from '../js/antispam.js';
+import { origenValido, motivoRechazo, limpiar, verificarCaptcha } from '../js/antispam.js';
 
 const SUPA_URL = 'https://qolpnuscpmzqeacshfvu.supabase.co';
 const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json' } });
@@ -19,6 +19,7 @@ export default async function handler(req) {
   let d;
   try { d = await req.json(); } catch { return json({ ok: false, error: 'JSON inválido' }, 400); }
   if (d.web) return json({ ok: true }); // trampa para bots: campo oculto completado
+  if ((await verificarCaptcha(req, d.captcha)) === false) return json({ ok: false, error: 'captcha' }, 403);
 
   const motivo = motivoRechazo(d);
   if (motivo) return json({ ok: false, error: motivo }, 400);
@@ -50,7 +51,7 @@ export default async function handler(req) {
     contar(`email=eq.${encodeURIComponent(fila.email)}&created_at=gte.${hace(864e5)}`),
     contar(`created_at=gte.${hace(36e5)}`),
   ]);
-  if (hora >= 10) return json({ ok: false, error: 'Demasiadas solicitudes' }, 429);
+  if (hora >= 5) return json({ ok: false, error: 'Demasiadas solicitudes' }, 429);
   if (mismo >= 1) return json({ ok: true, duplicado: true });
 
   const ins = await fetch(`${SUPA_URL}/rest/v1/anfitriones`, { method: 'POST', headers: { ...H, Prefer: 'return=representation' }, body: JSON.stringify(fila) });

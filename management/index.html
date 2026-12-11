@@ -692,12 +692,14 @@ $('rd-env').addEventListener('click', async () => {
   const mods = {};
   MODULOS.forEach((m) => { if (payload.sel[m.n]) mods[m.n] = { title: m.t, checks: payload.sel[m.n].slice().sort().map((i) => m.c[i]), nota: [payload.negocio, payload.etapa].filter(Boolean).join(' · ') }; });
   try {
-    const rr = await fetch('/api/mf/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: payload.nombre, email: payload.email, tel: payload.tel, mods }) });
+    const captcha = window.celestiaCaptcha ? await window.celestiaCaptcha() : undefined;
+    const rr = await fetch('/api/mf/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: payload.nombre, email: payload.email, tel: payload.tel, mods, captcha }) });
     const j = await rr.json();
-    if (rr.ok && j.status === 'ok') r = { ok: true, mailCliente: true, ref: 'CM-' + (j.id || Date.now().toString(36).toUpperCase()) };
+    if (rr.ok && j.status === 'ok') r = { ok: true, mailCliente: !!j.mailCliente, ref: 'CM-' + (j.id || Date.now().toString(36).toUpperCase()) };
+    else if (rr.status === 400 && j.error) { E.textContent = 'Revisá tus datos (' + String(j.error).replace(/[^a-záéíóúñ ]/gi, '') + ')'; b.disabled = false; b.textContent = 'Enviar presupuesto ✓'; return; }
   } catch (e) {}
   // 2) Respaldo: aviso por mail a Daro desde Celestia
-  if (!r) { try { r = await (await fetch('/api/management-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })).json(); } catch (e) {} }
+  if (!r) { try { payload.captcha = window.celestiaCaptcha ? await window.celestiaCaptcha() : undefined; r = await (await fetch('/api/management-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })).json(); } catch (e) {} }
   b.disabled = false; b.textContent = 'Enviar presupuesto ✓';
   const t = total(), ref = (r && r.ref) || 'CM-' + Date.now().toString(36).toUpperCase();
   const lista = MODULOS.filter((m) => payload.sel[m.n]).map((m) => 'M' + m.n + ' ' + m.t).join(', ');
@@ -738,4 +740,5 @@ document.querySelectorAll('.pq a[data-m]').forEach((a) => a.addEventListener('cl
 </script>
 <script src="/js/analytics.js"></script><script src="/js/wa-flotante.js?v=2" defer></script>
 <script src="/management/menu.js" defer></script>
+<script src="/turnstile.js"></script>
 </body></html>

@@ -5,7 +5,7 @@
 export const config = { runtime: 'edge' };
 
 import { MODULOS, PRECIOS, USD_ARS } from '../js/management-data.js';
-import { origenValido, motivoRechazo } from '../js/antispam.js';
+import { origenValido, motivoRechazo, verificarCaptcha } from '../js/antispam.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -41,6 +41,7 @@ export default async function handler(req) {
   const etapa = String(d?.etapa || '').trim();
   if (nombre.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: 'Faltan nombre o email válido' }, 400);
   if (!origenValido(req)) return json({ ok: false, error: 'Origen no permitido' }, 403);
+  if ((await verificarCaptcha(req, d.captcha)) === false) return json({ ok: false, error: 'captcha' }, 403);
   if (motivoRechazo({ nombre, email, tel })) return json({ ok: false, error: 'Datos inválidos' }, 400);
 
   // sel: { "3": [0,2], "6": [1] }  (índice de módulo 1..8 → índices de temas)
