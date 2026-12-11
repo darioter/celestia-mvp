@@ -24,6 +24,41 @@ const money = (n) => {
   return Number.isFinite(v) && v > 0 ? '$' + v.toLocaleString('es-AR') : '—';
 };
 
+const SUPA_URL = 'https://qolpnuscpmzqeacshfvu.supabase.co';
+const REF_OK = /^[A-Z0-9][A-Z0-9-]{3,40}$/i;
+const espera = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function existeEnBase(tabla, filtro) {
+  const sk = (process.env.SUPABASE_SERVICE_KEY || '').trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '');
+  if (!sk) return true; // sin clave no se puede verificar: no bloquear avisos reales
+  const desde = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+  const url = `${SUPA_URL}/rest/v1/${tabla}?select=ref&${filtro}&created_at=gte.${encodeURIComponent(desde)}&limit=1`;
+  // el aviso puede llegar antes que el guardado: reintenta unos segundos
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url, { headers: { apikey: sk, Authorization: 'Bearer ' + sk } });
+      if (r.ok) { const j = await r.json(); if (Array.isArray(j) && j.length) return true; }
+      else if (r.status >= 500) return true;
+    } catch (e) { return true; }
+    await espera(1500);
+  }
+  return false;
+}
+
+async function solicitudReal(d, req) {
+  const ref = String(d.ref || '');
+  if (!REF_OK.test(ref)) return false;
+  if (d.tipo === 'cajas') return existeEnBase('pedidos_cajas', 'ref=eq.' + encodeURIComponent(ref));
+  if (d.tipo === 'clase') return existeEnBase('reservas', 'ref=like.' + encodeURIComponent(ref + '-*'));
+  if (d.tipo === 'fermento') {
+    // Consultas de Management: no se guardan en la base. Exigimos que venga del sitio y con datos válidos.
+    const origen = req.headers.get('origin') || req.headers.get('referer') || '';
+    const tel = String(d.tel || '').replace(/\D/g, '');
+    return /^https:\/\/(www\.)?chefprivado\.ar/.test(origen) && tel.length >= 8 && String(d.nombre).trim().length >= 3 && /^MF-/.test(ref);
+  }
+  return existeEnBase('reservas', 'ref=eq.' + encodeURIComponent(ref));
+}
+
 export default async function handler(req) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
@@ -33,6 +68,9 @@ export default async function handler(req) {
   let d;
   try { d = await req.json(); } catch { return json({ ok: false, error: 'JSON inválido' }, 400); }
   if (!d || !d.ref || !d.nombre) return json({ ok: false, error: 'Faltan datos' }, 400);
+  // Solo avisamos de solicitudes reales: la reserva o el pedido tiene que existir en la base
+  // (antes cualquiera podía llamar a este endpoint y mandar mails falsos, como el "CEL-TEST").
+  if (!(await solicitudReal(d, req))) return json({ ok: false, error: 'Solicitud no encontrada' }, 404);
 
   const fuera = !!d.fuera_amba;
   const tipo = d.tipo === 'semanal' ? 'Chef semanal' : d.tipo === 'clase' ? 'Clase · Te enseño cocina nivel chef' : d.tipo === 'cajas' ? 'Cajas Celestia' : d.tipo === 'fermento' ? 'Celestia Management · Consulta de negocio' : 'Experiencia';
