@@ -418,7 +418,7 @@ PAGES = [
 ]
 
 COLOR = {'cena-romantica-en-casa': '#E8C96B', 'menu-degustacion-7-pasos': '#E8C96B', 'chef-semanal': '#A8C7A0', 'eventos-corporativos': '#8EC5E8', 'chef-privado-en-vacaciones': '#F2B880'}
-ANF_TILE = ('<a href="/anfitriones" style="--c:#7FD1C1;--img:url(\'/img/galeria/bocado-pinot-cb7d5960.webp\')"><b>' + bi('Airbnb, Booking y temporarios', 'Airbnb, Booking &amp; holiday rentals') +
+ANF_TILE = ('<a href="/anfitriones" style="--c:#7FD1C1;--img:url(\'https://images.unsplash.com/photo-1762117360871-f11fbad00ee1?w=900&h=900&fit=crop&q=70&auto=format\')"><b>' + bi('Airbnb, Booking y temporarios', 'Airbnb, Booking &amp; holiday rentals') +
             '</b><span>' + bi('Para anfitriones: tus huéspedes reservan chef y vos cobrás 10%.', 'For hosts: your guests book a chef and you earn 10%.') + '</span><i aria-hidden="true">→</i></a>')
 
 def slides_html(P):
