@@ -417,6 +417,10 @@ PAGES = [
        ('¿Pueden mandarme una caja a la costa?','Can you send me a box to the coast?','No: las cajas se entregan solo en CABA y GBA, porque no podemos garantizar la cadena de frío en un envío. En vacaciones, la opción es que cocine yo allá.','No: boxes are delivered only in Buenos Aires city and suburbs, since we cannot guarantee the cold chain in a shipment. On holiday, the option is for me to cook there.')]),
 ]
 
+COLOR = {'cena-romantica-en-casa': '#E8C96B', 'menu-degustacion-7-pasos': '#E8C96B', 'chef-semanal': '#A8C7A0', 'eventos-corporativos': '#8EC5E8', 'chef-privado-en-vacaciones': '#F2B880'}
+ANF_TILE = ('<a href="/anfitriones" style="--c:#7FD1C1;--img:url(\'/img/galeria/bocado-pinot-cb7d5960.webp\')"><b>' + bi('Airbnb, Booking y temporarios', 'Airbnb, Booking &amp; holiday rentals') +
+            '</b><span>' + bi('Para anfitriones: tus huéspedes reservan chef y vos cobrás 10%.', 'For hosts: your guests book a chef and you earn 10%.') + '</span><i aria-hidden="true">→</i></a>')
+
 def slides_html(P):
     if not P.get('slides'): return ''
     sl = ''.join(f'<div class="vh-s{" on" if i == 0 else ""}" style="background-image:url(\'{u}\')" data-l="{es}" data-le="{en}"></div>' for i, (u, es, en) in enumerate(P['slides']))
@@ -445,7 +449,7 @@ def pagina(P):
                        css=CSS + EXTRA_CSS, ld=''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld),
                        nav_caps=bi('Blog', 'Blog'), nav_home=bi('Inicio', 'Home'), nav_book=bi('Reservar →', 'Book →'))
     wa = WA + quote(P['wa'])
-    h = head
+    h = head + '<link rel="stylesheet" href="/css/sv27.css?v=1">'
     h += (f'<section class="sv-hero" style="background-image:url(\'{P["img"]}\')">{slides_html(P)}<div class="sv-hero-in"><span class="cp-k">✦ {bi(*P["k"])}</span>'
           f'<h1>{bi(*P["h1"])}</h1><p class="sv-sub">{bi(*P["sub"])}</p>'
           f'<div class="sv-price"><b>{P["precio"][0]}</b><span>{bi(P["precio"][1], P["precio"][2])}</span></div>'
@@ -468,7 +472,7 @@ def pagina(P):
           ''.join(f'<details><summary>{bi(q, qe)}</summary><p>{bi(a, ae)}</p></details>' for q, qe, a, ae in P['faq']) + '</section>')
     otros = [x for x in PAGES if x['slug'] != P['slug']]
     h += ('<section class="sv-sec"><span class="cp-k">✦ ' + bi('Otras experiencias', 'Other experiences') + '</span><h2>' + bi('También te puede interesar', 'You may also like') + '</h2><div class="sv-more">' +
-          ''.join(f'<a href="/{o["slug"]}"><b>{bi(o["k"][0].split(" · ")[0], o["k"][1].split(" · ")[0])}</b><span>{bi(re.sub("<[^>]+>","",o["h1"][0]), re.sub("<[^>]+>","",o["h1"][1]))}</span></a>' for o in otros) + '</div></section>')
+          ''.join(f'<a href="/{o["slug"]}" style="--c:{COLOR.get(o["slug"],"#E8C96B")};--img:url(\'{o["img"]}\')"><b>{bi(o["k"][0].split(" · ")[0], o["k"][1].split(" · ")[0])}</b><span>{bi(re.sub("<[^>]+>","",o["h1"][0]), re.sub("<[^>]+>","",o["h1"][1]))}</span><i aria-hidden="true">→</i></a>' for o in otros) + ANF_TILE + '</div></section>')
     h += '</main>'
     h += (f'<section class="cp-ctab" style="margin-bottom:60px"><div><h3>{bi("¿Lo hacemos en tu casa?", "Shall we do it at your place?")}</h3><p>{bi("Elegí la fecha y reservá en minutos, sin crear cuenta.", "Pick the date and book in minutes, no account needed.")}</p>'
           f'<a class="cp-btn" href="{P["cta"][0]}">{bi(P["cta"][1], P["cta"][2])}</a></div></section>')

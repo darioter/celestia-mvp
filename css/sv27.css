@@ -1,0 +1,56 @@
+/* Subpáginas de servicio · estilo 2027 (mismo lenguaje que el hero de la home) */
+@keyframes sv27up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sv27in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+/* Hero */
+.sv-hero{min-height:clamp(620px,calc(100svh - 64px),920px);align-items:center;overflow:hidden;background-position:70% 35%}
+.sv-hero::after{background:linear-gradient(90deg,rgba(13,27,42,.95) 0%,rgba(13,27,42,.74) 36%,rgba(13,27,42,.18) 66%,rgba(13,27,42,0) 86%),linear-gradient(180deg,rgba(13,27,42,0) 55%,rgba(13,27,42,.8) 100%)}
+.sv-hero-in{max-width:1320px;padding:48px max(40px,calc((100vw - 1320px)/2)) 64px;margin:0}
+.sv-hero .cp-k{font-size:13px;letter-spacing:.02em;text-transform:none;color:rgba(250,246,239,.75)}
+.sv-hero h1{font-size:clamp(42px,5vw,80px);line-height:1;letter-spacing:-.015em;max-width:860px;margin:14px 0 20px}
+.sv-hero h1 em{display:block;margin-top:8px;font-size:.6em;line-height:1.1;letter-spacing:0;color:var(--gdl)}
+.sv-hero p.sv-sub{font-size:18px;line-height:1.6;max-width:560px}
+.sv-price{background:rgba(13,27,42,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px;padding:12px 18px}
+.sv-btns .cp-btn{padding:15px 28px;font-size:15.5px;box-shadow:0 10px 30px -10px rgba(232,201,107,.75);transition:transform .2s,box-shadow .2s}
+.sv-btns .cp-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(232,201,107,.85)}
+.sv-btns .cp-btn:active,.sv-ghost:active{transform:scale(.97)}
+.sv-ghost{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(13,27,42,.35);padding:14px 24px}
+.sv-hero-in>*{animation:sv27up .9s cubic-bezier(.2,.7,.2,1) both}
+.sv-hero-in>:nth-child(2){animation-delay:.1s}.sv-hero-in>:nth-child(3){animation-delay:.2s}.sv-hero-in>:nth-child(4){animation-delay:.3s}.sv-hero-in>:nth-child(5){animation-delay:.38s}.sv-hero-in>:nth-child(6){animation-delay:.46s}
+/* Qué incluye */
+.sv-inc div{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.sv-inc div:hover{transform:translateY(-4px);border-color:var(--gd);box-shadow:0 18px 36px -18px rgba(13,27,42,.35)}
+.sv-steps div{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.sv-steps div:hover{transform:translateY(-4px)}
+/* Otras experiencias: acordeón de fotos como en la home */
+.sv-more{display:flex;gap:10px;height:320px}
+.sv-more a{position:relative;flex:1 1 0;min-width:0;border-radius:20px;overflow:hidden;isolation:isolate;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#faf6ef;background:#16283c;border:0;box-shadow:0 0 0 1px rgba(13,27,42,.08);transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),box-shadow .4s,transform .2s}
+.sv-more a:hover{transform:none}
+.sv-more a::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img,#16283c) center/cover no-repeat;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sv-more a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,33,.05) 25%,rgba(10,20,33,.6) 60%,rgba(10,20,33,.95) 100%)}
+.sv-more b{color:#faf6ef;font-size:21px;line-height:1.1}
+.sv-more b::after{content:"";display:block;width:26px;height:2px;border-radius:2px;background:var(--c,var(--gdl));margin-top:9px;transition:width .45s}
+.sv-more a>span{color:rgba(250,246,239,.8);font-size:14px;line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .35s,margin .5s}
+.sv-more a>i{position:absolute;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;background:var(--c,var(--gdl));color:#0d1b2a;opacity:0;transform:scale(.7);transition:transform .4s,opacity .3s}
+.sv-more:not(:hover) a:first-child,.sv-more a:hover,.sv-more a:focus-visible{flex-grow:2.6;box-shadow:0 0 0 2px var(--c,var(--gdl)),0 24px 50px -22px rgba(13,27,42,.6)}
+.sv-more:not(:hover) a:first-child::before,.sv-more a:hover::before{transform:scale(1.06)}
+.sv-more:not(:hover) a:first-child b,.sv-more a:hover b{font-size:26px}
+.sv-more:not(:hover) a:first-child b::after,.sv-more a:hover b::after{width:56px}
+.sv-more:not(:hover) a:first-child>span,.sv-more a:hover>span,.sv-more a:focus-visible>span{max-height:4.5em;opacity:1;margin:8px 60px 0 0}
+.sv-more:not(:hover) a:first-child>i,.sv-more a:hover>i,.sv-more a:focus-visible>i{opacity:1;transform:none}
+.sv-more a:active{transform:scale(.97)}
+.sv-more a:focus-visible{outline:3px solid var(--c,var(--gdl));outline-offset:3px}
+@media(max-width:760px){
+ .sv-hero{min-height:86svh;align-items:flex-end;padding-top:90px;background-position:60% 30%}
+ .sv-hero::after{background:linear-gradient(180deg,rgba(13,27,42,.25) 0%,rgba(13,27,42,.55) 35%,rgba(13,27,42,.96) 70%)}
+ .sv-hero-in{padding:0 20px 36px}
+ .sv-hero h1{font-size:38px;margin:10px 0 14px}
+ .sv-hero p.sv-sub{font-size:16px}
+ .sv-btns .cp-btn,.sv-ghost{flex:1 1 100%;text-align:center}
+ .sv-more{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 16px;scrollbar-width:none}
+ .sv-more::-webkit-scrollbar{display:none}
+ .sv-more a,.sv-more:not(:hover) a:first-child{flex:0 0 78%;height:300px;scroll-snap-align:center;box-shadow:0 0 0 2px var(--c,var(--gdl))}
+ .sv-more a>span{max-height:none;opacity:1;margin:8px 54px 0 0}
+ .sv-more a>i{opacity:1;transform:none}
+ .sv-more b{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.sv-hero-in>*{animation:none}.sv-more a,.sv-more a::before,.sv-inc div,.sv-steps div{transition:none}}
