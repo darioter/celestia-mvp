@@ -28,6 +28,10 @@ TR = {
 "Pedilo por WhatsApp": "Ask on WhatsApp",
 "Consultalo por WhatsApp": "Ask about it on WhatsApp",
 # ── Reservar sin costo (oct 2026) ──
+"Eventos de más de 12 personas,": "Events for 12+ guests,",
+"✦ Eventos": "✦ Events",
+"+12 personas": "12+ guests",
+"Honorario desde $480.000 por jornada": "Fee from $480,000 per session",
 "Pedir la fecha no tiene costo. Te escribo por WhatsApp para armar el menú juntos y la fecha queda confirmada con la seña.": "Requesting a date is free. I'll message you on WhatsApp to plan the menu together, and your date is confirmed with the deposit.",
 "✓ Pedir fecha no tiene costo": "✓ Free to request",
 "Pedir fecha no tiene costo": "Free to request",
