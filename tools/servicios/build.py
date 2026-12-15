@@ -467,7 +467,7 @@ def pagina(P):
         t, te, platos = P['ejemplo']
         h += (f'<section class="sv-sec"><span class="cp-k">✦ {bi("Un menú de ejemplo", "A sample menu")}</span><h2>{bi("Así puede ser tu mesa", "This is what your table could look like")}</h2>'
               f'<div class="sv-menu"><h3>{bi(t, te)}</h3><ol>' + ''.join(f'<li>{p}</li>' for p in platos) +
-              f'</ol><small>{bi("Es solo una idea: cada menú se arma a medida.", "Just an idea: every menu is tailor-made.")} <a href="/?menus=1">{bi("Ver 100 menús de ejemplo →", "See 100 sample menus →")}</a></small></div></section>')
+              f'</ol><small>{bi("Es solo una idea: cada menú se arma a medida.", "Just an idea: every menu is tailor-made.")} <a href="/?menus=1">{bi("Ver 110 menús de ejemplo →", "See 110 sample menus →")}</a></small></div></section>')
     h += ('<section class="sv-sec sv-faq"><span class="cp-k">✦ ' + bi('Preguntas frecuentes', 'FAQ') + '</span><h2>' + bi('Lo que suelen preguntarme', 'What people usually ask') + '</h2>' +
           ''.join(f'<details><summary>{bi(q, qe)}</summary><p>{bi(a, ae)}</p></details>' for q, qe, a, ae in P['faq']) + '</section>')
     otros = [x for x in PAGES if x['slug'] != P['slug']]
