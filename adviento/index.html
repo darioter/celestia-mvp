@@ -179,6 +179,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px;border-top:1px solid 
     <div class="hdr-r"><a class="hide-m" href="/blog/">Blog de recetas</a><a href="/">← Volver a la web</a></div>
   </header>
 
+  <div class="panel" id="panel"></div>
   <section class="hero">
     <div>
       <div class="tag">✦ Calendario de Adviento · 13 al 24 de diciembre</div>
@@ -195,7 +196,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px;border-top:1px solid 
     </div>
   </section>
 
-  <div class="panel" id="panel"></div>
+  
   <div class="grid" id="grid"></div>
 
   <section class="final" id="final"></section>
@@ -308,14 +309,16 @@ function pintar() {
   const nOk = EST.completas.length;
   const empezo = PUERTAS[0].fecha <= EST.hoy || EST.admin;
   // panel
+  const pHoy = PUERTAS.find(p => p.fecha === EST.hoy && !hecha(p.n)) || PUERTAS.find(p => abierta(p) && !hecha(p.n));
+  const btnHoy = pHoy ? `<button class="btn btn-gold" onclick="abrir(${pHoy.n})">${pHoy.fecha === EST.hoy ? 'Abrir la puerta de hoy · día ' + pHoy.n : 'Jugar la puerta ' + pHoy.n + ' (atrasada)'} →</button>` : '';
   if (!user) {
-    $('panel').innerHTML = `<div class="yo"><b>${empezo ? 'Entrá para jugar' : 'Empieza el 13 de diciembre'}</b><small>Necesitás tu cuenta de Celestia para guardar tu avance y recibir el 10%.</small></div>
-      <button class="btn btn-gold" onclick="abrirLogin()">Entrar y jugar</button>`;
+    $('panel').innerHTML = `<div class="yo"><b>${empezo ? (pHoy && pHoy.fecha === EST.hoy ? 'Hoy se abre la puerta ' + pHoy.n : 'Entrá para jugar') : 'Empieza el 13 de diciembre'}</b><small>La cuenta sirve para guardar tu avance aunque cambies de celular y para que el cupón del 10% salga a tu nombre. Se crea en un minuto con Google o tu mail.</small></div>
+      ${empezo && btnHoy ? btnHoy : '<button class="btn btn-gold" onclick="abrirLogin()">Entrar y jugar</button>'}`;
   } else {
     const r = racha();
     $('panel').innerHTML = `<div class="yo"><b>¡Hola${nombre ? ', ' + esc(nombre) : ''}!</b><small>${nOk === 12 ? 'Completaste el calendario 🎉' : empezo ? 'Hay puertas esperándote.' : 'El calendario arranca el 13 de diciembre.'} <a href="#" onclick="salir();return false" style="color:var(--mut)">Salir</a></small></div>
       <div class="prog"><div class="prog-t"><span>Tu avance</span><b>${nOk} / 12</b></div><div class="bar"><i style="width:${nOk/12*100}%"></i></div></div>
-      ${r >= 2 ? `<div class="racha">🔥 ${r} días seguidos</div>` : ''}`;
+      ${r >= 2 ? `<div class="racha">🔥 ${r} días seguidos</div>` : ''}${btnHoy}`;
   }
   // puertas
   $('grid').innerHTML = PUERTAS.map(p => {

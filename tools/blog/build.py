@@ -448,6 +448,27 @@ def escribir(rel, contenido):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(contenido)
 
+def cta_nota(a):
+    """Llamado al final de cada nota según lo que el lector vino a buscar."""
+    sl, c = a['slug'], a['cat']
+    if c == 'pastas' or 'pasta' in sl or 'noquis' in sl:
+        return ('¿Lo amasamos juntos?', 'Shall we make it together?', 'Pastas entre amigos: de 4 a 10 personas, amasamos, cortamos, rellenamos y comemos lo que hicieron.', 'Pasta with friends: 4 to 10 people, we knead, cut, fill and eat what you made.', '/aprende#amigos', 'Ver Pastas entre amigos →', 'See Pasta with friends →')
+    if c == 'trastienda':
+        return ('¿Tu restaurante necesita estos números?', 'Does your restaurant need these numbers?', 'Diagnóstico de costos, carta, procesos, equipo y espacio, con presupuesto por mail.', 'Diagnosis of costs, menu, processes, team and space, with a quote by email.', '/management', 'Armar mi diagnóstico →', 'Get my diagnosis →')
+    if 'cuanto-cuesta' in sl or 'precio' in sl:
+        return ('Calculá el precio de tu fecha', 'Work out the price for your date', 'Elegí 3 o 7 pasos, la cantidad de personas y el día: el total con todo incluido aparece al instante.', 'Choose 3 or 7 courses, guests and day: the all-included total shows instantly.', '/#bl-agenda', 'Ver fechas y precios →', 'See dates and prices →')
+    if 'semanal' in sl or c == 'nutricion':
+        return ('Comida casera de chef, toda la semana', 'Chef-made home food, all week', 'Cocino en tu casa entre 10 y 12 preparaciones por jornada y te dejo comida para unos 4 días.', 'I cook 10 to 12 dishes per session at your home and leave you food for about 4 days.', '/chef-semanal', 'Ver el chef semanal →', 'See the weekly chef →')
+    if 'vacaciones' in sl:
+        return ('Un chef en tus vacaciones', 'A chef on your holiday', 'Una noche especial o varios días resueltos en la casa que alquilaste.', 'One special night or several days sorted at the house you rented.', '/chef-privado-en-vacaciones', 'Ver fechas de verano →', 'See summer dates →')
+    if 'alquiler-temporario' in sl or 'anfitrion' in sl:
+        return ('¿Tenés un alquiler temporario?', 'Do you have a short-term rental?', 'Sumale un chef privado a tu propiedad y cobrá el 10% de cada reserva de tus huéspedes.', 'Add a private chef to your property and earn 10% of every guest booking.', '/anfitriones', 'Ver el programa →', 'See the program →')
+    if 'nochebuena' in sl or 'navidad' in sl or c == 'recibir':
+        return ('La cena lista, sin cocinar', 'Dinner ready, no cooking', 'Cajas con la cena completa, entregadas el día del evento y listas para terminar en minutos.', 'Boxes with the full dinner, delivered on the day and ready to finish in minutes.', '/cajas', 'Ver las cajas →', 'See the boxes →')
+    if c in ('basicos', 'cortes', 'salsas', 'pasteleria', 'panes', 'emplatado', 'carnes', 'mar', 'seguridad', 'despensa'):
+        return ('¿Querés aprenderlo conmigo?', 'Want to learn it with me?', 'Curso de 6 clases en tu cocina: observás, cocinamos juntos, cocinás vos y yo te observo.', 'A 6-class course in your kitchen: you watch, we cook together, you cook while I watch.', '/aprende', 'Ver el curso →', 'See the course →')
+    return ('¿Querés que lo cocine en tu casa?', 'Want me to cook it at your home?', 'Menús de 3 o 7 pasos, terminados en tu casa y con servicio completo en CABA y GBA.', '3- or 7-course menus, finished at your home with full service in Buenos Aires.', '/#bl-agenda', 'Ver fechas y precios →', 'See dates and prices →')
+
 def articulo(a):
     es, en, c = a['es'], a['en'], CATS[a['cat']]
     url = SITE + L('', '/en') + f'/blog/{a["slug"]}'
@@ -483,9 +504,10 @@ def articulo(a):
           f'<a href="/blog#{a["cat"]}">{c["icono"]} {bi("Más de " + c["es"], "More " + c["en"])}</a></nav>')
     h += f'<a class="cp-flot" id="cp-flot" href="/blog"><b>←</b>{bi("Blog","Blog")}</a><script>(function(){{var f=document.getElementById("cp-flot");addEventListener("scroll",function(){{var e=document.querySelector(".cp-fin");f.classList.toggle("on",scrollY>520&&(!e||e.getBoundingClientRect().top>innerHeight));}},{{passive:true}});}})();</script>'
     h += '<section class="cp-int" data-slug="' + a['slug'] + '"><div><h3>' + bi('¿Te sirvió esta nota?', 'Was this note useful?') + '</h3>' + '<div class="cp-vot"><button type="button" class="cp-vb" data-v="up" aria-label="Me sirvió"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>' + bi('Sí, me sirvió','Yes') + '</button>' + '<button type="button" class="cp-vb" data-v="down" aria-label="No me sirvió"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleY(-1)"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>' + bi('No tanto','Not really') + '</button></div>' + '<p class="cp-vmsg" aria-live="polite"></p>' + '<div class="cp-shr"><p>' + bi('¿Conocés a alguien que cocine? Recomendale esta nota', 'Know someone who cooks? Share this note') + '</p><div class="cp-shb">' + '<button type="button" class="cp-sb nat" data-s="nativo" hidden><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg><span>' + bi('Compartir','Share') + '</span></button>' + '<button type="button" class="cp-sb wa" data-s="whatsapp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></button>' + '<button type="button" class="cp-sb fb" data-s="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.6l.4-4z"/></svg><span>Facebook</span></button>' + '<button type="button" class="cp-sb x" data-s="x" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg><span>X</span></button>' + '<button type="button" class="cp-sb cp" data-s="copiar" aria-label="Copiar link"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg><span>' + bi('Copiar link','Copy link') + '</span></button>' + '</div></div></div></section>'
-    h += ('<section class="cp-ctab"><div><h3>' + bi('¿Querés que lo cocine en tu casa?', 'Want me to cook it at your home?') + '</h3><p>' +
-          bi('Menús de 3 o 7 pasos, terminados en tu casa y con servicio completo en CABA y GBA.', '3- or 7-course menus, finished at your home with full service in Buenos Aires.') +
-          '</p><a class="cp-btn" href="/">' + bi('Reservar una experiencia →', 'Book an experience →') + '</a></div></section>')
+    t, te, d, de, href, b, be = cta_nota(a)
+    sep = '&' if '?' in href else '?'
+    href = href.replace('#', sep + 'utm_source=blog&utm_medium=cta_nota&utm_campaign=' + a['slug'][:40] + '#', 1) if '#' in href else href + sep + 'utm_source=blog&utm_medium=cta_nota&utm_campaign=' + a['slug'][:40]
+    h += ('<section class="cp-ctab"><div><h3>' + bi(t, te) + '</h3><p>' + bi(d, de) + '</p><a class="cp-btn" href="' + href + '">' + bi(b, be) + '</a></div></section>')
     if a['img'].startswith('/'):
         h += f'<p class="cp-cred">{bi("Foto", "Photo")}: Celestia · Daro Castello</p>'
     elif 'pexels.com' in a['img']:

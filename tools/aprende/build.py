@@ -131,6 +131,14 @@ BOOK_HTML = ('<div class="ap-book" id="ap-book" hidden><div class="ap-book-hd"><
 def build():
     url = f'{SITE}/aprende'
     css_extra = r'''
+.ap-fm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.ap-fm-c{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;background:#fff;border:1px solid var(--crd)}
+.ap-fm-c:first-child{background:var(--nv);color:var(--cr);border-color:var(--nv)}
+.ap-fm-c i{font-style:normal;font-size:26px}.ap-fm-c h3{margin:0;font:400 24px 'DM Serif Display',serif}
+.ap-fm-para{margin:0;font-size:14px;line-height:1.5;opacity:.85}.ap-fm-para b{font-weight:600}
+.ap-fm-p{margin:4px 0 10px;font-size:13px;line-height:1.45;opacity:.85}.ap-fm-p .ap-fm-n{display:block;font:400 28px 'DM Serif Display',serif;color:#8a6418;opacity:1}
+.ap-fm-c:first-child .ap-fm-p .ap-fm-n{color:var(--gdl)}.ap-fm-c .cp-btn{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.ap-fm-g{grid-template-columns:1fr}}
 .ap-hero{position:relative;min-height:520px;display:flex;align-items:center;background:#0D1B2A url('/img/hero-desktop-poster.webp') 70% center/cover no-repeat;color:var(--cr)}
 .ap-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,42,.97) 0%,rgba(13,27,42,.85) 45%,rgba(13,27,42,.25) 100%)}
 .ap-hero-in{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:60px 24px;width:100%}
@@ -306,6 +314,24 @@ def build():
           '<div class="ap-hero-btns"><a class="cp-btn" href="#valores">' + bi('Ver valores y fechas ↓', 'See prices and dates ↓') + '</a>'
           '<a class="ap-ghost" href="#amigos">🍝 ' + bi('Pastas entre amigos', 'Pasta with friends') + '</a>'
           f'<a class="ap-ghost" href="{wa(msg_es)}" target="_blank" rel="noopener">' + bi('Consultar por WhatsApp', 'Ask on WhatsApp') + '</a></div></div></section>')
+    # Formatos
+    fm = lambda n: '$' + format(n, ',').replace(',', '.')
+    am4 = AMIGOS['serv'][4] + AMIGOS['ing'][4] + AMIGOS['cant_asist'][4] * AMIGOS['asist']
+    def fcard(ic, t, te, para, parae, pr, pre, prt, prte, href, bt, bte, ext=False):
+        tgt = ' target="_blank" rel="noopener"' if ext else ''
+        return (f'<div class="ap-fm-c"><i aria-hidden="true">{ic}</i><h3>{bi(t, te)}</h3><p class="ap-fm-para"><b>{bi("Para", "For")}</b> {bi(para, parae)}</p>'
+                f'<p class="ap-fm-p"><span class="ap-fm-n">{bi(pr, pre)}</span>{bi(prt, prte)}</p><a class="cp-btn" href="{href}"{tgt}>{bi(bt, bte)}</a></div>')
+    h += ('<section class="ap-sec ap-fm"><span class="cp-k">✦ ' + bi('Tres formatos', 'Three formats') + '</span><h2 class="ap-h2">' + bi('Elegí cómo querés aprender', 'Choose how you want to learn') + '</h2><div class="ap-fm-g">' +
+          fcard('📚', 'Curso de 6 clases', '6-class course', 'quien quiere cocinar solo, de cero o con algo de base. Solo, en pareja o en familia (hasta 4).', 'anyone who wants to cook on their own, from scratch or with some basics. Alone, as a couple or family (up to 4).',
+                fm(PRECIOS['honorario'][1]), 'from ' + fm(PRECIOS['honorario'][1]), ' por clase de 3 hs (1 alumno) + ingredientes y viáticos. 10% off pagando las 6.', ' per 3-hour class (1 student) + ingredients and travel. 10% off paying all 6.',
+                '#valores', 'Armar mi curso →', 'Build my course →') +
+          fcard('🍝', 'Pastas entre amigos', 'Pasta with friends', f'un grupo de {AMIGOS["min"]} a {AMIGOS["max"]} que quiere una tarde distinta: amasamos, cortamos, rellenamos y comemos juntos ({AMIGOS["horas"]} hs).', f'a group of {AMIGOS["min"]} to {AMIGOS["max"]} after a different afternoon: we knead, cut, fill and eat together ({AMIGOS["horas"]} hours).',
+                fm(am4), fm(am4), ' para 4, todo incluido. Mismo valor que una experiencia de 3 pasos.', ' for 4, all included. Same price as a 3-course experience.',
+                '#amigos', 'Ver la experiencia ↓', 'See the experience ↓') +
+          fcard('🎯', 'Clases Pro', 'Pro classes', 'quienes terminaron el curso y quieren dominar un plato técnico, como uno de los menús de Celestia.', 'those who finished the course and want to master a technical dish, like one of Celestia\'s menus.',
+                fm(PRECIOS['pro']['honorario']), fm(PRECIOS['pro']['honorario']), ' la clase de 3 hs + viáticos + ingredientes según el plato.', ' per 3-hour class + travel + ingredients depending on the dish.',
+                wa(msg_pro), 'Consultar una clase Pro →', 'Ask about a Pro class →', True) +
+          '</div></section>')
     # Método
     h += ('<section class="ap-sec"><span class="cp-k">✦ ' + bi('El método', 'The method') + '</span><h2 class="ap-h2">' + bi('De observar a cocinar solo, en cuatro etapas', 'From observing to cooking on your own, in four stages') +
           '</h2><p class="ap-sub">' + bi('Así se aprende en una cocina profesional: observando, haciendo con alguien al lado, haciendo mientras te observan y, por último, haciendo solo.',
@@ -616,13 +642,14 @@ var et=document.querySelector('.ap-et');if(et)new IntersectionObserver(function(
 def franja_landing():
     p = os.path.join(ROOT, 'index.html'); t = open(p, encoding='utf-8').read()
     ini, fin = '<!--APRENDE-START-->', '<!--APRENDE-END-->'
-    bloque = (ini + '<div id="bl-aprende" data-no-tr><a class="bl-ap" href="/aprende"><span class="bl-ap-img"></span><span class="bl-ap-tx">'
+    bloque = (ini + '<style>#beta-landing .bl-ap-fm{display:block;margin:4px 0 14px;font-size:13px;font-weight:600;color:#E89A7E}</style><div id="bl-aprende" data-no-tr><a class="bl-ap" href="/aprende"><span class="bl-ap-img"></span><span class="bl-ap-tx">'
               '<span class="bl-stag">✦ ' + bi('NUEVO · TE ENSEÑO COCINA NIVEL CHEF', 'NEW · CHEF-LEVEL COOKING CLASSES') + '</span>'
               '<span class="bl-ap-h">' + bi('Aprendé a cocinar <em>como chef</em> en 6 clases', 'Learn to cook <em>like a chef</em> in 6 classes') + '</span>'
               '<span class="bl-ap-p">' + bi('Yo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo. Después de la clase 6, cocinás vos. En tu cocina, con acompañamiento y clases Pro para después.',
                                           'I cook and you observe, we cook together, you cook and I observe. After class 6, you cook. In your kitchen, with ongoing support and Pro classes afterwards.') + '</span>'
               '<span class="bl-ap-steps"><i>👨‍🍳 ' + bi('Observás', 'Observe') + '</i><b>→</b><i>🤝 ' + bi('Cocinamos', 'Cook together') + '</i><b>→</b><i>🔪 ' + bi('Te observo', 'I observe') + '</i><b>→</b><i>🏠 ' + bi('Cocinás vos', 'You cook') + '</i></span>'
-              '<span class="bl-ap-btn">' + bi('Ver el programa →', 'See the program →') + '</span></span></a></div>' + fin)
+              '<span class="bl-ap-fm">' + bi('Curso de 6 clases desde $' + format(PRECIOS['honorario'][1], ',').replace(',', '.') + ' por clase · Pastas entre amigos · Clases Pro', '6-class course from $' + format(PRECIOS['honorario'][1], ',').replace(',', '.') + ' per class · Pasta with friends · Pro classes') + '</span>'
+              '<span class="bl-ap-btn">' + bi('Ver los formatos →', 'See the formats →') + '</span></span></a></div>' + fin)
     if ini in t:
         t = re.sub(re.escape(ini) + '.*?' + re.escape(fin), lambda m: bloque, t, flags=re.S)
     else:
