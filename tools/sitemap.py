@@ -3,7 +3,7 @@
 import os, glob, datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://www.chefprivado.ar'
-SERVICIOS = ['cena-romantica-en-casa', 'menu-degustacion-7-pasos', 'chef-semanal', 'eventos-corporativos']
+SERVICIOS = ['cena-romantica-en-casa', 'menu-degustacion-7-pasos', 'chef-semanal', 'eventos-corporativos', 'chef-privado-en-vacaciones', 'anfitriones']
 
 def generar():
     hoy = datetime.date.today().isoformat()
