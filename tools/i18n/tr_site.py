@@ -28,6 +28,10 @@ TR = {
 "Pedilo por WhatsApp": "Ask on WhatsApp",
 "Consultalo por WhatsApp": "Ask about it on WhatsApp",
 # ── Reservar sin costo (oct 2026) ──
+"Todos los días": "Every day",
+"Almuerzo 12:00–15:30 · Cena 20:00–23:30": "Lunch 12:00–15:30 · Dinner 20:00–23:30",
+"+10% servicio": "+10% service",
+"Lunes a jueves y viernes al mediodía": "Mon–Thu, and Fri lunch",
 "Solicitar esta fecha →": "Request this date →",
 "Te contacto por WhatsApp. La fecha se confirma con la seña.": "I'll contact you on WhatsApp. Your date is confirmed with the deposit.",
 "Barrio o localidad *": "Neighborhood or town *",

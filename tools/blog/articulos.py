@@ -340,7 +340,7 @@ dict(slug="cuanto-cuesta-un-chef-privado-en-buenos-aires", cat="experiencias", f
           "El traslado dentro de CABA y Gran Buenos Aires."]),
    ("dato","Las bebidas suelen quedar a cargo del anfitrión. Lo habitual es que el chef sugiera un maridaje para que elijas los vinos."),
    ("h2","Valores de referencia en Celestia"),
-   ("p","Estos son los precios con todo incluido (servicio, asistentes e ingredientes) a octubre de 2026, de lunes a viernes al mediodía:"),
+   ("p","Estos son los precios con todo incluido (servicio, asistentes e ingredientes) a octubre de 2026, de lunes a jueves (almuerzo o cena) y viernes al mediodía:"),
    ("tabla",["Personas","Menú de 3 pasos","Degustación de 7 pasos"],[
      ["2","$480.000","$720.000"],["4","$620.000","$900.000"],["6","$810.000","$1.200.000"],["8","$1.000.000","$1.500.000"],["12","$1.480.000","$2.200.000"]]),
    ("p","Viernes a la noche, sábados y domingos el servicio tiene un recargo del 10%. Podés calcular tu caso exacto en la <a href=\"/?reservar=3\">calculadora de la web</a>."),

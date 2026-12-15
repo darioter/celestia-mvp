@@ -84,7 +84,7 @@ GOOGLE = 'https://g.page/r/CWYAy7Wn5FfhEBM'
 
 def tabla_exp(menu):
     filas = ''.join(f'<tr><td>{p} {bi("personas","guests")}</td><td>{f(total(menu,p))}</td><td>{f(total(menu,p,True))}</td></tr>' for p in (2, 4, 6, 8, 10, 12))
-    return ('<div class="sv-tw"><table><thead><tr><th>' + bi('Comensales', 'Guests') + '</th><th>' + bi('Lunes a viernes (almuerzo)', 'Mon–Fri (lunch)') +
+    return ('<div class="sv-tw"><table><thead><tr><th>' + bi('Comensales', 'Guests') + '</th><th>' + bi('Lunes a jueves y viernes al mediodía', 'Mon–Thu, and Fri lunch') +
             '</th><th>' + bi('Vie noche, sáb y dom', 'Fri night, Sat & Sun') + '</th></tr></thead><tbody>' + filas + '</tbody></table></div>')
 
 def tabla_mp():
