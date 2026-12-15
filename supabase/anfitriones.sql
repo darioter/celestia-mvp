@@ -25,3 +25,11 @@ create policy anfitriones_admin_all on public.anfitriones
   for all to authenticated using (public.es_admin()) with check (public.es_admin());
 
 revoke all on public.anfitriones from anon;
+
+-- 2026-12-15: circuito de alta en el admin (documentación + visita a la propiedad)
+alter table public.anfitriones
+  add column if not exists docs jsonb not null default '{}'::jsonb,       -- checklist de documentación validada
+  add column if not exists archivos jsonb not null default '[]'::jsonb,   -- ["docs-chefs:anfitriones/<id>/<archivo>", …] (bucket privado)
+  add column if not exists visita_fecha timestamptz,
+  add column if not exists visita jsonb not null default '{}'::jsonb,     -- checklist de la instalación
+  add column if not exists visita_hecha boolean not null default false;

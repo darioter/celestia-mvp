@@ -1020,7 +1020,7 @@ select{color-scheme:dark}select option,select optgroup{background:#13263a;color:
 
   <div class="admin-body">
     <div class="adm-nav">
-      <div class="nav-g" style="--g:#C9A84C"><span class="nav-gl">Celestia · Servicio</span><div class="nav-gb"><button class="filter-btn active" id="nav-agenda" onclick="verSeccion('agenda',this)">📅 Agenda</button><button class="filter-btn" id="nav-reservas" onclick="verSeccion('reservas',this)">Reservas<i class="nav-dot" id="dot-reservas"></i></button><button class="filter-btn" onclick="verSeccion('semanal',this)">Chef Semanal<i class="nav-dot" id="dot-semanal"></i></button><button class="filter-btn" onclick="verSeccion('pagos',this)">Pagos</button><button class="filter-btn" onclick="verSeccion('bloqueos',this)">Bloquear días</button><button class="filter-btn" onclick="verSeccion('presupuestos',this)">📄 Presupuestos</button><button class="filter-btn" onclick="verSeccion('chefs',this)">Chefs</button></div></div>
+      <div class="nav-g" style="--g:#C9A84C"><span class="nav-gl">Celestia · Servicio</span><div class="nav-gb"><button class="filter-btn active" id="nav-agenda" onclick="verSeccion('agenda',this)">📅 Agenda</button><button class="filter-btn" id="nav-reservas" onclick="verSeccion('reservas',this)">Reservas<i class="nav-dot" id="dot-reservas"></i></button><button class="filter-btn" onclick="verSeccion('semanal',this)">Chef Semanal<i class="nav-dot" id="dot-semanal"></i></button><button class="filter-btn" onclick="verSeccion('pagos',this)">Pagos</button><button class="filter-btn" onclick="verSeccion('bloqueos',this)">Bloquear días</button><button class="filter-btn" onclick="verSeccion('presupuestos',this)">📄 Presupuestos</button><button class="filter-btn" onclick="verSeccion('chefs',this)">Chefs</button><button class="filter-btn" id="nav-anfitriones" onclick="verSeccion('anfitriones',this)">🏡 Anfitriones<i class="nav-dot" id="dot-anfitriones" style="display:none"></i></button></div></div>
       <div class="nav-g" style="--g:#5DBF87"><span class="nav-gl">Cocina &amp; costos</span><div class="nav-gb"><button class="filter-btn" onclick="verSeccion('ingredientes',this)">Ingredientes</button><button class="filter-btn" onclick="verSeccion('platos',this)">Platos</button></div></div>
       <div class="nav-g" style="--g:#E2A33E"><span class="nav-gl">Tienda</span><div class="nav-gb"><button class="filter-btn" id="nav-cajas" onclick="verSeccion('fiestas',this)">📦 Cajas<i class="nav-dot" id="dot-cajas"></i></button><button class="filter-btn" onclick="verSeccion('cupones',this)">Cupones</button></div></div>
       <div class="nav-g" style="--g:#D98BB5"><span class="nav-gl">Marketing</span><div class="nav-gb"><button class="filter-btn" onclick="verSeccion('casos',this)">Casos de éxito</button><button class="filter-btn" onclick="verSeccion('resenas',this)">Reseñas</button><button class="filter-btn" onclick="verSeccion('banners',this)">Banners</button><button class="filter-btn" onclick="verSeccion('catalogo',this)">📲 Catálogo WhatsApp</button><button class="filter-btn" onclick="verSeccion('wabot',this)">🤖 Bot WhatsApp</button><a class="filter-btn" href="/admin-historias" style="text-decoration:none;">📸 Historias IG</a></div></div>
@@ -1028,6 +1028,59 @@ select{color-scheme:dark}select option,select optgroup{background:#13263a;color:
     </div>
 
     <!-- SECCIÓN BOT DE WHATSAPP -->
+    <div id="seccion-anfitriones" style="display:none">
+      <style>
+      #seccion-anfitriones{--an-nv:#0D1B2A;--an-gd:#C9A84C}
+      .an-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+      .an-top h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin:0}
+      .an-top p{margin:4px 0 0;color:#7a6e5f;font-size:13.5px}
+      .an-filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+      .an-filt button{border:1px solid #E7DFCF;background:#fff;border-radius:999px;padding:6px 12px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+      .an-filt button i{font-style:normal;opacity:.6;margin-left:4px}
+      .an-filt button.active{background:var(--an-nv);color:#fff;border-color:var(--an-nv)}
+      .an-c{background:#fff;border:1px solid #E7DFCF;border-radius:16px;margin-bottom:10px;overflow:hidden}
+      .an-c.abierta{border-color:var(--an-gd);box-shadow:0 14px 30px -20px rgba(13,27,42,.4)}
+      .an-c-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;cursor:pointer}
+      .an-c-h b{font-size:16px;color:var(--an-nv)}
+      .an-c-h div>span{display:block;font-size:13px;color:#7a6e5f;margin-top:2px}
+      .an-c-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+      .an-c-tags small{color:#a2967f;font-size:12px}
+      .an-e,.an-p{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:#F3EEE4;color:#6b5f4f}
+      .an-e-nuevo{background:#FDE7C4;color:#8a5a00}.an-e-contactado{background:#E3EEF9;color:#1f4f7a}.an-e-documentacion{background:#EFE4F7;color:#5b3a78}.an-e-visita{background:#E1F3EF;color:#1e6153}.an-e-socio{background:#DDF2E3;color:#1d6b36}.an-e-descartado{background:#eee;color:#888}
+      .an-p.ok{background:#DDF2E3;color:#1d6b36}
+      .an-c-b{border-top:1px solid #F0E8D6;padding:16px}
+      .an-row{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+      .an-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+      .an-datos small{display:block;font-size:11px;color:#a2967f;text-transform:uppercase;letter-spacing:.06em}
+      .an-datos div{font-size:14px;word-break:break-word}
+      .an-msg{background:#FAF6EF;border-radius:10px;padding:10px 12px;font-size:14px;color:#5c5144}
+      .an-acc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .an-acc select,.an-lbl input,.an-lbl textarea{box-sizing:border-box;font:400 14px 'DM Sans',sans-serif;padding:8px 10px;border:1px solid #E7DFCF;border-radius:10px;background:#fff;width:100%}
+      .an-acc label{display:flex;gap:8px;align-items:center;font-size:13px;color:#7a6e5f}
+      .an-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .an-grid section{background:#FAF6EF;border-radius:14px;padding:14px}
+      .an-grid h4{margin:0 0 10px;font-size:14px;color:var(--an-nv);display:flex;justify-content:space-between}
+      .an-grid h4 em{font-style:normal;font-weight:600;color:#a2967f}.an-grid h4 em.ok{color:#1d6b36}
+      .an-chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35;margin:0 0 8px;color:#3d352b;cursor:pointer}
+      .an-chk input{margin-top:2px;accent-color:#1d6b36}
+      .an-chk.fuerte{font-weight:600;margin-top:8px}
+      .an-lbl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#7a6e5f;margin:8px 0}
+      .an-files{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+      .an-file{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #E7DFCF;border-radius:8px;padding:6px 8px;font-size:13px}
+      .an-file button{border:0;background:none;color:#b55;cursor:pointer}
+      .an-mut{color:#a2967f;font-size:13px}
+      .an-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:8px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none}
+      .an-btn.wa{background:#25D366;color:#fff}.an-btn.sub{background:var(--an-nv);color:#fff}.an-btn.oro{background:#E8C96B;color:var(--an-nv);width:100%;padding:11px}
+      .an-btn[disabled]{opacity:.45;cursor:not-allowed}
+      .an-cod{font:400 26px 'DM Serif Display',serif;color:#1d6b36;margin-bottom:6px}
+      .an-vacio{padding:30px;text-align:center;color:#a2967f;background:#fff;border:1px dashed #E7DFCF;border-radius:16px}
+      #an-aviso{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--an-nv);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:999}
+      @media(max-width:900px){.an-grid{grid-template-columns:1fr}.an-datos{grid-template-columns:1fr 1fr}}
+      </style>
+      <div class="an-top"><div><h2>🏡 Anfitriones</h2><p>Propiedades de alquiler temporario que piden sumarse. Circuito: contacto → documentación → visita → socio con código.</p></div><button class="an-btn sub" onclick="cargarAnfitriones()">Actualizar</button></div>
+      <div class="an-filt"><button data-anf="abiertos">En proceso<i></i></button><button data-anf="nuevo">Nuevos<i></i></button><button data-anf="documentacion">Documentación<i></i></button><button data-anf="visita">Visita<i></i></button><button data-anf="socio">Socios<i></i></button><button data-anf="descartado">Descartados<i></i></button><button data-anf="todos">Todos<i></i></button></div>
+      <div id="an-lista"></div><div id="an-aviso"></div>
+    </div>
     <div id="seccion-wabot" style="display:none">
       <div class="cws-hd"><div><h2>🤖 Bot de WhatsApp</h2><p>Responde con los precios, cajas y fechas libres del sitio, y te pasa la charla cuando hay que cerrar fecha, seña, un evento o un reclamo. Probalo acá antes de conectarlo: usa el mismo cerebro que va a usar en WhatsApp.</p><div class="wb-estado" id="wb-estado"></div></div>
         <div class="cws-hb"><button type="button" class="filter-btn" id="wb-refrescar">↻ Actualizar</button></div></div>
@@ -2279,7 +2332,7 @@ function detenerRealtimeAdmin() {
 }
 
 function verSeccion(seccion, btn) {
-  ['reservas','semanal','agenda','pagos','bloqueos','presupuestos','chefs','casos','resenas','ingredientes','platos','cupones','banners','fiestas','management','catalogo','wabot'].forEach(s => {
+  ['reservas','semanal','agenda','pagos','bloqueos','presupuestos','chefs','casos','resenas','ingredientes','platos','cupones','banners','fiestas','management','catalogo','wabot','anfitriones'].forEach(s => {
     const el = document.getElementById('seccion-'+s);
     if (el) el.style.display = seccion === s ? 'block' : 'none';
   });
@@ -2302,6 +2355,7 @@ function verSeccion(seccion, btn) {
   if (seccion === 'cupones') cargarCupones();
   if (seccion === 'banners') cargarBanners();
   if (seccion === 'management') cargarManagement();
+  if (seccion === 'anfitriones' && window.cargarAnfitriones) cargarAnfitriones();
   if (seccion === 'presupuestos' && window.cargarPresupuestos) cargarPresupuestos();
   if (seccion === 'catalogo' && window.cargarCatalogoWS) cargarCatalogoWS();
   if (seccion === 'wabot' && window.cargarWaBot) cargarWaBot();
@@ -4067,6 +4121,6 @@ async function pagoCaja(id, quitar) {
 }
 </script>
 <script src="/js/menus-ejemplo.js"></script>
-<script src="/admin-presupuesto.js?v=20261203d"></script><script src="/admin-catalogo-ws.js?v=11"></script><script src="/admin-wa-bot.js?v=6"></script><script src="/admin-menus-subir.js?v=20261202b"></script>
+<script src="/admin-presupuesto.js?v=20261203d"></script><script src="/admin-catalogo-ws.js?v=11"></script><script src="/admin-wa-bot.js?v=6"></script><script src="/admin-anfitriones.js?v=1"></script><script src="/admin-menus-subir.js?v=20261202b"></script>
 </body>
 </html>
