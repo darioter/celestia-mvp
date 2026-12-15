@@ -28,6 +28,10 @@ TR = {
 "Pedilo por WhatsApp": "Ask on WhatsApp",
 "Consultalo por WhatsApp": "Ask about it on WhatsApp",
 # ── Reservar sin costo (oct 2026) ──
+"Pedir la fecha no tiene costo. Te escribo por WhatsApp para armar el menú juntos y la fecha queda confirmada con la seña.": "Requesting a date is free. I'll message you on WhatsApp to plan the menu together, and your date is confirmed with the deposit.",
+"✓ Pedir fecha no tiene costo": "✓ Free to request",
+"Pedir fecha no tiene costo": "Free to request",
+"Ver fechas y precios": "See dates & prices",
 "✦ RESERVÁ TU FECHA · SIN COSTO": "✦ BOOK YOUR DATE · FREE",
 "Elegí el día y reservalo": "Pick the day and book it",
 "Reservar no tiene costo. Te escribo por WhatsApp para armar el menú juntos y la fecha queda confirmada con la seña.": "Booking is free. I'll message you on WhatsApp to plan the menu together, and your date is confirmed with the deposit.",
