@@ -4994,7 +4994,7 @@ function renderMenus() {
   const grid = document.getElementById('menu-grid');
   grid.innerHTML = availableMenus.map(m => {
     if (m.id === 3) {
-      const waMsg = encodeURIComponent(`Hola Celestia, quiero consultar por un servicio corporativo o evento especial.\n\nNombre: \nEmpresa: \nCantidad de personas estimada: \nFecha tentativa: \nDescripcion del evento: \n\nQuedo a la espera. Muchas gracias.`);
+      const waMsg = encodeURIComponent(`Hola Daro, quiero consultar por un evento de más de 12 personas.\n\nFecha: \nLugar (barrio o localidad): \nInvitados: \nFormato (cena servida, estaciones, finger food o no sé): \nQué celebramos: `);
       return `
       <div class="menu-card mc2 mc2-corpo">
         <div class="mc2-img" style="background-image:url('/img/svc-corporativos.webp')">
@@ -5205,7 +5205,7 @@ function renderCalcMenu() {
 // el calendario, para que el cliente pueda confirmar/ajustar la cantidad de
 // personas antes de seguir manualmente.
 function abrirConsultaCorporativa() {
-  const waMsg = encodeURIComponent(`Hola Celestia, quiero consultar por un servicio corporativo o evento especial.\n\nNombre: \nEmpresa: \nCantidad de personas estimada: \nFecha tentativa: \nDescripcion del evento: \n\nQuedo a la espera. Muchas gracias.`);
+  const waMsg = encodeURIComponent(`Hola Daro, quiero consultar por un evento de más de 12 personas.\n\nFecha: \nLugar (barrio o localidad): \nInvitados: \nFormato (cena servida, estaciones, finger food o no sé): \nQué celebramos: `);
   window.open(`https://wa.me/5491160410607?text=${waMsg}`, '_blank');
 }
 

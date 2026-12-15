@@ -409,7 +409,7 @@ PAGES = [
        'Birthdays, anniversaries, client dinners, launches and year-end parties. We meet, see the space and build the proposal.'),
   precio=('A medida', 'según invitados, menú y staff', 'based on guests, menu and staff'),
   cta=('/?consulta=eventos', 'Consultar mi evento →', 'Ask about my event →'),
-  wa='Hola Daro, quiero consultar por un evento corporativo / celebración.',
+  wa='Hola Daro, quiero consultar por un evento de más de 12 personas. Fecha: … Lugar: … Invitados: … Formato (cena servida, estaciones, finger food o no sé): …',
   inc=[('🤝','Reunión previa sin cargo','Free initial meeting','Conocemos la idea, el espacio y los tiempos.','We learn the idea, the space and the timing.'),
        ('🍽️','Menú a medida','Custom menu','Cena de pasos, estaciones o finger food según el formato.','Plated courses, stations or finger food depending on the format.'),
        ('👥','Staff de servicio','Service staff','Asistentes y mozos según la cantidad de invitados.','Assistants and waiters according to the guest count.'),
