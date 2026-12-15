@@ -1,6 +1,119 @@
 {
  "notas": [
   {
+   "slug": "vitel-tone-receta-clasica-y-a-la-antigua",
+   "cat": "Recetas con toque de chef",
+   "icono": "🍳",
+   "titulo": "Vitel toné: la receta clásica, la salsa a la antigua y cómo cortar el peceto fino",
+   "bajada": "Cómo cocinar el peceto para que quede rosado y tierno, la salsa atonnata sin mayonesa (la original piamontesa) y la versión argentina con mayonesa, cantidades por persona y cuánto antes se puede armar.",
+   "img": "https://images.pexels.com/photos/6671870/pexels-photo-6671870.png?auto=compress&cs=tinysrgb&w=1080&h=1920&fit=crop",
+   "img_sq": "https://images.pexels.com/photos/6671870/pexels-photo-6671870.png?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+   "foto": "Cook Eat",
+   "url": "https://www.chefprivado.ar/blog/vitel-tone-receta-clasica-y-a-la-antigua",
+   "tips": [
+    "Guardá el caldo: lo vas a usar para aligerar la salsa. Colalo y reducilo a la mitad para que tenga más sabor.",
+    "Si no tenés tiempo de hacerlo, la Cena Tradición de las Cajas Celestia trae el vitel toné de peceto con salsa atonnata casera, listo para servir, junto con el resto del menú de las fiestas."
+   ],
+   "datos": [
+    "Es un plato frío con huevo y carne: no lo dejes más de 2 horas fuera de la heladera, y en Nochebuena, con calor, menos. Sacalo justo antes de servir. Te dejé más detalle en cuánto tiempo puede estar la comida fuera de la heladera."
+   ],
+   "secciones": [
+    {
+     "h2": "Cuánto peceto comprar",
+     "texto": "4 · 800 g a 1 kg"
+    },
+    {
+     "h2": "1. El peceto: cocción suave en caldo",
+     "texto": "Limpiá el peceto de grasa y nervios."
+    },
+    {
+     "h2": "2. El corte: frío y con el cuchillo más largo que tengas",
+     "texto": "El peceto se corta bien frío, de la heladera, en láminas de 2 a 3 mm, en contra de la fibra."
+    },
+    {
+     "h2": "3. La salsa: a la antigua o a la argentina",
+     "texto": "Base · Atún, yemas de huevo duro y caldo"
+    },
+    {
+     "h2": "4. Armado y cuánto antes se puede hacer",
+     "texto": "Intercalá capas de carne y salsa en una fuente, terminando con salsa, y decorá con alcaparras."
+    }
+   ],
+   "voz": []
+  },
+  {
+   "slug": "nochebuena-sin-cocinar-cena-lista-a-domicilio",
+   "cat": "Chef privado",
+   "icono": "🍽️",
+   "titulo": "Nochebuena sin cocinar: cómo pedir la cena lista y que llegue a la mesa como recién hecha",
+   "bajada": "Qué conviene pedir, cuándo encargarlo, cómo guardarlo cuando llega y un cronograma para la noche del 24, para que solo tengas que calentar, servir y brindar.",
+   "img": "https://images.unsplash.com/photo-1601118964938-228a89955311?w=1080&h=1920&fit=crop&q=72&auto=format",
+   "img_sq": "https://images.unsplash.com/photo-1601118964938-228a89955311?w=800&h=800&fit=crop&q=72&auto=format",
+   "foto": "Unsplash",
+   "url": "https://www.chefprivado.ar/blog/nochebuena-sin-cocinar-cena-lista-a-domicilio",
+   "tips": [
+    "Para que quede como recién hecho, regenerá tapado con un chorrito de caldo o agua en la fuente y destapá al final. Te lo explico paso a paso en cómo regenerar comida para que quede como recién hecha."
+   ],
+   "datos": [],
+   "secciones": [
+    {
+     "h2": "Qué conviene pedir (y qué no)",
+     "texto": "Sí: platos fríos que mejoran de un día para el otro (vitel toné, ensalada rusa, matambre, pionono) y principales que se regeneran bien en horno (carnes asadas, pavo,…"
+    },
+    {
+     "h2": "Cuándo encargarla",
+     "texto": "Para fiestas, las cocinas cierran pedidos con algunos días de anticipación porque compran todo junto."
+    },
+    {
+     "h2": "Cuando llega: heladera y espacio",
+     "texto": "Hacé lugar en la heladera el día anterior: una cena para 8 ocupa más o menos dos estantes."
+    },
+    {
+     "h2": "Cronograma para la noche del 24",
+     "texto": "20:30 · Precalentar el horno."
+    },
+    {
+     "h2": "Cuánto pedir",
+     "texto": "Si la cena es completa (entradas, principal, guarnición y postre), no hace falta sumar nada más por persona."
+    }
+   ],
+   "voz": []
+  },
+  {
+   "slug": "alquiler-temporario-experiencias-para-huespedes",
+   "cat": "Chef privado",
+   "icono": "🍽️",
+   "titulo": "Alquiler temporario: cómo destacar tu propiedad con experiencias para tus huéspedes",
+   "bajada": "Por qué las experiencias pesan en las reseñas, cuáles funcionan en un Airbnb o Booking en Buenos Aires y la costa, y cómo sumar un chef privado sin trabajo extra para el anfitrión.",
+   "img": "https://images.unsplash.com/photo-1762117360871-f11fbad00ee1?w=1080&h=1920&fit=crop&q=72&auto=format",
+   "img_sq": "https://images.unsplash.com/photo-1762117360871-f11fbad00ee1?w=800&h=800&fit=crop&q=72&auto=format",
+   "foto": "Unsplash",
+   "url": "https://www.chefprivado.ar/blog/alquiler-temporario-experiencias-para-huespedes",
+   "tips": [
+    "Si administrás varias propiedades, un solo código sirve para todas y la comisión se suma. Podés pedir la propuesta en chefprivado.ar/anfitriones."
+   ],
+   "datos": [],
+   "secciones": [
+    {
+     "h2": "Por qué las experiencias mejoran las reseñas",
+     "texto": "Un huésped que tuvo una noche especial en la propiedad la menciona en la reseña."
+    },
+    {
+     "h2": "Experiencias que funcionan en una propiedad",
+     "texto": "Cena de chef privado en la casa · Parejas, familias y grupos de 4 a 12"
+    },
+    {
+     "h2": "Qué tiene que tener la propiedad",
+     "texto": "Una cocina con hornallas y horno que funcionen bien."
+    },
+    {
+     "h2": "Cómo sumarlo sin trabajo extra",
+     "texto": "La clave es que el anfitrión no tenga que coordinar nada."
+    }
+   ],
+   "voz": []
+  },
+  {
    "slug": "experiencias-gastronomicas-en-vacaciones",
    "cat": "Chef privado",
    "icono": "🍽️",
