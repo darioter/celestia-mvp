@@ -85,6 +85,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.chefprivado.ar/blog/alquiler-temporario-experiencias-para-huespedes</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.chefprivado.ar/blog/analisis-foda-para-un-restaurante</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -385,6 +391,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.chefprivado.ar/blog/nochebuena-sin-cocinar-cena-lista-a-domicilio</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.chefprivado.ar/blog/noquis-de-papa-receta-de-escuela</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -511,6 +523,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.chefprivado.ar/blog/vitel-tone-receta-clasica-y-a-la-antigua</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.chefprivado.ar/en</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -530,6 +548,12 @@
   </url>
   <url>
     <loc>https://www.chefprivado.ar/en/blog/alimentacion-vegetariana-tipos-y-nutrientes</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.chefprivado.ar/en/blog/alquiler-temporario-experiencias-para-huespedes</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -835,6 +859,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.chefprivado.ar/en/blog/nochebuena-sin-cocinar-cena-lista-a-domicilio</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.chefprivado.ar/en/blog/noquis-de-papa-receta-de-escuela</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -956,6 +986,12 @@
   </url>
   <url>
     <loc>https://www.chefprivado.ar/en/blog/tiramisu-receta-de-escuela</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.chefprivado.ar/en/blog/vitel-tone-receta-clasica-y-a-la-antigua</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
