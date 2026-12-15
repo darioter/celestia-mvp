@@ -726,13 +726,15 @@ def llms():
     p = os.path.join(ROOT, 'llms.txt'); t = open(p, encoding='utf-8').read()
     cab = t.split('\n## Preguntas frecuentes')[0].rstrip() + '\n'
     faq = [
-        ('¿Cuánto cuesta un chef privado en Buenos Aires con Celestia?', 'Menú de 3 pasos desde $480.000 y menú de 7 pasos desde $720.000 para 2 personas, todo incluido (servicio, asistentes e ingredientes). El valor crece según la cantidad de comensales; fines de semana +10% sobre el servicio. Detalle en https://www.chefprivado.ar/blog/cuanto-cuesta-un-chef-privado-en-buenos-aires'),
-        ('¿Qué incluye el servicio?', 'Diseño del menú, compra de ingredientes, preproducción en la cocina de Daro, terminación y emplatado en la casa del cliente, servicio en mesa con asistentes y la cocina limpia al terminar. No incluye bebidas ni vajilla (se puede cotizar alquiler).'),
+        ('¿Cuánto cuesta un chef privado en Buenos Aires con Celestia?', 'Menú de 3 pasos desde $480.000 y menú de 7 pasos desde $720.000 para 2 personas, todo incluido (servicio, asistentes e ingredientes). El valor crece según la cantidad de comensales; el viernes a la noche, el sábado y el domingo se suma 10% sobre el servicio. Detalle en https://www.chefprivado.ar/blog/cuanto-cuesta-un-chef-privado-en-buenos-aires'),
+        ('¿Qué incluye el servicio?', 'Diseño del menú, compra de ingredientes, preproducción en la cocina de Daro, terminación y emplatado en la casa del cliente, servicio en mesa con asistentes desde 3 personas y la cocina limpia al terminar. No incluye bebidas ni vajilla (se puede cotizar alquiler).'),
+        ('¿Qué días y horarios hay?', 'Almuerzo (12:00 a 15:30) o cena (20:00 a 23:30), cualquier día de la semana.'),
         ('¿Para cuántas personas?', 'De 2 a 12 personas con reserva online. Más de 12 se trata como evento a medida, con una reunión previa.'),
         ('¿Con cuánta anticipación hay que reservar?', 'Mínimo 48 horas. Las fechas de fin de semana y fiestas se ocupan antes.'),
-        ('¿En qué zonas trabaja?', 'CABA y Gran Buenos Aires, con traslado incluido. Resto del país con traslado a cotizar.'),
-        ('¿Cómo se reserva y se paga?', 'Online en chefprivado.ar, sin crear cuenta. Se confirma con una seña por transferencia y el resto se abona el día del servicio.'),
-        ('¿Quién cocina?', 'Daro Castello, chef formado en la Escuela Argentina de Gastronomía (EAG). Cocina él en cada servicio.'),
+        ('¿En qué zonas trabaja?', 'CABA y Gran Buenos Aires, con traslado incluido. Resto del país y vacaciones con traslado a cotizar.'),
+        ('¿Cómo se reserva y se paga?', 'Se solicita la fecha online en chefprivado.ar, sin crear cuenta y sin costo. Daro escribe por WhatsApp para armar el menú; la fecha queda confirmada con una seña del 50% por transferencia y el saldo se abona al inicio del servicio.'),
+        ('¿Quién cocina y quién factura?', 'Daro Castello, chef formado en la Escuela Argentina de Gastronomía (EAG), cocina personalmente cada servicio con su equipo de asistentes. La facturación la emite DALI ARQ S.R.L. (CUIT 33-71554196-9).'),
+        ('¿Cuánto sale el chef semanal?', 'Honorario desde $480.000 por jornada para 1 a 2 personas (más para familias más grandes); los ingredientes se pagan aparte, al costo y con ticket. En cada jornada prepara 10 a 12 platos que alcanzan para unos 4 días.'),
     ]
     out = cab + '\n## Preguntas frecuentes\n' + ''.join(f'- **{q}** {a}\n' for q, a in faq)
     out += '\n## Notas del blog (técnicas de escuela de cocina, recetas y gestión gastronómica)\n'

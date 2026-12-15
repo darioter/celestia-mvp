@@ -301,7 +301,7 @@ def build():
         "inLanguage": "es-AR", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite", "location": "Buenos Aires"}}, ensure_ascii=False) + '</script>'
     nav = dict(nav_caps=bi('Blog', 'Blog'), nav_home=bi('Inicio', 'Home'), nav_book=bi('Quiero aprender →', 'I want to learn →'))
     h = HEAD.format(title='Te enseño cocina nivel chef · 6 clases prácticas con Daro Castello | Celestia', title_en='I teach you chef-level cooking · 6 hands-on classes with Daro Castello | Celestia',
-                    desc='Curso práctico de 6 clases en tu casa: yo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo; después, cocinás vos. Cortes, fuego, salsas y tu primer menú de 3 pasos.',
+                    desc='Clases de cocina en tu casa con Daro Castello en Buenos Aires: curso de 6 clases desde $180.000 por clase, Pastas entre amigos para grupos de 4 a 10 y clases Pro de platos técnicos.',
                     url=url, ogtype='website', ogimg=SITE + '/img/hero-desktop-poster.webp', css=CSS + css_extra, ld=ld, alt='', **nav)
     h = h.replace('<a href="/" class="cp-cta">', f'<a href="{wa(msg_es)}" target="_blank" rel="noopener" class="cp-cta">')
     # Hero

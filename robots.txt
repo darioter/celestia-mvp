@@ -5,4 +5,19 @@ Disallow: /admin
 Disallow: /celestia-game.html
 Disallow: /celestia-game-v2.html
 
+# Asistentes de IA y buscadores: bienvenidos (resumen del sitio en /llms.txt)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /celestia-game.html
+Disallow: /celestia-game-v2.html
+
 Sitemap: https://www.chefprivado.ar/sitemap.xml

@@ -373,7 +373,7 @@ PAGES = [
        ('¿Cómo se paga?','How do I pay?','Una seña por transferencia reserva la fecha y el resto se abona el día del servicio.','A deposit by bank transfer secures the date and the rest is paid on the day.')]),
  dict(slug='chef-semanal', img='/img/svc-viandas.webp', menu=None, pre=lambda: SPRE(),
   title='Chef semanal a domicilio en Buenos Aires · comidas de la semana | Celestia', title_en='Weekly private chef in Buenos Aires · your week of meals | Celestia',
-  desc='Chef semanal a domicilio en CABA y GBA: cocino en tu casa entre 10 y 12 preparaciones por jornada y te dejo comida para unos 4 días, refrigerada y congelada. Desde ' + f(mpp('1-2','1')) + ' por jornada.',
+  desc='Chef semanal a domicilio en CABA y GBA: cocino en tu casa entre 10 y 12 preparaciones por jornada y te dejo comida para unos 4 días, refrigerada y congelada. Honorario desde ' + f(mpp('1-2','1')) + ' por jornada; ingredientes aparte, al costo.',
   k=('Chef semanal · CABA y GBA', 'Weekly chef · Buenos Aires'),
   h1=('Tu semana resuelta: <em>comida casera de chef, lista en tu heladera.</em>', 'Your week sorted: <em>chef-made home food, ready in your fridge.</em>'),
   sub=('Cocino en tu casa una o dos veces por semana: en cada jornada preparo entre 10 y 12 platos y te dejo comida para unos 4 días, refrigerada y congelada, con un menú pensado para vos.',
