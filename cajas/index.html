@@ -508,6 +508,30 @@ nav.nav-ic a svg{color:#E8C96B;flex:none}
   </div>
 </section>
 
+<section class="cj-ent" aria-label="Qué querés pedir">
+<div class="cj-ent-g">
+<a href="#cajas"><i aria-hidden="true">🍽️</i><b>Cenas completas</b><small>Cajas armadas para 2 o más, de la entrada al postre</small></a>
+<a href="#mercadito"><i aria-hidden="true">🥘</i><b>Platos sueltos</b><small>Un principal, una guarnición o un postre</small></a>
+<a href="#bebidas"><i aria-hidden="true">🍷</i><b>Bebidas</b><small>Vinos, espumantes y más, llegan fríos</small></a>
+</div>
+<ul class="cj-ent-i">
+<li><b>Compra mínima</b> <span id="cje-min">$70.000</span> en productos</li>
+<li><b>Zona</b> CABA y GBA · envío desde <span id="cje-env">$12.000</span>, gratis desde <span id="cje-grat">$250.000</span></li>
+<li><b>Entrega</b> el día que elijas, de mañana o de tarde · pedí con <span id="cje-ant">48</span> h</li>
+<li><b>Seña</b> <span id="cje-sen">50</span>% al confirmar</li>
+</ul>
+</section>
+<style>.cj-ent{max-width:1100px;margin:-38px auto 10px;padding:0 20px;position:relative;z-index:3}
+.cj-ent-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cj-ent-g a{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--crd);box-shadow:0 14px 34px -18px rgba(13,27,42,.35);color:var(--nv);text-decoration:none;transition:transform .2s,border-color .2s}
+.cj-ent-g a:hover{transform:translateY(-2px);border-color:var(--gd)}
+.cj-ent-g a:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+.cj-ent-g i{font-style:normal;font-size:24px}.cj-ent-g b{font:400 22px 'DM Serif Display',serif}.cj-ent-g small{font-size:13px;color:var(--mut);line-height:1.4}
+.cj-ent-i{list-style:none;margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--cr);border:1px solid var(--crd);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--tx)}
+.cj-ent-i b{color:var(--nv);margin-right:4px}
+@media(max-width:700px){.cj-ent{margin-top:-24px;padding:0 14px}.cj-ent-g{grid-template-columns:1fr;gap:8px}.cj-ent-g a{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:14px 16px}.cj-ent-g small{flex-basis:100%;padding-left:36px}.cj-ent-g b{font-size:19px}.cj-ent-i{flex-direction:column;gap:6px}}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){try{var f=function(n){return '$'+Number(n).toLocaleString('es-AR')};var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
+if(typeof COMPRA_MINIMA!=='undefined')set('cje-min',f(COMPRA_MINIMA));if(typeof ENVIO!=='undefined')set('cje-env',f(Math.min(ENVIO.z1,ENVIO.z2,ENVIO.z3)));if(typeof ENVIO_GRATIS_DESDE!=='undefined')set('cje-grat',f(ENVIO_GRATIS_DESDE));if(typeof ANTICIPACION_HORAS!=='undefined')set('cje-ant',ANTICIPACION_HORAS);if(typeof SENIA!=='undefined')set('cje-sen',Math.round(SENIA*100));}catch(e){}});</script>
 <section id="cajas"><div class="wrap">
   <div class="paso"><b>1</b> ¿Qué celebrás?</div>
   <h2 class="sh">Elegí la <em>ocasión</em></h2>

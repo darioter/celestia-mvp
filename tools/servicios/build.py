@@ -100,6 +100,44 @@ def vcal_precios():
     m12, m34, m56 = MULT['1-2'], MULT['3-4'], MULT['5-6']
     mult = {2: m12, 3: m34, 4: m34, 5: m56, 6: m56, 7: m56 + .2, 8: m56 + .2, 9: m56 + .4, 10: m56 + .4, 11: m56 + .6, 12: m56 + .6}
     return {p: {'j': round(MP_PJ['basico'] * mult[p] / 1000) * 1000, 'n3': [total(1, p), total(1, p, True)], 'n7': [total(2, p), total(2, p, True)]} for p in range(2, 13)}
+def SPRE():
+    hon = mpp('3-4', '1')
+    platos = ['Pollo al horno con papas y batatas', 'Albóndigas en salsa de tomate', 'Arroz yamaní con vegetales salteados', 'Tarta de zapallitos y queso', 'Lentejas guisadas',
+              'Merluza al horno con puré de calabaza', 'Milanesas de berenjena', 'Ensalada de quinoa, garbanzos y hojas', 'Salsa bolognesa para pastas', 'Budín de zanahoria y nuez', 'Compota de manzana y canela']
+    return ('<section class="sv-sec sp"><span class="cp-k">✦ ' + bi('Un ejemplo real de cómo sale', 'A real example of how it works') + '</span><h2>' + bi('Una semana para una familia de 4', 'A week for a family of 4') + '</h2>'
+            '<div class="sp-g"><div class="sp-l"><b>' + bi('Una jornada de cocina, 11 preparaciones', 'One cooking session, 11 dishes') + '</b><ol>' + ''.join(f'<li>{x}</li>' for x in platos) + '</ol>'
+            '<small>' + bi('Queda todo fraccionado y etiquetado: lo de los primeros días en la heladera y el resto en el freezer.', 'Everything is portioned and labelled: the first days in the fridge, the rest in the freezer.') + '</small></div>'
+            '<div class="sp-c"><table>' +
+            f'<tr><td>{bi("Honorario (3 a 4 personas, 1 jornada)", "Fee (3 to 4 people, 1 session)")}</td><td>{f(hon)}</td></tr>' +
+            f'<tr><td>{bi("Ingredientes, al costo y con ticket", "Ingredients, at cost with receipt")}</td><td>{bi("desde", "from")} {f(110000)}</td></tr>' +
+            f'<tr><td>{bi("Compras, si las hago yo (opcional)", "Shopping, if I do it (optional)")}</td><td>+ {f(COMPRAS)}</td></tr>' +
+            f'<tr><td>{bi("Viáticos según la ubicación", "Travel depending on location")}</td><td>{bi("a definir", "to be set")}</td></tr></table>'
+            '<p>' + bi('Para unos 4 días de almuerzos y cenas. El total final te lo paso antes de confirmar.', 'For about 4 days of lunches and dinners. You get the final total before confirming.') + '</p></div></div></section>'
+            '<style>.sp-g{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.sp-l,.sp-c{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--crd)}.sp-c{background:var(--nv);color:var(--cr);border-color:var(--nv)}'
+            '.sp-l b{font:400 22px "DM Serif Display",serif}.sp-l ol{columns:2;column-gap:24px;margin:12px 0;padding-left:20px;font-size:14px;line-height:1.7}.sp-l small{font-size:13px;color:var(--mut)}'
+            '.sp-c table{width:100%;border-collapse:collapse;font-size:14px}.sp-c td{padding:9px 0;border-bottom:1px solid rgba(250,246,239,.14)}.sp-c td:last-child{text-align:right;font-weight:600;color:var(--gdl);white-space:nowrap;padding-left:12px}'
+            '.sp-c p{margin:12px 0 0;font-size:13px;opacity:.8}@media(max-width:700px){.sp-g{grid-template-columns:1fr}.sp-l ol{columns:1}}</style>')
+def VPRE():
+    def card(ic, t, te, d, de, pr, pre, mod):
+        return (f'<div class="vp-c"><i aria-hidden="true">{ic}</i><b>{bi(t, te)}</b><p>{bi(d, de)}</p><span class="vp-p">{pr}</span><small>{bi(*pre)}</small>'
+                f'<a class="cp-btn" href="#calendario" data-mod="{mod}">{bi("Ver fechas y estimado →", "See dates and estimate →")}</a></div>')
+    ej = total(1, 6, True)
+    return ('<section class="sv-sec vp"><span class="cp-k">✦ ' + bi('Qué buscan', 'What you need') + '</span><h2>' + bi('Una noche especial o varios días resueltos', 'One special night or several days sorted') + '</h2><div class="vp-g">' +
+            card('🌙', 'Una noche especial', 'One special night', 'Menú de 3 o 7 pasos para una fecha: un cumpleaños, un aniversario o la última cena del viaje.', 'A 3 or 7-course menu for one date: a birthday, an anniversary or the last dinner of the trip.',
+                 f(total(1, 2)), ('para 2, todo incluido · + traslado', 'for 2, all included · + travel'), 1) +
+            card('🍲', 'Chef para varios días', 'Chef for several days', 'Jornadas de cocina con la comida lista para varios días, para familias o grupos de amigos.', 'Cooking sessions with meals ready for several days, for families or groups of friends.',
+                 f(mpp('1-2', '1')), ('honorario por jornada · + ingredientes al costo y traslado', 'fee per session · + ingredients at cost and travel'), 0) +
+            '</div><div class="vp-ej"><b>' + bi('Presupuesto de ejemplo: una cena de 3 pasos para 6 en la costa, un sábado', 'Sample quote: a 3-course dinner for 6 at the coast, on a Saturday') + '</b><table>' +
+            f'<tr><td>{bi("Experiencia de 3 pasos para 6 (mismo valor que en Buenos Aires)", "3-course experience for 6 (same price as in Buenos Aires)")}</td><td>{f(ej)}</td></tr>' +
+            f'<tr><td>{bi("Traslado: combustible o pasajes, peajes y, si hace falta, alojamiento", "Travel: fuel or tickets, tolls and lodging if needed")}</td><td>{bi("según destino", "by destination")}</td></tr>' +
+            f'<tr class="t"><td>{bi("Total", "Total")}</td><td>{bi("cerrado antes de la seña", "fixed before the deposit")}</td></tr></table></div></section>'
+            '<style>.vp-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vp-c{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;background:#fff;border:1px solid var(--crd)}'
+            '.vp-c:nth-child(2){background:var(--nv);color:var(--cr);border-color:var(--nv)}.vp-c i{font-style:normal;font-size:26px}.vp-c b{font:400 24px "DM Serif Display",serif}.vp-c p{margin:0;font-size:14.5px;line-height:1.5;opacity:.85}'
+            '.vp-p{font:400 30px "DM Serif Display",serif;color:#8a6418;margin-top:6px}.vp-c:nth-child(2) .vp-p{color:var(--gdl)}.vp-c small{font-size:12.5px;opacity:.7;margin-bottom:10px}.vp-c .cp-btn{margin-top:auto;align-self:flex-start}'
+            '.vp-ej{margin-top:14px;padding:18px 20px;border-radius:16px;background:var(--cr);border:1px dashed rgba(201,168,76,.6)}.vp-ej b{display:block;margin-bottom:8px;font-size:14px}.vp-ej table{width:100%;border-collapse:collapse;font-size:14px}'
+            '.vp-ej td{padding:7px 0;border-top:1px solid var(--crd)}.vp-ej td:last-child{text-align:right;white-space:nowrap;padding-left:14px;font-weight:600}.vp-ej tr.t td{font-weight:700}'
+            '@media(max-width:700px){.vp-g{grid-template-columns:1fr}}</style>'
+            '<script>document.addEventListener("click",function(e){var a=e.target.closest(".vp-c a[data-mod]");if(!a)return;var b=document.querySelectorAll(\'.vc-ch[data-k="mod"] button\')[+a.dataset.mod];if(b)b.click();});</script>')
 def VCAL():
     return VCAL_TPL.replace('__PRECIOS__', json.dumps(vcal_precios())).replace('__ANON__', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvbHBudXNjcG16cWVhY3NoZnZ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3NjQ3OTQsImV4cCI6MjA5MTM0MDc5NH0.BJOz5Gwkeb1NqID_gkGKD5YlymifMtOwaf8iQMaBCx8')
 VCAL_TPL = r'''<section class="sv-sec vc" id="calendario"><span class="cp-k">✦ <span class="b-es">Temporada de verano</span><span class="b-en" lang="en">Summer season</span></span>
@@ -181,14 +219,14 @@ VCAL_TPL = r'''<section class="sv-sec vc" id="calendario"><span class="cp-k">✦
 var SU='https://qolpnuscpmzqeacshfvu.supabase.co',SK='__ANON__',WA='5491160410607',P=__PRECIOS__;
 var EN=function(){return document.documentElement.classList.contains('lang-en');};
 var $=function(n){return '$'+Math.round(n).toLocaleString('es-AR');};
-var T={es:{dest:'Destino',pp:'Personas',mod:'Qué buscan',go:'Consultar por WhatsApp',n:'Reservar no tiene costo. Te confirmo disponibilidad, traslado y alojamiento antes de la seña.',D:['Costa Atlántica','Sierras','Patagonia','Otro destino'],otro:'¿Dónde? (ciudad o barrio)',
+var T={es:{dest:'Destino',pp:'Personas',mod:'Qué buscan',go:'Consultar por WhatsApp',n:'Pedir fecha no tiene costo. Te confirmo disponibilidad, traslado y alojamiento antes de la seña.',D:['Costa Atlántica','Sierras','Patagonia','Otro destino'],otro:'¿Dónde? (ciudad o barrio)',
   M:['Chef todos los días','Una noche especial','Un encuentro grande'],dn:['L','M','M','J','V','S','D'],lg:['Tu elección','Ocupado','Fin de semana','Una semana','Quincena'],tip:'Tocá el día de salida: hasta el <b>día 7</b> es una semana; hasta el <i>día 15</i>, una quincena.',
   pick1:'Tocá el día de llegada y el de salida',pick2:'Tocá el día de la cena',j:'jornada',js:'jornadas',d:'día',ds:'días',hs:'Chef dedicado: ~6–7 hs de cocina por jornada, con almuerzo y cena del día. 1 día de descanso por semana.',
   pj:'Jornal de chef',sub:'Subtotal',desc:'día de descanso',descs:'días de descanso',tot:'Estimado honorarios',rd:'Por día',rs:'Semana · 7 días (6 jornadas)',rq:'Quincena · 15 días (13 jornadas)',
   extra:'Más viáticos: traslado, alojamiento, compras e ingredientes al costo según el destino. Te paso el total antes de la seña.',n3:'Menú de 3 pasos',n7:'Degustación de 7 pasos',sem:'entre semana',fin:'fin de semana',
   noche:'Mismo valor que en Buenos Aires, todo incluido (servicio, asistentes e ingredientes), más los viáticos según el destino.',enc:'Fiesta, reunión de amigos o de equipo: armo una propuesta a medida según invitados y lugar.',amed:'A medida',warn:'Algunos días ya están tomados: lo vemos juntos.',
   mx:'Más de 12 personas: propuesta a medida.'},
- en:{dest:'Destination',pp:'Guests',mod:'What you need',go:'Ask on WhatsApp',n:'Booking is free. I confirm availability, travel and lodging before the deposit.',D:['Atlantic coast','Hills','Patagonia','Other destination'],otro:'Where? (town or area)',
+ en:{dest:'Destination',pp:'Guests',mod:'What you need',go:'Ask on WhatsApp',n:'Requesting a date is free. I confirm availability, travel and lodging before the deposit.',D:['Atlantic coast','Hills','Patagonia','Other destination'],otro:'Where? (town or area)',
   M:['Chef every day','One special night','A bigger gathering'],dn:['M','T','W','T','F','S','S'],lg:['Your pick','Taken','Weekend','One week','Fortnight'],tip:'Tap your departure day: up to <b>day 7</b> is one week; up to <i>day 15</i>, a fortnight.',
   pick1:'Tap your arrival and departure days',pick2:'Tap the day of the dinner',j:'session',js:'sessions',d:'day',ds:'days',hs:'Dedicated chef: ~6–7 hours of cooking per session, with lunch and dinner of the day. 1 rest day per week.',
   pj:'Chef day rate',sub:'Subtotal',desc:'rest day',descs:'rest days',tot:'Estimated fee',rd:'Per day',rs:'Week · 7 days (6 sessions)',rq:'Fortnight · 15 days (13 sessions)',
@@ -333,7 +371,7 @@ PAGES = [
        ('¿Cuánto dura la experiencia?','How long does it last?','El servicio dura alrededor de 3 horas y media (almuerzo 12:00–15:30, cena 20:00–23:30). Llego antes para el mise en place.','The service lasts about 3.5 hours (lunch 12:00–15:30, dinner 20:00–23:30). I arrive earlier to prep.'),
        ('¿Puedo elegir el estilo de cocina?','Can I choose the cooking style?','Sí: italiana, argentina de autor, francesa, peruana, mediterránea, del mar, vegetariana y más.','Yes: Italian, Argentine, French, Peruvian, Mediterranean, seafood, vegetarian and more.'),
        ('¿Cómo se paga?','How do I pay?','Una seña por transferencia reserva la fecha y el resto se abona el día del servicio.','A deposit by bank transfer secures the date and the rest is paid on the day.')]),
- dict(slug='chef-semanal', img='/img/svc-viandas.webp', menu=None,
+ dict(slug='chef-semanal', img='/img/svc-viandas.webp', menu=None, pre=lambda: SPRE(),
   title='Chef semanal a domicilio en Buenos Aires · comidas de la semana | Celestia', title_en='Weekly private chef in Buenos Aires · your week of meals | Celestia',
   desc='Chef semanal a domicilio en CABA y GBA: cocino en tu casa entre 10 y 12 preparaciones por jornada y te dejo comida para unos 4 días, refrigerada y congelada. Desde ' + f(mpp('1-2','1')) + ' por jornada.',
   k=('Chef semanal · CABA y GBA', 'Weekly chef · Buenos Aires'),
@@ -386,7 +424,7 @@ PAGES = [
        ('¿Trabajan fuera de CABA y GBA?','Do you work outside Buenos Aires?','Sí: cotizamos el traslado y lo confirmamos antes de la seña.','Yes: we quote travel and confirm it before the deposit.'),
        ('¿Qué formatos hacen?','What formats do you do?','Cena de pasos servida, estaciones o finger food: lo definimos según el espacio y la cantidad de invitados.','Plated courses, stations or finger food: we decide based on the space and guest count.')]),
 
- dict(slug='chef-privado-en-vacaciones', img='https://images.unsplash.com/photo-1586970905459-f96e0da4a2b3?w=1800&h=1000&fit=crop&q=72&auto=format', slides=[('https://images.unsplash.com/photo-1586970905459-f96e0da4a2b3?w=1800&h=1000&fit=crop&q=72&auto=format', 'Costa Atlántica', 'Atlantic coast'), ('https://images.unsplash.com/photo-1620825654267-b2d073e6fba2?w=1800&h=1000&fit=crop&q=72&auto=format', 'Sierras', 'The hills'), ('https://images.unsplash.com/photo-1575393476573-6cdacd2e8c88?w=1800&h=1000&fit=crop&q=72&auto=format', 'Lagos patagónicos', 'Patagonian lakes'), ('https://images.unsplash.com/photo-1585491665805-48272c97a0f6?w=1800&h=1000&fit=crop&q=72&auto=format', 'Montaña patagónica', 'Patagonian mountains')], menu=None, og='cena-romantica', extra=lambda: VCAL(), hero_extra='<div class="vh-card" id="vh-card" data-no-tr><div class="vh-top"><div><span class="vh-k" id="vh-k"></span><b class="vh-mo" id="vh-mo"></b></div><div class="vh-nav"><button type="button" class="vh-p" aria-label="Anterior">&lsaquo;</button><button type="button" class="vh-n" aria-label="Siguiente">&rsaquo;</button></div></div><div class="vc-dn" id="vh-dn"></div><div class="vc-gr vh-gr" id="vh-gr"></div><div class="vh-ft"><div class="vh-sel" id="vh-sel"></div><a class="vh-go" id="vh-go" href="#calendario"></a></div><div class="vh-leg" id="vh-leg"></div></div>', zona=('Costa, sierras y Patagonia', 'Coast, hills and Patagonia'),
+ dict(slug='chef-privado-en-vacaciones', img='https://images.unsplash.com/photo-1586970905459-f96e0da4a2b3?w=1800&h=1000&fit=crop&q=72&auto=format', slides=[('https://images.unsplash.com/photo-1586970905459-f96e0da4a2b3?w=1800&h=1000&fit=crop&q=72&auto=format', 'Costa Atlántica', 'Atlantic coast'), ('https://images.unsplash.com/photo-1620825654267-b2d073e6fba2?w=1800&h=1000&fit=crop&q=72&auto=format', 'Sierras', 'The hills'), ('https://images.unsplash.com/photo-1575393476573-6cdacd2e8c88?w=1800&h=1000&fit=crop&q=72&auto=format', 'Lagos patagónicos', 'Patagonian lakes'), ('https://images.unsplash.com/photo-1585491665805-48272c97a0f6?w=1800&h=1000&fit=crop&q=72&auto=format', 'Montaña patagónica', 'Patagonian mountains')], menu=None, og='cena-romantica', extra=lambda: VCAL(), pre=lambda: VPRE(), hero_extra='<div class="vh-card" id="vh-card" data-no-tr><div class="vh-top"><div><span class="vh-k" id="vh-k"></span><b class="vh-mo" id="vh-mo"></b></div><div class="vh-nav"><button type="button" class="vh-p" aria-label="Anterior">&lsaquo;</button><button type="button" class="vh-n" aria-label="Siguiente">&rsaquo;</button></div></div><div class="vc-dn" id="vh-dn"></div><div class="vc-gr vh-gr" id="vh-gr"></div><div class="vh-ft"><div class="vh-sel" id="vh-sel"></div><a class="vh-go" id="vh-go" href="#calendario"></a></div><div class="vh-leg" id="vh-leg"></div></div>', zona=('Costa, sierras y Patagonia', 'Coast, hills and Patagonia'),
   area=['Costa Atlántica', 'Sierras', 'Provincia de Buenos Aires', 'Argentina'],
   title='Chef privado en vacaciones: costa, sierras y casas de veraneo | Celestia', title_en='Private chef on holiday: coast, hills and summer houses | Celestia',
   desc='Chef privado en tus vacaciones: Daro Castello cocina en la casa que alquilaste en la costa, las sierras, la Patagonia o una quinta. Una noche especial o varios días de comida resuelta, con producto del lugar. Mismos valores que en Buenos Aires + traslado.',
@@ -405,9 +443,9 @@ PAGES = [
        ('🚗','Traslado cotizado','Travel quoted upfront','Se suma según el destino y los días; te paso el total antes de la seña.','Added depending on the destination and days; you get the total before the deposit.')],
   pasos_h=('Cómo se organiza', 'How it works'),
   pasos=[('Me escribís','You message me','Lugar, fechas, cuántos son y qué tienen ganas de comer.','Place, dates, how many you are and what you feel like eating.'),
-         ('Fotos de la cocina','Kitchen photos','Hornallas, horno, heladera y vajilla de la casa.','Burners, oven, fridge and tableware of the house.'),
-         ('Armamos el menú','We plan the menu','Con producto del lugar y sus gustos y restricciones.','With local produce and your tastes and restrictions.'),
-         ('Presupuesto y seña','Quote and deposit','Todo incluido más el traslado; con la seña queda la fecha.','All included plus travel; the deposit secures the date.')],
+         ('Presupuesto','Quote','Todo incluido más el traslado, cerrado y por escrito.','All included plus travel, fixed and in writing.'),
+         ('Seña y fecha','Deposit and date','Con la seña la fecha queda reservada.','The deposit secures the date.'),
+         ('Cocina y menú','Kitchen and menu','Con fotos de la cocina de la casa cerramos el menú con producto del lugar.','With photos of the house kitchen we finalize the menu with local produce.')],
   precios_h=None, tabla=None, nota=None,
   ejemplo=('Ejemplo · Noche de mar en la costa', 'Sample · Seaside night', ['Langostinos con mayonesa de lima y palta', 'Pesca del día con manteca de limón y papas rotas', 'Pavlova de frutos rojos y crema de mascarpone']),
   faq=[('¿A qué destinos vas?','Where do you travel?','A casas de veraneo en la costa atlántica, las sierras, la Patagonia (Bariloche, San Martín de los Andes, Villa La Angostura y alrededores) o quintas, y a otros destinos a consultar. Decime el lugar y te confirmo.','To summer houses at the Atlantic coast, in the hills, in Patagonia (Bariloche, San Martín de los Andes, Villa La Angostura and nearby) or country houses, and other places on request. Tell me where and I will confirm.'),
@@ -456,6 +494,7 @@ def pagina(P):
           f'<div class="sv-btns"><a class="cp-btn" href="{P["cta"][0]}" data-ev="cta_servicio">{bi(P["cta"][1], P["cta"][2])}</a><a class="sv-ghost" href="{wa}" target="_blank" rel="noopener">{bi("Consultar por WhatsApp", "Ask on WhatsApp")}</a></div>'
           f'<div class="sv-trust"><span>★★★★★ <a href="{GOOGLE}" target="_blank" rel="noopener">5.0 · {bi("reseñas en Google", "Google reviews")}</a></span><span>✓ {bi("Cocina Daro Castello", "Cooked by Daro Castello")}</span><span>✓ {bi(*P.get("zona", ("CABA y GBA", "Buenos Aires area")))}</span></div></div>{P.get("hero_extra", "")}</section>')
     h += '<main class="sv-wrap">'
+    if P.get('pre'): h += P['pre']()
     h += ('<section class="sv-sec"><span class="cp-k">✦ ' + bi('Qué incluye', "What's included") + '</span><h2>' + bi('Todo resuelto, de principio a fin', 'Everything handled, start to finish') + '</h2><div class="sv-inc">' +
           ''.join(f'<div><i>{ic}</i><b>{bi(t, te)}</b><span>{bi(d, de)}</span></div>' for ic, t, te, d, de in P['inc']) + '</div></section>')
     if P.get('extra'): h += P['extra']()
