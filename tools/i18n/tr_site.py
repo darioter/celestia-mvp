@@ -28,6 +28,11 @@ TR = {
 "Pedilo por WhatsApp": "Ask on WhatsApp",
 "Consultalo por WhatsApp": "Ask about it on WhatsApp",
 # ── Reservar sin costo (oct 2026) ──
+"Solicitar esta fecha →": "Request this date →",
+"Te contacto por WhatsApp. La fecha se confirma con la seña.": "I'll contact you on WhatsApp. Your date is confirmed with the deposit.",
+"Barrio o localidad *": "Neighborhood or town *",
+"La dirección exacta te la pido cuando confirmes con la seña.": "I'll ask for the exact address once you confirm with the deposit.",
+"Ver más servicios": "More services",
 "Eventos de más de 12 personas,": "Events for 12+ guests,",
 "✦ Eventos": "✦ Events",
 "+12 personas": "12+ guests",
