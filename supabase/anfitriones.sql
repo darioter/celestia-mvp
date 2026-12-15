@@ -33,3 +33,41 @@ alter table public.anfitriones
   add column if not exists visita_fecha timestamptz,
   add column if not exists visita jsonb not null default '{}'::jsonb,     -- checklist de la instalación
   add column if not exists visita_hecha boolean not null default false;
+
+-- 2026-12-15 (2): comisiones. Las reservas y pedidos guardan el código del anfitrión que los trajo.
+alter table public.reservas add column if not exists anfitrion_codigo text;
+alter table public.pedidos_cajas add column if not exists anfitrion_codigo text;
+create index if not exists reservas_anfitrion_idx on public.reservas (anfitrion_codigo) where anfitrion_codigo is not null;
+create index if not exists pedidos_cajas_anfitrion_idx on public.pedidos_cajas (anfitrion_codigo) where anfitrion_codigo is not null;
+
+-- Solo vale el código de un socio activo; cualquier otro se descarta.
+create or replace function public.validar_anfitrion_codigo() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.anfitrion_codigo is not null then
+    new.anfitrion_codigo := upper(trim(new.anfitrion_codigo));
+    if not exists (select 1 from public.anfitriones a where a.codigo = new.anfitrion_codigo and a.estado = 'socio') then
+      new.anfitrion_codigo := null;
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists tg_reservas_anfitrion on public.reservas;
+create trigger tg_reservas_anfitrion before insert on public.reservas for each row execute function public.validar_anfitrion_codigo();
+drop trigger if exists tg_pedidos_anfitrion on public.pedidos_cajas;
+create trigger tg_pedidos_anfitrion before insert on public.pedidos_cajas for each row execute function public.validar_anfitrion_codigo();
+
+-- Pagos de comisión por mes (uno por socio y mes).
+create table if not exists public.anfitrion_pagos (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  codigo text not null,
+  mes text not null,              -- 'YYYY-MM'
+  monto integer not null,
+  detalle jsonb,
+  unique (codigo, mes)
+);
+alter table public.anfitrion_pagos enable row level security;
+drop policy if exists anfitrion_pagos_admin on public.anfitrion_pagos;
+create policy anfitrion_pagos_admin on public.anfitrion_pagos for all to authenticated using (public.es_admin()) with check (public.es_admin());
+revoke all on public.anfitrion_pagos from anon;

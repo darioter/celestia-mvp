@@ -101,7 +101,64 @@
     }
   });
 
-  window.cargarAnfitriones = cargar;
+
+  /* ───── Comisiones por mes ───── */
+  var vista = 'lista', mesSel = new Date().toISOString().slice(0, 7);
+  var $ = function (n) { return '$' + Math.round(n || 0).toLocaleString('es-AR'); };
+  var RES_OK = function (r) { return r.estado !== 'cancelada' && (r.senia_cobrada || r.estado === 'confirmada' || r.estado === 'completada' || r.estado === 'realizada'); };
+  var CAJA_OK = function (c) { return ['pendiente', 'cancelado'].indexOf(c.estado) === -1; };
+  function rango(mes) { var a = mes.split('-'), d = new Date(+a[0], +a[1], 0).getDate(); return [mes + '-01', mes + '-' + String(d).padStart(2, '0')]; }
+
+  async function cargarComisiones() {
+    var el = document.getElementById('an-com'); if (!el) return;
+    el.innerHTML = '<div class="an-vacio">Calculando…</div>';
+    var r = rango(mesSel);
+    var res = await Promise.all([
+      supa.from('anfitriones').select('id,nombre,tel,email,codigo,comision,estado').not('codigo', 'is', null),
+      supa.from('reservas').select('ref,fecha,menu,personas,nombre,estado,honorario,honorario_final,total,senia_cobrada,anfitrion_codigo').not('anfitrion_codigo', 'is', null).gte('fecha', r[0]).lte('fecha', r[1]),
+      supa.from('pedidos_cajas').select('ref,entrega_fecha,nombre,estado,subtotal,descuento,total,anfitrion_codigo').not('anfitrion_codigo', 'is', null).gte('entrega_fecha', r[0]).lte('entrega_fecha', r[1]),
+      supa.from('anfitrion_pagos').select('*').eq('mes', mesSel)
+    ]);
+    var err = res.find(function (x) { return x.error; }); if (err) { el.innerHTML = '<div class="an-vacio">No se pudo leer: ' + esc(err.error.message) + '</div>'; return; }
+    var socios = res[0].data || [], pagos = res[3].data || [];
+    var filas = {};
+    (res[1].data || []).forEach(function (x) { (filas[x.anfitrion_codigo] = filas[x.anfitrion_codigo] || []).push({ tipo: 'Experiencia', ref: x.ref, fecha: x.fecha, cliente: x.nombre, det: (x.menu || '') + (x.personas ? ' · ' + x.personas + ' pers.' : ''), base: x.honorario_final || x.honorario || 0, cuenta: RES_OK(x), estado: x.estado }); });
+    (res[2].data || []).forEach(function (x) { (filas[x.anfitrion_codigo] = filas[x.anfitrion_codigo] || []).push({ tipo: 'Cajas', ref: x.ref, fecha: x.entrega_fecha, cliente: x.nombre, det: 'Pedido de cajas', base: Math.max(0, (x.subtotal || 0) - (x.descuento || 0)), cuenta: CAJA_OK(x), estado: x.estado }); });
+    var codigos = Object.keys(filas).concat(socios.map(function (s) { return s.codigo; })).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var totalMes = 0;
+    var bloques = codigos.map(function (cod) {
+      var s = socios.find(function (x) { return x.codigo === cod; }) || { nombre: cod, comision: 10 };
+      var fs = (filas[cod] || []).sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }), pct = s.comision == null ? 10 : +s.comision;
+      fs.forEach(function (f) { f.com = f.cuenta ? Math.round(f.base * pct / 100) : 0; });
+      var tot = fs.reduce(function (t, f) { return t + f.com; }, 0); totalMes += tot;
+      var pago = pagos.find(function (p) { return p.codigo === cod; });
+      var tel = String(s.tel || '').replace(/\D/g, '');
+      var resumen = 'Hola ' + String(s.nombre || '').split(' ')[0] + '! Te paso el resumen de comisiones de Celestia de ' + mesTxt(mesSel) + ' (código ' + cod + '):\n\n' + (fs.filter(function (f) { return f.cuenta; }).map(function (f) { return '• ' + f.fecha.split('-').reverse().slice(0, 2).join('/') + ' · ' + f.tipo + ' · ' + f.cliente + ': ' + $(f.com); }).join('\n') || 'Este mes no hubo reservas con tu código.') + '\n\nTotal: ' + $(tot) + (pago ? '\nYa te lo transferí ✅' : '\nTe lo transfiero en estos días.') + '\n\nGracias por recomendarnos!\nDaro';
+      return '<div class="an-c abierta"><div class="an-c-h" style="cursor:default"><div><b>' + esc(s.nombre) + '</b><span>' + esc(cod) + ' · ' + pct + '% · ' + fs.length + ' reserva' + (fs.length === 1 ? '' : 's') + '</span></div><div class="an-c-tags"><span class="an-p ' + (pago ? 'ok' : '') + '">' + (pago ? 'Pagado ' + $(pago.monto) : 'A pagar') + '</span><b style="font-size:18px">' + $(tot) + '</b></div></div>'
+        + (fs.length ? '<div class="an-c-b"><table class="an-tab"><thead><tr><th>Fecha</th><th>Tipo</th><th>Cliente</th><th>Detalle</th><th>Base</th><th>Comisión</th></tr></thead><tbody>' + fs.map(function (f) { return '<tr' + (f.cuenta ? '' : ' class="no"') + '><td>' + f.fecha.split('-').reverse().join('/') + '</td><td>' + f.tipo + '</td><td>' + esc(f.cliente) + '<small>' + esc(f.ref) + '</small></td><td>' + esc(f.det) + (f.cuenta ? '' : '<small>No cuenta todavía (' + esc(f.estado) + ')</small>') + '</td><td>' + $(f.base) + '</td><td><b>' + $(f.com) + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<div class="an-c-b an-mut">Sin reservas con este código en el mes.</div>')
+        + '<div class="an-c-b an-acc" style="border-top:0">' + (tel ? '<a class="an-btn wa" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(resumen) + '">Mandar resumen por WhatsApp</a>' : '')
+        + (pago ? '<button class="an-btn" data-despagar="' + esc(cod) + '" style="background:#eee">Desmarcar pago</button>' : (tot > 0 ? '<button class="an-btn oro" style="width:auto" data-pagar="' + esc(cod) + '" data-monto="' + tot + '">Marcar ' + $(tot) + ' como pagado</button>' : '')) + '</div></div>';
+    });
+    el.innerHTML = '<div class="an-com-top"><label>Mes <input type="month" id="an-mes" value="' + mesSel + '"></label><div>Total del mes: <b>' + $(totalMes) + '</b></div></div>'
+      + '<p class="an-mut" style="margin:0 0 10px">Cuenta el ' + 'servicio (honorario, sin ingredientes) de las experiencias con seña cobrada, y el subtotal sin envío de las cajas con seña. Las canceladas no cuentan.</p>'
+      + (bloques.join('') || '<div class="an-vacio">Todavía no hay socios activos con código.</div>');
+  }
+  function mesTxt(m) { var a = m.split('-'); return ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+a[1] - 1] + ' ' + a[0]; }
+  function verVista(v) {
+    vista = v; document.querySelectorAll('[data-anvista]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-anvista') === v); });
+    var l = document.getElementById('an-vista-lista'), c = document.getElementById('an-com'); if (l) l.style.display = v === 'lista' ? '' : 'none'; if (c) c.style.display = v === 'com' ? '' : 'none';
+    if (v === 'com') cargarComisiones();
+  }
+  document.addEventListener('click', async function (e) {
+    var t = e.target;
+    var v = t.closest('[data-anvista]'); if (v) return verVista(v.getAttribute('data-anvista'));
+    if (t.matches('[data-pagar]')) { var cod = t.getAttribute('data-pagar'); if (!confirm('¿Marcar como pagada la comisión de ' + cod + ' de ' + mesTxt(mesSel) + '?')) return; var r = await supa.from('anfitrion_pagos').upsert({ codigo: cod, mes: mesSel, monto: +t.getAttribute('data-monto') }, { onConflict: 'codigo,mes' }); if (r.error) return alerta('No se guardó: ' + r.error.message); cargarComisiones(); }
+    if (t.matches('[data-despagar]')) { var r2 = await supa.from('anfitrion_pagos').delete().eq('codigo', t.getAttribute('data-despagar')).eq('mes', mesSel); if (r2.error) return alerta('No se pudo: ' + r2.error.message); cargarComisiones(); }
+  });
+  document.addEventListener('change', function (e) { if (e.target && e.target.id === 'an-mes' && e.target.value) { mesSel = e.target.value; cargarComisiones(); } });
+
+  window.cargarAnfitriones = function () { return vista === 'com' ? cargarComisiones() : cargar(); };
+  window.cargarComisionesAnf = cargarComisiones;
   // punto de "nuevos" en el menú al abrir el admin
   setTimeout(function () { if (window.supa) supa.from('anfitriones').select('id', { count: 'exact', head: true }).eq('estado', 'nuevo').then(function (r) { var d = document.getElementById('dot-anfitriones'); if (d) d.style.display = r.count ? 'inline-block' : 'none'; }); }, 2500);
 })();

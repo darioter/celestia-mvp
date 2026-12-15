@@ -449,7 +449,7 @@ def pagina(P):
                        css=CSS + EXTRA_CSS, ld=''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld),
                        nav_caps=bi('Blog', 'Blog'), nav_home=bi('Inicio', 'Home'), nav_book=bi('Reservar →', 'Book →'))
     wa = WA + quote(P['wa'])
-    h = head + '<link rel="stylesheet" href="/css/sv27.css?v=2"><script src="/js/sv27.js" defer></script>'
+    h = head + '<link rel="stylesheet" href="/css/sv27.css?v=2"><script src="/js/sv27.js" defer></script><script src="/js/anf.js"></script>'
     h += (f'<section class="sv-hero" style="background-image:url(\'{P["img"]}\')">{slides_html(P)}<div class="sv-hero-in"><span class="cp-k">✦ {bi(*P["k"])}</span>'
           f'<h1>{bi(*P["h1"])}</h1><p class="sv-sub">{bi(*P["sub"])}</p>'
           f'<div class="sv-price"><b>{P["precio"][0]}</b><span>{bi(P["precio"][1], P["precio"][2])}</span></div>'
