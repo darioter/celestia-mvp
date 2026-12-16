@@ -104,7 +104,7 @@ def SHERO(wa):
     tabla = {p: mpp(p, '1') for p in ('1-2', '3-4', '5-6')}
     ch = lambda k, opts: '<div class="cs-ch" role="group" data-k="' + k + '">' + ''.join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == 0 else "false"}">{bi(t, te)}</button>' for i, (v, t, te) in enumerate(opts)) + '</div>'
     lab = lambda t, te: f'<span class="cs-l">{bi(t, te)}</span>'
-    return ('<section class="sv-hero cs-hero" style="background-image:url(\'/img/svc-viandas.webp\')"><div class="sv-hero-in cs-in"><div class="cs-hl">'
+    return ('<section class="sv-hero cs-hero" style="background-image:url(\'/img/foto-semanal-heladera.webp\')"><div class="sv-hero-in cs-in"><div class="cs-hl">'
             '<span class="cp-k">✦ ' + bi('Chef semanal · CABA y GBA', 'Weekly chef · Buenos Aires') + '</span>'
             '<h1>' + bi('Tu semana resuelta. <em>Comida casera de chef, lista en tu heladera.</em>', 'Your week sorted. <em>Chef-made home food, ready in your fridge.</em>') + '</h1>'
             '<p class="sv-sub">' + bi('Cocino en tu casa una o dos veces por semana y te dejo todo fraccionado y etiquetado, con un menú pensado para tu familia.', 'I cook at your home once or twice a week and leave everything portioned and labelled, with a menu designed for your family.') + '</p>'
@@ -365,7 +365,7 @@ pintar();
 '''
 
 PAGES = [
- dict(slug='cena-romantica-en-casa', img='/img/svc-3pasos.webp', menu=1,
+ dict(slug='cena-romantica-en-casa', img='/img/foto-mesa-para-dos.webp', menu=1,
   title='Cena romántica en casa con chef privado en Buenos Aires | Celestia', title_en='Romantic dinner at home with a private chef in Buenos Aires | Celestia',
   desc='Cena romántica en tu casa con chef privado en CABA y GBA: menú de 3 o 7 pasos de Daro Castello, preparado en su cocina y terminado en la tuya. Desde ' + f(total(1,2)) + ' para 2, todo incluido.',
   k=('Cena romántica · CABA y GBA', 'Romantic dinner · Buenos Aires'),
@@ -391,7 +391,7 @@ PAGES = [
        ('¿Necesito algo especial en mi cocina?','Do I need anything special in my kitchen?','Con una cocina hogareña alcanza: hornallas, horno y algo de mesada. Si falta algún utensilio, lo llevo.','A regular home kitchen is enough: burners, an oven and some counter space. If a tool is missing, I bring it.'),
        ('¿Con cuánta anticipación reservo?','How far ahead should I book?','Con un mínimo de 48 horas. Para fines de semana y fechas especiales conviene reservar antes.','At least 48 hours. For weekends and special dates it is best to book earlier.'),
        ('¿Cómo se paga?','How do I pay?','Una seña por transferencia reserva la fecha y el resto se abona el día del servicio.','A deposit by bank transfer secures the date and the rest is paid on the day.')]),
- dict(slug='menu-degustacion-7-pasos', img='/img/svc-7pasos.webp', menu=2,
+ dict(slug='menu-degustacion-7-pasos', img='/img/foto-7-pasos-secuencia.webp', menu=2,
   title='Menú degustación de 7 pasos con chef privado | Celestia Buenos Aires', title_en='Private 7-course tasting menu with a chef | Celestia Buenos Aires',
   desc='Menú degustación privado de 7 pasos en tu casa, en CABA y GBA, preparado por Daro Castello y terminado en tu mesa. De 2 a 12 personas, desde ' + f(total(2,2)) + ' todo incluido.',
   k=('Degustación 7 pasos · CABA y GBA', '7-course tasting · Buenos Aires'),
@@ -417,7 +417,7 @@ PAGES = [
        ('¿Cuánto dura la experiencia?','How long does it last?','El servicio dura alrededor de 3 horas y media (almuerzo 12:00–15:30, cena 20:00–23:30). Llego antes para el mise en place.','The service lasts about 3.5 hours (lunch 12:00–15:30, dinner 20:00–23:30). I arrive earlier to prep.'),
        ('¿Puedo elegir el estilo de cocina?','Can I choose the cooking style?','Sí: italiana, argentina de autor, francesa, peruana, mediterránea, del mar, vegetariana y más.','Yes: Italian, Argentine, French, Peruvian, Mediterranean, seafood, vegetarian and more.'),
        ('¿Cómo se paga?','How do I pay?','Una seña por transferencia reserva la fecha y el resto se abona el día del servicio.','A deposit by bank transfer secures the date and the rest is paid on the day.')]),
- dict(slug='chef-semanal', img='/img/svc-viandas.webp', menu=None, pre=lambda: SPRE(), hero=lambda wa: SHERO(wa),
+ dict(slug='chef-semanal', img='/img/foto-semanal-heladera.webp', menu=None, pre=lambda: SPRE(), hero=lambda wa: SHERO(wa),
   title='Chef semanal a domicilio en Buenos Aires · comidas de la semana | Celestia', title_en='Weekly private chef in Buenos Aires · your week of meals | Celestia',
   desc='Chef semanal a domicilio en CABA y GBA: cocino en tu casa entre 10 y 12 preparaciones por jornada y te dejo comida para unos 4 días, refrigerada y congelada. Honorario desde ' + f(mpp('1-2','1')) + ' por jornada; ingredientes aparte, al costo.',
   k=('Chef semanal · CABA y GBA', 'Weekly chef · Buenos Aires'),

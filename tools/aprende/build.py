@@ -139,7 +139,7 @@ def build():
 .ap-fm-p{margin:4px 0 10px;font-size:13px;line-height:1.45;opacity:.85}.ap-fm-p .ap-fm-n{display:block;font:400 28px 'DM Serif Display',serif;color:#8a6418;opacity:1}
 .ap-fm-c:first-child .ap-fm-p .ap-fm-n{color:var(--gdl)}.ap-fm-c .cp-btn{margin-top:auto;align-self:flex-start}
 @media(max-width:900px){.ap-fm-g{grid-template-columns:1fr}}
-.ap-hero{position:relative;min-height:520px;display:flex;align-items:center;background:#0D1B2A url('/img/hero-desktop-poster.webp') 70% center/cover no-repeat;color:var(--cr)}
+.ap-hero{position:relative;min-height:520px;display:flex;align-items:center;background:#0D1B2A url('/img/foto-manos-mesada.webp') 60% center/cover no-repeat;color:var(--cr)}
 .ap-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,42,.97) 0%,rgba(13,27,42,.85) 45%,rgba(13,27,42,.25) 100%)}
 .ap-hero-in{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:60px 24px;width:100%}
 .ap-hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:50px;line-height:1.08;margin:12px 0 16px;max-width:620px}
