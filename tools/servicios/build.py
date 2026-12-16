@@ -458,7 +458,7 @@ PAGES = [
        ('¿Trabajás con deportistas o dietas especiales?','Do you work with athletes or special diets?','Sí. Puedo coordinar los menús con tu nutricionista y respetar restricciones y alergias. Los honorarios del nutricionista no están incluidos.','Yes. I can coordinate the menus with your nutritionist and respect restrictions and allergies. The nutritionist\'s fees are not included.'),
        ('¿Cuánto cuestan los viáticos?','How much is travel?','Dependen de la ubicación. Los definimos después, cuando confirmamos la dirección.','It depends on the location. We set it afterwards, once the address is confirmed.'),
        ('¿Necesito estar en casa?','Do I need to be home?','No necesariamente: alcanza con coordinar el acceso a la cocina.','Not necessarily: we just need to coordinate access to the kitchen.')]),
- dict(slug='eventos-corporativos', img='/img/svc-corporativos.webp', menu=None,
+ dict(slug='eventos-corporativos', img='/img/foto-mesa-larga-dia.webp', menu=None,
   title='Chef para eventos corporativos y celebraciones en Buenos Aires | Celestia', title_en='Private chef for corporate events and celebrations in Buenos Aires | Celestia',
   desc='Chef privado para eventos corporativos, cenas con clientes, cierres de año y celebraciones de más de 12 personas en CABA y GBA. Propuesta a medida con reunión previa.',
   k=('Eventos de +12 personas · CABA y GBA', 'Events for 12+ guests · Buenos Aires'),
