@@ -224,7 +224,7 @@
           "name": "¿Qué incluye el servicio de chef privado?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El precio de los menús de 3 y 7 pasos es con todo incluido: diseño del menú, compras e ingredientes, preparación, terminación y emplatado en tu casa, servicio con asistentes desde 3 personas y la cocina limpia al terminar. Las bebidas corren por cuenta del anfitrión."
+            "text": "El precio de los menús de 3 y 7 pasos es con todo incluido: diseño del menú, compras e ingredientes, preparación, terminación y emplatado en tu casa, llevar y retirar los platos con asistentes desde 3 personas y la cocina limpia al terminar. Las bebidas corren por cuenta del anfitrión; el armado de la mesa y el servicio de bebidas son el adicional Servicio de mesa."
           }
         },
         {
@@ -2510,7 +2510,7 @@ programar();
 <dl><dt>Desde</dt><dd><b>$720.000</b> para 2, todo incluido</dd><dt>Invitados</dt><dd>De 2 a 12</dd><dt>Servicio</dt><dd>3 horas desde el inicio</dd></dl>
 <p class="ag-cmp-e"><small>Ejemplo · Recorrido argentino</small>Chipá de queso de cabra y miel de caña · Vitel toné de autor · Empanada salteña cortada a cuchillo · Humita en chala gratinada · Cordero patagónico al malbec · Quesos de campo con dulce de membrillo · Volcán de dulce de leche</p>
 <div class="ag-cmp-b"><button type="button" data-p="7">Elegir 7 pasos</button><a href="/menu-degustacion-7-pasos">Ver más</a></div></div>
-<p class="ag-cmp-n">Los dos incluyen menú a medida, compras e ingredientes, cocina y emplatado en tu casa, y asistentes desde 3 personas. Bebidas a cargo del anfitrión.</p>
+<p class="ag-cmp-n">Los dos incluyen menú a medida, compras e ingredientes, cocina y emplatado en tu casa, llevar y retirar los platos, y asistentes desde 3 personas. <b>No incluyen</b> armar la mesa ni servir las bebidas: eso es el adicional <em>Servicio de mesa</em>, que se cotiza aparte. Bebidas a cargo del anfitrión.</p>
 </div></details>
 <style>#beta-landing .ag-cmp{margin:0 0 18px;border:1px solid rgba(201,168,76,.4);border-radius:16px;background:#fff;overflow:hidden}
 #beta-landing .ag-cmp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;font:600 15px 'DM Sans',sans-serif;color:#0D1B2A}
@@ -4650,11 +4650,18 @@ function calcIngredientes(menu, personas) {
   return Math.round(total / 1000) * 1000;
 }
 
-function esFinde(dateStr) {
+// Tarifa de fin de semana (+10%): viernes a la noche, sábado y domingo.
+// El viernes al mediodía va con tarifa de semana (misma regla que la agenda de la home).
+function esFinde(dateStr, turno) {
   if (!dateStr) return false;
   const d = new Date(dateStr + 'T12:00:00');
   const day = d.getDay(); // 0=dom, 5=vie, 6=sab
-  return day === 0 || day === 5 || day === 6;
+  if (day === 0 || day === 6) return true;
+  if (day === 5) {
+    const t = turno || (typeof state !== 'undefined' && state.turno) || null;
+    return t ? t === 'cena' : (typeof state !== 'undefined' && state.calcDia === 'finde');
+  }
+  return false;
 }
 
 // ─── STATE ──────────────────────────────────────────────
