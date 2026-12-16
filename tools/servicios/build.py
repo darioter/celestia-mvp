@@ -100,6 +100,52 @@ def vcal_precios():
     m12, m34, m56 = MULT['1-2'], MULT['3-4'], MULT['5-6']
     mult = {2: m12, 3: m34, 4: m34, 5: m56, 6: m56, 7: m56 + .2, 8: m56 + .2, 9: m56 + .4, 10: m56 + .4, 11: m56 + .6, 12: m56 + .6}
     return {p: {'j': round(MP_PJ['basico'] * mult[p] / 1000) * 1000, 'n3': [total(1, p), total(1, p, True)], 'n7': [total(2, p), total(2, p, True)]} for p in range(2, 13)}
+def SHERO(wa):
+    tabla = {p: mpp(p, '1') for p in ('1-2', '3-4', '5-6')}
+    ch = lambda k, opts: '<div class="cs-ch" role="group" data-k="' + k + '">' + ''.join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == 0 else "false"}">{bi(t, te)}</button>' for i, (v, t, te) in enumerate(opts)) + '</div>'
+    lab = lambda t, te: f'<span class="cs-l">{bi(t, te)}</span>'
+    return ('<section class="sv-hero cs-hero" style="background-image:url(\'/img/svc-viandas.webp\')"><div class="sv-hero-in cs-in"><div class="cs-hl">'
+            '<span class="cp-k">✦ ' + bi('Chef semanal · CABA y GBA', 'Weekly chef · Buenos Aires') + '</span>'
+            '<h1>' + bi('Tu semana resuelta. <em>Comida casera de chef, lista en tu heladera.</em>', 'Your week sorted. <em>Chef-made home food, ready in your fridge.</em>') + '</h1>'
+            '<p class="sv-sub">' + bi('Cocino en tu casa una o dos veces por semana y te dejo todo fraccionado y etiquetado, con un menú pensado para tu familia.', 'I cook at your home once or twice a week and leave everything portioned and labelled, with a menu designed for your family.') + '</p>'
+            '<div class="cs-stats"><div><b>10–12</b><span>' + bi('preparaciones por jornada', 'dishes per session') + '</span></div>'
+            '<div><b>~4</b><span>' + bi('días de almuerzos y cenas', 'days of lunches and dinners') + '</span></div>'
+            '<div><b>' + f(tabla['1-2']) + '</b><span>' + bi('honorario por jornada · ingredientes al costo', 'fee per session · ingredients at cost') + '</span></div></div>'
+            f'<a class="cs-wa" href="{wa}" target="_blank" rel="noopener">' + bi('¿Dudas? Escribime por WhatsApp', 'Questions? Message me on WhatsApp') + '</a>'
+            f'<div class="sv-trust"><span>★★★★★ <a href="{GOOGLE}" target="_blank" rel="noopener">5.0 · ' + bi('reseñas en Google', 'Google reviews') + '</a></span><span>✓ ' + bi('Cocina Daro Castello', 'Cooked by Daro Castello') + '</span></div></div>'
+            '<div class="cs-card" id="armar"><span class="cs-chip cs-chip1">🥘 <span>' + bi('11 platos en una jornada', '11 dishes in one session') + '</span></span>'
+            '<span class="cs-chip cs-chip2">❄️ <span>' + bi('Fraccionado y etiquetado', 'Portioned and labelled') + '</span></span>'
+            '<div class="cs-card-h"><b>' + bi('Armá tu semana', 'Plan your week') + '</b><span>' + bi('Elegí y te muestro el honorario al instante.', 'Choose and see the fee instantly.') + '</span></div>'
+            '<div class="cs-f">' + lab('¿Para cuántos?', 'How many people?') + ch('p', [('1-2', '1 a 2', '1 to 2'), ('3-4', '3 a 4', '3 to 4'), ('5-6', '5 a 6', '5 to 6')]) +
+            lab('Jornadas por semana', 'Sessions per week') + ch('j', [('1', '1 jornada', '1 session'), ('2', '2 jornadas', '2 sessions')]) +
+            lab('Las compras', 'Shopping') + ch('c', [('0', 'Las hacés vos', 'You do it'), ('1', 'Las hago yo (+' + f(COMPRAS) + ')', 'I do it (+' + f(COMPRAS) + ')')]) +
+            '<div class="cs-tot"><span>' + bi('Honorario por semana', 'Fee per week') + '</span><b id="cs-tot">' + f(tabla['1-2']) + '</b><small>' + bi('+ ingredientes al costo, con ticket · viáticos según ubicación', '+ ingredients at cost, with receipt · travel by location') + '</small></div>'
+            '<a class="cp-btn cs-go" id="cs-go" href="/?reservar=semanal" data-ev="cta_servicio">' + bi('Elegir día y pedir mi semana →', 'Pick a day and request my week →') + '</a>'
+            f'<a class="cs-wa2" id="cs-wa2" href="{wa}" target="_blank" rel="noopener">' + bi('Prefiero consultarlo por WhatsApp', "I'd rather ask on WhatsApp") + '</a></div></div></div></section>'
+            '<style>.cs-hero{align-items:center}.sv-hero .cs-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;max-width:1320px;padding-top:110px}'
+            '.cs-hl h1{font-size:clamp(40px,4.4vw,70px)}.cs-stats{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}'
+            '.cs-stats>div{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(13,27,42,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(250,246,239,.14);min-width:150px;flex:0 1 auto}'
+            '.cs-stats b{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;line-height:1;color:var(--gdl)}.cs-stats div>span{font-size:12.5px;color:rgba(250,246,239,.75);line-height:1.35;max-width:170px}'
+            '.cs-wa,.cs-wa2{display:inline-block;color:rgba(250,246,239,.85);font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-bottom:18px}.cs-wa:hover,.cs-wa2:hover{color:#fff}'
+            '.cs-card{position:relative;border-radius:24px;padding:1.5px;background:linear-gradient(140deg,rgba(232,201,107,.9),rgba(168,199,160,.55) 45%,rgba(250,246,239,.12));box-shadow:0 40px 80px -30px rgba(0,0,0,.7);scroll-margin-top:90px;animation:sv27up .9s .25s cubic-bezier(.2,.7,.2,1) both}'
+            '.cs-card>*{position:relative}.cs-card::before{content:"";position:absolute;inset:1.5px;border-radius:22.5px;background:rgba(13,27,42,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}'
+            '.cs-card-h{padding:24px 24px 4px;display:flex;flex-direction:column;gap:6px}.cs-card-h b{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;color:#faf6ef;line-height:1.1}.cs-card-h>span{font-size:14px;color:rgba(250,246,239,.7)}'
+            '.cs-f{padding:14px 24px 22px;display:flex;flex-direction:column;gap:8px}.cs-l{font-size:12px;letter-spacing:.04em;color:rgba(250,246,239,.6);margin-top:6px}'
+            '.cs-ch{display:flex;flex-wrap:wrap;gap:8px}.cs-ch button{font:500 13.5px "DM Sans",sans-serif;padding:8px 14px;border-radius:999px;border:1px solid rgba(250,246,239,.25);background:transparent;color:rgba(250,246,239,.85);cursor:pointer;min-height:38px}'
+            '.cs-ch button[aria-pressed=true]{background:var(--gdl);border-color:var(--gdl);color:var(--nv)}.cs-ch button:focus-visible{outline:3px solid var(--gdl);outline-offset:2px}'
+            '.cs-tot{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(250,246,239,.06);border:1px solid rgba(250,246,239,.12);display:flex;flex-direction:column;gap:2px}'
+            '.cs-tot span{font-size:12.5px;color:rgba(250,246,239,.65)}.cs-tot b{font-family:"DM Serif Display",serif;font-weight:400;font-size:36px;line-height:1.1;color:var(--gdl)}.cs-tot small{font-size:12px;color:rgba(250,246,239,.6)}'
+            '.cs-go{margin-top:12px;text-align:center;justify-content:center}.cs-wa2{align-self:center;margin:4px 0 0;font-size:13px}'
+            '.cs-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;box-shadow:0 18px 40px -18px rgba(13,27,42,.45);font-size:13px;color:var(--gd);font-weight:600;animation:csFlota 6s ease-in-out infinite;white-space:nowrap}'
+            '.cs-chip span{color:var(--nv)}.cs-chip1{top:-18px;right:22px}.cs-chip2{bottom:-18px;left:22px;animation-delay:-3s}@keyframes csFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}'
+            '@media(max-width:960px){.sv-hero .cs-in{grid-template-columns:1fr;gap:34px;padding-top:96px}.cs-stats>div{min-width:0;flex:1 1 30%;padding:10px 12px}.cs-stats b{font-size:22px}.cs-card-h{padding:22px 18px 2px}.cs-f{padding:12px 18px 22px}}'
+            '@media(prefers-reduced-motion:reduce){.cs-chip,.cs-card{animation:none}}</style>'
+            '<script>(function(){var T=' + json.dumps(tabla) + ',C=' + str(COMPRAS) + ',W="' + WA + '";function v(k){var b=document.querySelector(".cs-ch[data-k="+k+"] [aria-pressed=true]");return b?b.dataset.v:null}'
+            'function fm(n){return "$"+n.toLocaleString("es-AR")}function en(){return document.documentElement.classList.contains("lang-en")}'
+            'function upd(){var p=v("p"),j=+v("j"),c=+v("c"),t=(T[p]+(c?C:0))*j;document.getElementById("cs-tot").textContent=fm(t);'
+            'var m="Hola Daro, quiero armar mi semana con el chef semanal.\\nPersonas: "+p+"\\nJornadas por semana: "+j+"\\nCompras: "+(c?"las hacés vos":"las hago yo")+"\\nHonorario estimado: "+fm(t)+" por semana";document.getElementById("cs-wa2").href=W+encodeURIComponent(m);}'
+            'document.addEventListener("click",function(e){var b=e.target.closest(".cs-ch button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});upd();try{window.celTrack&&celTrack("semanal_armar",{p:v("p"),j:v("j"),c:v("c")})}catch(_){}});upd();})();</script>')
+
 def SPRE():
     hon = mpp('3-4', '1')
     platos = ['Pollo al horno con papas y batatas', 'Albóndigas en salsa de tomate', 'Arroz yamaní con vegetales salteados', 'Tarta de zapallitos y queso', 'Lentejas guisadas',
@@ -371,7 +417,7 @@ PAGES = [
        ('¿Cuánto dura la experiencia?','How long does it last?','El servicio dura alrededor de 3 horas y media (almuerzo 12:00–15:30, cena 20:00–23:30). Llego antes para el mise en place.','The service lasts about 3.5 hours (lunch 12:00–15:30, dinner 20:00–23:30). I arrive earlier to prep.'),
        ('¿Puedo elegir el estilo de cocina?','Can I choose the cooking style?','Sí: italiana, argentina de autor, francesa, peruana, mediterránea, del mar, vegetariana y más.','Yes: Italian, Argentine, French, Peruvian, Mediterranean, seafood, vegetarian and more.'),
        ('¿Cómo se paga?','How do I pay?','Una seña por transferencia reserva la fecha y el resto se abona el día del servicio.','A deposit by bank transfer secures the date and the rest is paid on the day.')]),
- dict(slug='chef-semanal', img='/img/svc-viandas.webp', menu=None, pre=lambda: SPRE(),
+ dict(slug='chef-semanal', img='/img/svc-viandas.webp', menu=None, pre=lambda: SPRE(), hero=lambda wa: SHERO(wa),
   title='Chef semanal a domicilio en Buenos Aires · comidas de la semana | Celestia', title_en='Weekly private chef in Buenos Aires · your week of meals | Celestia',
   desc='Chef semanal a domicilio en CABA y GBA: cocino en tu casa entre 10 y 12 preparaciones por jornada y te dejo comida para unos 4 días, refrigerada y congelada. Honorario desde ' + f(mpp('1-2','1')) + ' por jornada; ingredientes aparte, al costo.',
   k=('Chef semanal · CABA y GBA', 'Weekly chef · Buenos Aires'),
@@ -488,7 +534,8 @@ def pagina(P):
                        nav_caps=bi('Blog', 'Blog'), nav_home=bi('Inicio', 'Home'), nav_book=bi('Reservar →', 'Book →'))
     wa = WA + quote(P['wa'])
     h = head + '<link rel="stylesheet" href="/css/sv27.css?v=2"><script src="/js/sv27.js" defer></script><script src="/js/anf.js"></script>'
-    h += (f'<section class="sv-hero" style="background-image:url(\'{P["img"]}\')">{slides_html(P)}<div class="sv-hero-in"><span class="cp-k">✦ {bi(*P["k"])}</span>'
+    if P.get('hero'): h += P['hero'](wa)
+    else: h += (f'<section class="sv-hero" style="background-image:url(\'{P["img"]}\')">{slides_html(P)}<div class="sv-hero-in"><span class="cp-k">✦ {bi(*P["k"])}</span>'
           f'<h1>{bi(*P["h1"])}</h1><p class="sv-sub">{bi(*P["sub"])}</p>'
           f'<div class="sv-price"><b>{P["precio"][0]}</b><span>{bi(P["precio"][1], P["precio"][2])}</span></div>'
           f'<div class="sv-btns"><a class="cp-btn" href="{P["cta"][0]}" data-ev="cta_servicio">{bi(P["cta"][1], P["cta"][2])}</a><a class="sv-ghost" href="{wa}" target="_blank" rel="noopener">{bi("Consultar por WhatsApp", "Ask on WhatsApp")}</a></div>'
