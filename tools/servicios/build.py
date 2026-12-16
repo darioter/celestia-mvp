@@ -102,14 +102,15 @@ def vcal_precios():
     return {p: {'j': round(MP_PJ['basico'] * mult[p] / 1000) * 1000, 'n3': [total(1, p), total(1, p, True)], 'n7': [total(2, p), total(2, p, True)]} for p in range(2, 13)}
 def REAL():
     fotos = [('real-tomates-confitados', '50% 40%', 'La preproducción sale de mi cocina', 'Prep comes from my kitchen'),
+             ('real-equipo-bruschettas', '50% 55%', 'Con mi equipo, en tu cocina', 'With my team, in your kitchen'),
              ('real-emplatando-burrata', '50% 50%', 'Termino cada plato en tu mesada', 'I finish every plate on your counter'),
              ('real-daro-manga', '45% 50%', 'El último toque, plato por plato', 'The final touch, plate by plate'),
              ('real-postres-emplatados', '50% 45%', 'Listo para servir', 'Ready to serve')]
     return ('<section class="sv-sec rl"><span class="cp-k">✦ ' + bi('Fotos de un servicio real', 'Photos from a real service') + '</span><h2>' + bi('Así se ve un servicio, sin filtros', 'What a service really looks like') + '</h2><div class="rl-g">' +
             ''.join(f'<figure><img src="/img/{n}.webp" alt="{t}" loading="lazy" style="object-position:{pos}"><figcaption>{bi(t, te)}</figcaption></figure>' for n, pos, t, te in fotos) +
-            '</div></section><style>.rl-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rl-g figure{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#e8e0d5}'
+            '</div></section><style>.rl-g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.rl-g figure{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#e8e0d5}'
             '.rl-g img{width:100%;height:100%;object-fit:cover;display:block}.rl-g figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 11px;border-radius:12px;background:rgba(13,27,42,.78);color:#FAF6EF;font-size:12.5px;line-height:1.35}'
-            '@media(max-width:760px){.rl-g{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rl-g figure{scroll-snap-align:start}}</style>')
+            '@media(max-width:760px){.rl-g{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rl-g figure{scroll-snap-align:start}}</style>')
 
 def SHERO(wa):
     tabla = {p: mpp(p, '1') for p in ('1-2', '3-4', '5-6')}

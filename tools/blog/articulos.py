@@ -2260,7 +2260,7 @@ dict(slug="risotto-de-hongos-receta-de-escuela", cat="recetas", fecha="2026-10-2
    ("p","The same technique gives you the quinoa risotto we served with lamb chops and the cuttlefish and scallop risotto from International Cooking. It's one of the most requested dishes on my 7-course menus."),
   ])),
 dict(slug="focaccia-de-escuela-romero-cherrys-y-aceitunas", cat="panes", fecha="2026-10-27",
- img="https://images.pexels.com/photos/34581436/pexels-photo-34581436/free-photo-of-rustic-focaccia-bread-with-grapes-and-herbs.jpeg", foto="Pexels",
+ img="/img/real-focaccia-manos.webp", foto="Daro Castello",
  es=dict(
   titulo="Focaccia de escuela: romero, cherrys y aceitunas en una hora y media",
   bajada="La focaccia de la clase de Panadería: masa al 60 % de hidratación, lista para el horno en una hora y media, y el truco del romero aceitado para que no se queme.",
@@ -3793,7 +3793,7 @@ dict(slug="thanksgiving-dia-de-accion-de-gracias-historia-y-menu", cat="mundo", 
   ])),
 # ───────────────────────────────────────────────────────────────────────────
 dict(slug="como-cocinar-un-pavo-entero-jugoso", cat="carnes", fecha="2026-11-10",
- img="photo-1606728035253-49e8a23146de", foto="Claudio Schwarz",
+ img="/img/real-pavo-relleno.webp", foto="Daro Castello",
  es=dict(
   titulo="Cómo cocinar un pavo entero jugoso: salmuera, tiempos por kilo y cómo trincharlo",
   bajada="La técnica completa para que el pavo no salga seco: cuánto comprar por persona, cómo descongelarlo, salmuera seca o húmeda, manteca de hierbas, temperatura y tiempo por kilo, reposo y trinchado.",

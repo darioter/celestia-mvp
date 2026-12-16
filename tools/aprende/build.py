@@ -131,6 +131,7 @@ BOOK_HTML = ('<div class="ap-book" id="ap-book" hidden><div class="ap-book-hd"><
 def build():
     url = f'{SITE}/aprende'
     css_extra = r'''
+.ap-rl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.ap-rl-g figure{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#e8e0d5}.ap-rl-g img{width:100%;height:100%;object-fit:cover;display:block}.ap-rl-g figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 11px;border-radius:12px;background:rgba(13,27,42,.78);color:#FAF6EF;font-size:12.5px}@media(max-width:760px){.ap-rl-g{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory}.ap-rl-g figure{scroll-snap-align:start}}
 .ap-fm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .ap-fm-c{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;background:#fff;border:1px solid var(--crd)}
 .ap-fm-c:first-child{background:var(--nv);color:var(--cr);border-color:var(--nv)}
@@ -333,6 +334,12 @@ def build():
                 fm(PRECIOS['pro']['honorario']), fm(PRECIOS['pro']['honorario']), ' la clase de 3 hs + viáticos + ingredientes según el plato.', ' per 3-hour class + travel + ingredients depending on the dish.',
                 wa(msg_pro), 'Consultar una clase Pro →', 'Ask about a Pro class →', True) +
           '</div></section>')
+    # Fotos reales
+    h += ('<section class="ap-sec ap-rl"><span class="cp-k">✦ ' + bi('Fotos reales', 'Real photos') + '</span><h2 class="ap-h2">' + bi('Lo que vas a hacer con tus manos', "What you'll make with your own hands") + '</h2><div class="ap-rl-g">' +
+          ''.join(f'<figure><img src="/img/{n}.webp" alt="{t}" loading="lazy" style="object-position:{pos}"><figcaption>{bi(t, te)}</figcaption></figure>' for n, pos, t, te in [
+              ('real-focaccia-manos', '50% 70%', 'Panadería: focaccia estirada a mano', 'Bread: hand-stretched focaccia'),
+              ('real-pie-manzana', '50% 50%', 'Masa quebrada: pie de manzana', 'Shortcrust: apple pie'),
+              ('real-daro-manga', '45% 50%', 'Pastelería: terminación con manga', 'Pastry: piping the finish')]) + '</div></section>')
     # Método
     h += ('<section class="ap-sec"><span class="cp-k">✦ ' + bi('El método', 'The method') + '</span><h2 class="ap-h2">' + bi('De observar a cocinar solo, en cuatro etapas', 'From observing to cooking on your own, in four stages') +
           '</h2><p class="ap-sub">' + bi('Así se aprende en una cocina profesional: observando, haciendo con alguien al lado, haciendo mientras te observan y, por último, haciendo solo.',
