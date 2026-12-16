@@ -100,6 +100,17 @@ def vcal_precios():
     m12, m34, m56 = MULT['1-2'], MULT['3-4'], MULT['5-6']
     mult = {2: m12, 3: m34, 4: m34, 5: m56, 6: m56, 7: m56 + .2, 8: m56 + .2, 9: m56 + .4, 10: m56 + .4, 11: m56 + .6, 12: m56 + .6}
     return {p: {'j': round(MP_PJ['basico'] * mult[p] / 1000) * 1000, 'n3': [total(1, p), total(1, p, True)], 'n7': [total(2, p), total(2, p, True)]} for p in range(2, 13)}
+def REAL():
+    fotos = [('real-tomates-confitados', '50% 40%', 'La preproducción sale de mi cocina', 'Prep comes from my kitchen'),
+             ('real-emplatando-burrata', '50% 50%', 'Termino cada plato en tu mesada', 'I finish every plate on your counter'),
+             ('real-daro-manga', '45% 50%', 'El último toque, plato por plato', 'The final touch, plate by plate'),
+             ('real-postres-emplatados', '50% 45%', 'Listo para servir', 'Ready to serve')]
+    return ('<section class="sv-sec rl"><span class="cp-k">✦ ' + bi('Fotos de un servicio real', 'Photos from a real service') + '</span><h2>' + bi('Así se ve un servicio, sin filtros', 'What a service really looks like') + '</h2><div class="rl-g">' +
+            ''.join(f'<figure><img src="/img/{n}.webp" alt="{t}" loading="lazy" style="object-position:{pos}"><figcaption>{bi(t, te)}</figcaption></figure>' for n, pos, t, te in fotos) +
+            '</div></section><style>.rl-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rl-g figure{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#e8e0d5}'
+            '.rl-g img{width:100%;height:100%;object-fit:cover;display:block}.rl-g figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 11px;border-radius:12px;background:rgba(13,27,42,.78);color:#FAF6EF;font-size:12.5px;line-height:1.35}'
+            '@media(max-width:760px){.rl-g{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rl-g figure{scroll-snap-align:start}}</style>')
+
 def SHERO(wa):
     tabla = {p: mpp(p, '1') for p in ('1-2', '3-4', '5-6')}
     ch = lambda k, opts: '<div class="cs-ch" role="group" data-k="' + k + '">' + ''.join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == 0 else "false"}">{bi(t, te)}</button>' for i, (v, t, te) in enumerate(opts)) + '</div>'
@@ -544,6 +555,7 @@ def pagina(P):
     if P.get('pre'): h += P['pre']()
     h += ('<section class="sv-sec"><span class="cp-k">✦ ' + bi('Qué incluye', "What's included") + '</span><h2>' + bi('Todo resuelto, de principio a fin', 'Everything handled, start to finish') + '</h2><div class="sv-inc">' +
           ''.join(f'<div><i>{ic}</i><b>{bi(t, te)}</b><span>{bi(d, de)}</span></div>' for ic, t, te, d, de in P['inc']) + '</div></section>')
+    if P['slug'] in ('cena-romantica-en-casa', 'menu-degustacion-7-pasos', 'eventos-corporativos'): h += REAL()
     if P.get('extra'): h += P['extra']()
     h += ('<section class="sv-sec"><span class="cp-k">✦ ' + bi('Cómo funciona', 'How it works') + '</span><h2>' + bi(*P.get('pasos_h', ('Cuatro pasos y listo', 'Four steps and done'))) + '</h2><div class="sv-steps">' +
           ''.join(f'<div><b>{bi(t, te)}</b>{bi(d, de)}</div>' for t, te, d, de in P['pasos']) + '</div></section>')

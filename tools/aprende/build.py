@@ -139,6 +139,7 @@ def build():
 .ap-fm-p{margin:4px 0 10px;font-size:13px;line-height:1.45;opacity:.85}.ap-fm-p .ap-fm-n{display:block;font:400 28px 'DM Serif Display',serif;color:#8a6418;opacity:1}
 .ap-fm-c:first-child .ap-fm-p .ap-fm-n{color:var(--gdl)}.ap-fm-c .cp-btn{margin-top:auto;align-self:flex-start}
 @media(max-width:900px){.ap-fm-g{grid-template-columns:1fr}}
+.ap-hero-f{position:absolute;z-index:2;right:max(28px,calc((100% - 1140px)/2 + 24px));top:50%;transform:translateY(-50%) rotate(2deg);width:270px;aspect-ratio:3/4;margin:0;border-radius:22px;overflow:hidden;border:4px solid #FAF6EF;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}.ap-hero-f img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;display:block}.ap-hero-f figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(13,27,42,.8);color:#FAF6EF;font-size:11.5px}@media(max-width:1000px){.ap-hero-f{display:none}}
 .ap-hero{position:relative;min-height:520px;display:flex;align-items:center;background:#0D1B2A url('/img/foto-manos-mesada.webp') 60% center/cover no-repeat;color:var(--cr)}
 .ap-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,42,.97) 0%,rgba(13,27,42,.85) 45%,rgba(13,27,42,.25) 100%)}
 .ap-hero-in{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:60px 24px;width:100%}
@@ -305,7 +306,7 @@ def build():
                     url=url, ogtype='website', ogimg=SITE + '/img/hero-desktop-poster.webp', css=CSS + css_extra, ld=ld, alt='', **nav)
     h = h.replace('<a href="/" class="cp-cta">', f'<a href="{wa(msg_es)}" target="_blank" rel="noopener" class="cp-cta">')
     # Hero
-    h += ('<section class="ap-hero"><div class="ap-hero-in"><span class="cp-k">✦ ' + bi('Te enseño cocina nivel chef', 'I teach you chef-level cooking') + '</span>'
+    h += ('<section class="ap-hero"><figure class="ap-hero-f"><img src="/img/real-daro-manga.webp" alt="Daro terminando los postres con la manga en la cocina de un cliente" width="645" height="1400"><figcaption>' + bi('Foto real de un servicio', 'Real photo from a service') + '</figcaption></figure><div class="ap-hero-in"><span class="cp-k">✦ ' + bi('Te enseño cocina nivel chef', 'I teach you chef-level cooking') + '</span>'
           '<h1>' + bi('Aprendé a cocinar <em>como chef</em>, en tu propia cocina.', 'Learn to cook <em>like a chef</em>, in your own kitchen.') + '</h1>'
           '<p>' + bi('Un curso práctico de 6 clases conmigo: yo cocino y vos observás, cocinamos juntos, vos cocinás y yo observo. Y después de la clase 6, cocinás vos.',
                       'A hands-on 6-class course with me: I cook and you observe, we cook together, you cook and I observe. And after class 6, you cook.') + '</p>'
