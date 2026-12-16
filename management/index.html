@@ -306,6 +306,24 @@ nav.nav-ic a svg{color:#E8C96B;flex:none}
   </aside>
 </section>
 
+<section class="fc-sec" id="ficha"><div class="wrap fc-g">
+  <div class="fc-tx">
+    <span class="k">Empezá por un plato · gratis</span>
+    <h2>¿Sabés cuánto te deja <em>cada plato?</em></h2>
+    <p class="sub">Costeá una receta, calculá la merma y revisá si el precio de venta te deja el margen que buscás. La ficha trae un risotto cargado de ejemplo: cambiás los ingredientes por los tuyos y el costo por porción y el precio sugerido se calculan solos.</p>
+    <a class="bp" href="/management/assets/ficha-de-costeo-celestia.xlsx" download data-ev="ficha_descarga">Descargar ficha de costeo gratis ↓</a>
+    <small class="fc-fmt">Excel · también se abre en Google Sheets · sin registrarte</small>
+    <a class="fc-mas" href="/management/guia">¿Querés costear toda tu carta? Ver la guía completa con PDF y planillas →</a>
+  </div>
+  <a class="fc-img" href="/management/assets/ficha-de-costeo-celestia.xlsx" download aria-label="Descargar la ficha de costeo"><img src="/management/assets/ficha-costeo-muestra.webp" alt="Ficha de costeo de ejemplo: risotto de hongos, ingredientes con merma, costo por porción $4.197, precio sugerido $13.991 y food cost real 28%" width="1220" height="985" loading="lazy"><span>Así se ve la planilla</span></a>
+</div></section>
+<style>.fc-sec{padding:72px 0;background:#FAF6EF;color:#0D1B2A}.fc-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.fc-sec .k{color:#8a6418}.fc-sec h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:10px 0 14px;color:#0D1B2A}.fc-sec h2 em{color:#8a6418}
+.fc-sec .sub{color:#4a4034;max-width:520px}.fc-sec .bp{margin-top:18px}.fc-fmt{display:block;margin-top:8px;font-size:12px;color:#6B5F4F}
+.fc-mas{display:inline-block;margin-top:18px;font-size:14.5px;color:#0D1B2A;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.fc-img{position:relative;display:block;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #E8E0D5;box-shadow:0 30px 60px -30px rgba(13,27,42,.45);transition:transform .25s}.fc-img:hover{transform:translateY(-3px)}
+.fc-img img{display:block;width:100%;height:auto}.fc-img span{position:absolute;right:12px;top:12px;padding:5px 11px;border-radius:999px;background:#0D1B2A;color:#E8C96B;font-size:12px;font-weight:600}
+@media(max-width:860px){.fc-sec{padding:52px 0}.fc-g{grid-template-columns:1fr;gap:26px}}</style>
 <section class="lx lx-pq"><div class="wrap">
   <span class="k">Para quién</span>
   <h2>Si tenés un proyecto gastronómico, <em>esto es para vos</em></h2>
@@ -735,6 +753,7 @@ document.querySelectorAll('#hc-g button,#rd-mini button').forEach((b) => b.addEv
 }));
 ubicar(); pintar(); presupuesto();
 document.querySelectorAll('.pq a[data-m]').forEach((a) => a.addEventListener('click', () => setTimeout(() => elegir(+a.dataset.m), 450)));
+{ const qm = new URLSearchParams(location.search).get('m'); if (qm !== null && MODULOS[+qm]) setTimeout(() => { document.getElementById('diagnostico').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => elegir(+qm), 500); }, 400); };
 (() => { const tl = document.querySelector('.tl'); if (!tl) return; const pasos = [...tl.querySelectorAll('.tl-s')], fill = document.getElementById('tl-fill');
   const go = () => { const v = innerWidth <= 700; fill.style[v ? 'height' : 'width'] = '100%'; pasos.forEach((p, i) => setTimeout(() => p.classList.add('on'), 350 + i * 420)); };
   if (!('IntersectionObserver' in window)) return go();
