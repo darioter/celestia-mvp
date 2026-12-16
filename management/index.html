@@ -260,6 +260,18 @@ form .btn{width:100%;margin-top:6px}
 footer{background:var(--nv);color:rgba(250,246,239,.6);text-align:center;padding:30px 20px;font-size:13px;border-top:1px solid rgba(232,201,106,.15)}footer a{color:var(--gdl);text-decoration:none}
 @media(max-width:960px){.hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:40px}.hero .ph{max-width:420px;aspect-ratio:4/5}.quien-g,.met-g{grid-template-columns:1fr 1fr}.pasos{grid-template-columns:1fr 1fr;row-gap:26px}.pasos::before{display:none}.her,.yo,.con-g{grid-template-columns:1fr}.yo .ft{max-width:380px}.hdr nav a:not(.cta){display:none}}
 @media(max-width:600px){section{padding:60px 0}.wrap{padding:0 16px}.quien-g,.met-g{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hdr{padding:0 14px}.hdr .lg span{display:none}}
+.h-quien{display:flex;align-items:center;gap:12px;margin:-4px 0 16px;max-width:540px}
+.h-quien img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gdl);flex:none}
+.h-quien span{font-size:13.5px;line-height:1.5;color:rgba(250,246,239,.82)}.h-quien b{color:#FAF6EF;font-weight:600}
+.h-ficha{margin-top:18px;max-width:430px;padding:14px 16px;border-radius:16px;background:rgba(250,246,239,.96);color:#0D1B2A;box-shadow:0 24px 50px -24px rgba(0,0,0,.7);transform:rotate(-1deg)}
+.hf-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a6418;font-weight:700}
+.hf-h em{font-style:normal;letter-spacing:.02em;text-transform:none;font-weight:600;font-size:11px;padding:2px 8px;border-radius:999px;background:#0D1B2A;color:#E8C96B}
+.hf-plato{font:400 19px 'DM Serif Display',serif;margin:6px 0 8px}
+.h-ficha dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.h-ficha dl div{padding:8px 10px;border-radius:10px;background:#F1EBE1}.h-ficha dt{font-size:11px;color:#6B5F4F}.h-ficha dd{margin:2px 0 0;font-weight:700;font-size:16px}
+.h-ficha .hf-ok{background:#0D1B2A;color:#FAF6EF}.h-ficha .hf-ok dt{color:rgba(250,246,239,.7)}.h-ficha .hf-ok dd{color:#E8C96B}.h-ficha dd small{display:block;font-size:10.5px;font-weight:400;color:rgba(250,246,239,.65)}
+.hf-n{margin:9px 0 0;font-size:12px;line-height:1.45;color:#4a4034}.hf-n a{color:#8a6418;font-weight:600;white-space:nowrap}
+@media(max-width:700px){.h-ficha{transform:none;max-width:none}.h-quien span{font-size:12.5px}.hf-plato{font-size:17px}.h-ficha dd{font-size:14px}}
 </style>
 <style id="nav-ic-css">
 @media(min-width:961px){nav.nav-ic{gap:4px!important}nav.nav-ic a:not(.cta){display:inline-flex!important;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;transition:color .2s,background .2s}nav.nav-ic a:not(.cta):hover{background:rgba(201,168,76,.12);color:#FAF6EF!important}nav.nav-ic a.cta{margin-left:8px}}
@@ -275,15 +287,16 @@ nav.nav-ic a svg{color:#E8C96B;flex:none}
   <div class="h-cnt">
     <span class="h-badge">✦ Celestia Management · Buenos Aires</span>
     <h1 class="h-h1">Que los números de tu negocio cierren.<br><em>Costos, carta y rentabilidad gastronómica.</em></h1>
-    <p class="h-sub"><a href="#diagnostico">Diagnóstico de 8 módulos</a> para restaurantes, cafés y emprendimientos de comida. Food cost, precios, procesos, equipo y espacio: de la idea al crecimiento, con números reales.</p>
+    <div class="h-quien"><img src="/img/daro-avatar.webp" alt="" width="40" height="40"><span><b>Daro Castello</b> · arquitecto de espacios comerciales con más de 15 años de obras y chef formado en la EAG. Miro la carta, la operación y el local al mismo tiempo.</span></div>
+<p class="h-sub"><a href="#diagnostico">Diagnóstico de 8 módulos</a> para restaurantes, cafés y emprendimientos de comida. Food cost, precios, procesos, equipo y espacio: de la idea al crecimiento, con números reales.</p>
     <a class="bp" href="#diagnostico">Armar mi diagnóstico →</a>
     <div class="h-risk">✓ Primera reunión sin costo · te llega el presupuesto por mail</div>
-    <div class="h-prueba"><b>9 sem</b><span>a punto de equilibrio</span><i></i><b>+28%</b><span>margen bruto</span><i></i><b>−40%</b><span>rotación</span></div>
-    <div class="hx-row">
-      <a class="hx" href="#diagnostico"><span class="hx-im" style="background-image:url(/img/management/emblema.png);background-size:84%;background-color:#0D1B2A"></span><span class="hx-t"><b>La rueda</b><small>Presupuesto en vivo</small></span></a>
-      <a class="hx" href="/management/guia"><span class="hx-im" style="background-image:url(/img/management/destacada_costos.png);background-position:center 48%;background-size:260%"></span><span class="hx-t"><b>Guía food cost</b><small>PDF + planillas</small></span></a>
-      <a class="hx" href="#quien"><span class="hx-im" style="background-image:url(/img/galeria/daro-7f3bbadf-65a80366.webp);background-position:50% 12%"></span><span class="hx-t"><b>Quién soy</b><small>Cocina + negocio</small></span></a>
-    </div>
+    <div class="h-ficha" aria-label="Ejemplo de ficha de costeo">
+<div class="hf-h"><span>Ficha de costeo</span><em>ejemplo</em></div>
+<div class="hf-plato">Risotto de hongos y parmesano</div>
+<dl><div><dt>Costo por porción</dt><dd>$4.200</dd></div><div><dt>Precio de carta</dt><dd>$15.000</dd></div><div class="hf-ok"><dt>Food cost</dt><dd>28%<small>objetivo &le; 30%</small></dd></div></dl>
+<p class="hf-n">Así queda cada plato de tu carta: receta estandarizada, costo real y precio que deja margen. <a href="/management/guia">Ver la guía →</a></p>
+</div>
   </div>
   <aside class="h-card" aria-label="Empezá el diagnóstico">
     <span class="hc-k">✦ Diagnóstico en 2 minutos</span>
