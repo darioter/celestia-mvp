@@ -57,7 +57,20 @@ h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-heig
 .gh span{font-size:12px;color:var(--mut)}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
-footer{margin-top:14px;display:flex;gap:18px;justify-content:center}
+.rat{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--cr);background:rgba(250,246,239,.08);border:1px solid var(--ln);border-radius:999px;padding:5px 12px 5px 10px}
+.rat .st{color:#FBBC04;letter-spacing:1px;font-size:13px}
+.rat b{font-weight:600}
+.rat span.g{color:var(--mut)}
+.rv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.rv::-webkit-scrollbar{display:none}
+.rc{flex:none;width:78%;max-width:300px;scroll-snap-align:start;background:var(--nv2);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rc .st{color:#FBBC04;font-size:12px;letter-spacing:1px}
+.rc q{font-size:13.5px;line-height:1.45;color:var(--cr);quotes:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rc small{font-size:12px;color:var(--mut);margin-top:auto}
+.rc.cta{background:var(--cr);color:var(--nv);border:0;justify-content:center;align-items:flex-start;width:56%}
+.rc.cta b{font-size:15px;font-weight:600}
+.rc.cta span{font-size:12.5px;color:#5a6470}
+footer{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center}
 footer a{font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(250,246,239,.25)}
 footer a:hover{color:var(--cr)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(13,27,42,0),rgba(13,27,42,.96) 35%);display:flex;justify-content:center}
@@ -77,6 +90,7 @@ footer a:hover{color:var(--cr)}
     <div><span class="brand">Celestia · Chef privado en CABA y GBA</span><h1>Daro Castello</h1></div>
   </header>
   <p class="bio">Cocinero (EAG) y arquitecto. Diseño el menú, hago las compras y <b>cocino en tu casa</b>, almuerzo o cena, cualquier día.</p>
+  <a class="rat" data-l="google-resenas" href="https://g.page/r/CWYAy7Wn5FfhEBM" target="_blank" rel="noopener" aria-label="5 de 5 estrellas, 5 reseñas en Google"><span class="st" aria-hidden="true">★★★★★</span><b>5.0</b><span class="g">5 reseñas en Google</span></a>
 
   <nav class="sv" aria-label="Servicios">
     <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="42" height="42" alt=""><span><b>Cena en tu casa</b><span class="p">3 o 7 pasos · desde $480.000 x2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
@@ -93,10 +107,18 @@ footer a:hover{color:var(--cr)}
     <img src="/img/links/g2.webp" width="300" height="300" alt="Burrata con tomates confitados emplatada">
     <img src="/img/links/g3.webp" width="300" height="300" alt="Postres emplatados listos para servir">
   </div>
+  <div class="gh"><b>Lo que dicen</b><span>Reseñas reales de Google</span></div>
+  <div class="rv" aria-label="Reseñas">
+    <a class="rc" data-l="google-resenas" href="https://g.page/r/CWYAy7Wn5FfhEBM" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span><q>Excelente servicio! Puntualidad al llegar. La comida increíble, riquísima y muy abundante... ¡los postres un fuego! Cinco estrellas para la atención personalizada del Chef Daro.</q><small>Verónica Krieg · Google</small></a>
+    <a class="rc" data-l="google-resenas" href="https://g.page/r/CWYAy7Wn5FfhEBM" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span><q>Excelente servicio! Menú súper rico, todo casero 🤗 Re buena opción para una cena diferente con amigos.</q><small>María Civile · Google</small></a>
+    <a class="rc" data-l="google-resenas" href="https://g.page/r/CWYAy7Wn5FfhEBM" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span><q>Increíble experiencia ❤️❤️ Muy rico y originales los platos 😁👍</q><small>Maite Scalisi · Google</small></a>
+    <a class="rc cta" data-l="dejar-resena" href="https://g.page/r/CWYAy7Wn5FfhEBM/review" target="_blank" rel="noopener"><b>¿Ya cociné para vos?</b><span>Dejame tu reseña en Google →</span></a>
+  </div>
 
   <footer>
     <a data-l="blog" href="/blog">Recetas y notas</a>
     <a data-l="sitio" href="/">Ver el sitio completo</a>
+    <a data-l="dejar-resena" href="https://g.page/r/CWYAy7Wn5FfhEBM/review" target="_blank" rel="noopener">Dejar reseña</a>
   </footer>
 </main>
   <div class="bar">
