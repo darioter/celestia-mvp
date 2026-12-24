@@ -30,7 +30,7 @@
 <style>
 :root{--nv:#0D1B2A;--nv2:#15283C;--cr:#FAF6EF;--gd:#C9A84C;--gdl:#E8C96B;--mut:rgba(250,246,239,.66);--ln:rgba(250,246,239,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--nv)}
+html{background:var(--nv);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cr);background:radial-gradient(120% 60% at 50% 0%,#1C3550 0%,var(--nv) 60%);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gdl);outline-offset:3px;border-radius:14px}
@@ -41,15 +41,17 @@ header{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center}
 h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.05;margin-top:2px}
 .bio{margin-top:12px;font-size:14px;line-height:1.45;color:var(--mut)}
 .bio b{color:var(--cr);font-weight:500}
-.sv{display:grid;gap:8px;margin-top:14px}
-.it{display:grid;grid-template-columns:42px 1fr 14px;gap:12px;align-items:center;padding:6px 18px 6px 6px;background:var(--cr);color:var(--nv);border:0;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:background .15s,transform .12s,box-shadow .12s}
+.sv{display:grid;gap:10px;margin-top:14px}
+.it{display:grid;grid-template-columns:42px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:6px 18px 6px 6px;background:var(--cr);color:var(--nv);border:0;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:background .15s,transform .12s,box-shadow .12s}
 .it:hover{background:#fff}
 .it:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .it img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.it b{display:block;font-weight:600;font-size:15px;line-height:1.2}
-.it .p{display:block;font-size:12.5px;color:#8A6A1C;margin-top:2px;font-weight:500}
+.it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px;line-height:1.2}
+.it .p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:#8A6A1C;margin-top:2px;font-weight:500}
 .it svg{width:14px;height:14px;color:var(--nv)}
-.chip{font-size:11px;font-weight:400;vertical-align:2px;background:var(--nv);color:var(--gdl);border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.it{position:relative}
+.it.cj{margin-top:6px}
+.chip{position:absolute;top:0;transform:translateY(-62%);right:40px;font-size:10.5px;font-weight:500;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.25);background:var(--nv);color:var(--gdl);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .gh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
 .gh b{font-family:'DM Serif Display',serif;font-weight:400;font-size:18px}
 .gh span{font-size:12px;color:var(--mut)}
@@ -77,12 +79,12 @@ footer a:hover{color:var(--cr)}
   <p class="bio">Cocinero (EAG) y arquitecto. Diseño el menú, hago las compras y <b>cocino en tu casa</b>, almuerzo o cena, cualquier día.</p>
 
   <nav class="sv" aria-label="Servicios">
-    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="42" height="42" alt=""><span><b>Cena o almuerzo en tu casa</b><span class="p">3 o 7 pasos · desde $480.000 para 2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="42" height="42" alt=""><span><b>Cena en tu casa</b><span class="p">3 o 7 pasos · desde $480.000 x2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
     <a class="it" data-l="chef-semanal" href="/chef-semanal"><img src="/img/links/semanal-t.webp" width="42" height="42" alt=""><span><b>Chef semanal</b><span class="p">Desde $480.000 por jornada</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="cajas" href="/cajas"><img src="/img/links/cajas-t.webp" width="42" height="42" alt=""><span><b>Cajas de fiestas<span class="chip" id="lk-cajas" hidden></span></b><span class="p">Desde $100.000 por persona</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="eventos" href="/eventos-corporativos"><img src="/img/links/eventos-t.webp" width="42" height="42" alt=""><span><b>Eventos de más de 12 personas</b><span class="p">Cotización a medida</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it cj" data-l="cajas" href="/cajas"><img src="/img/links/cajas-t.webp" width="42" height="42" alt=""><span><b>Cajas de fiestas</b><span class="chip" id="lk-cajas" hidden></span><span class="p">Desde $100.000 por persona</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="eventos" href="/eventos-corporativos"><img src="/img/links/eventos-t.webp" width="42" height="42" alt=""><span><b>Eventos +12 personas</b><span class="p">Cotización a medida</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
     <a class="it" data-l="aprende" href="/aprende"><img src="/img/links/aprende-t.webp" width="42" height="42" alt=""><span><b>Clases de cocina</b><span class="p">Desde $180.000 por clase</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="management" href="/management"><img src="/img/links/management-t.webp" width="42" height="42" alt=""><span><b>Para restaurantes y gastronómicos</b><span class="p">Ficha de costeo gratis</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="management" href="/management"><img src="/img/links/management-t.webp" width="42" height="42" alt=""><span><b>Para gastronómicos</b><span class="p">Ficha de costeo gratis</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
   </nav>
 
   <div class="gh"><b>Así trabajo</b><span>Fotos reales, en casas de clientes</span></div>
@@ -114,8 +116,8 @@ footer a:hover{color:var(--cr)}
   // Chip de cierre de cajas: misma lógica que la home
   var h=new Date(), d=new Date(h.getFullYear(),h.getMonth(),h.getDate()), y=h.getFullYear(), t='';
   if (h.getMonth()===11) {
-    if (d<=new Date(y,11,21)) t='Navidad: hasta 21/12';
-    else if (d<=new Date(y,11,28)) t='Año Nuevo: hasta 28/12';
+    if (d<=new Date(y,11,21)) t='Navidad · hasta 21/12';
+    else if (d<=new Date(y,11,28)) t='Año Nuevo · hasta 28/12';
   }
   var c=document.getElementById('lk-cajas'); if (t){c.textContent=t;c.hidden=false;}
   // Qué botón se toca
