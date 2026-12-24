@@ -41,15 +41,20 @@ header{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center}
 h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.05;margin-top:2px}
 .bio{margin-top:12px;font-size:14px;line-height:1.45;color:var(--mut)}
 .bio b{color:var(--cr);font-weight:500}
-.sv{display:grid;gap:8px;margin-top:16px}
-.it{display:grid;grid-template-columns:44px 1fr 14px;gap:12px;align-items:center;padding:8px 12px 8px 8px;background:var(--nv2);border:1px solid var(--ln);border-radius:14px;transition:border-color .15s,background .15s,transform .12s}
+.sv{display:grid;gap:8px;margin-top:14px}
+.it{display:grid;grid-template-columns:42px 1fr 14px;gap:12px;align-items:center;padding:6px 18px 6px 6px;background:var(--nv2);border:1px solid var(--ln);border-radius:999px;transition:border-color .15s,background .15s,transform .12s}
 .it:hover{border-color:rgba(201,168,76,.55);background:#1A3048}
 .it:active{transform:scale(.98)}
-.it img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.it img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .it b{display:block;font-weight:500;font-size:15px;line-height:1.2}
 .it .p{display:block;font-size:12.5px;color:var(--gdl);margin-top:2px}
 .it svg{width:14px;height:14px;color:var(--gd)}
-.chip{font-size:11px;background:rgba(201,168,76,.18);color:var(--gdl);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.chip{font-size:11px;font-weight:400;vertical-align:2px;background:rgba(201,168,76,.18);color:var(--gdl);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.gh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
+.gh b{font-family:'DM Serif Display',serif;font-weight:400;font-size:18px}
+.gh span{font-size:12px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
 footer{margin-top:14px;display:flex;gap:18px;justify-content:center}
 footer a{font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(250,246,239,.25)}
 footer a:hover{color:var(--cr)}
@@ -72,13 +77,20 @@ footer a:hover{color:var(--cr)}
   <p class="bio">Cocinero (EAG) y arquitecto. Diseño el menú, hago las compras y <b>cocino en tu casa</b>, almuerzo o cena, cualquier día.</p>
 
   <nav class="sv" aria-label="Servicios">
-    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="44" height="44" alt=""><span><b>Cena o almuerzo en tu casa</b><span class="p">3 o 7 pasos · desde $480.000 para 2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="chef-semanal" href="/chef-semanal"><img src="/img/links/semanal-t.webp" width="44" height="44" alt=""><span><b>Chef semanal</b><span class="p">Desde $480.000 por jornada</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="cajas" href="/cajas"><img src="/img/links/cajas-t.webp" width="44" height="44" alt=""><span><b>Cajas de fiestas</b><span class="p">Desde $100.000 / persona<span class="chip" id="lk-cajas" hidden></span></span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="eventos" href="/eventos-corporativos"><img src="/img/links/eventos-t.webp" width="44" height="44" alt=""><span><b>Eventos de más de 12 personas</b><span class="p">Cotización a medida</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="aprende" href="/aprende"><img src="/img/links/aprende-t.webp" width="44" height="44" alt=""><span><b>Clases de cocina</b><span class="p">Desde $180.000 por clase</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a class="it" data-l="management" href="/management"><img src="/img/links/management-t.webp" width="44" height="44" alt=""><span><b>Para restaurantes y gastronómicos</b><span class="p">Ficha de costeo gratis</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="42" height="42" alt=""><span><b>Cena o almuerzo en tu casa</b><span class="p">3 o 7 pasos · desde $480.000 para 2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="chef-semanal" href="/chef-semanal"><img src="/img/links/semanal-t.webp" width="42" height="42" alt=""><span><b>Chef semanal</b><span class="p">Desde $480.000 por jornada</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="cajas" href="/cajas"><img src="/img/links/cajas-t.webp" width="42" height="42" alt=""><span><b>Cajas de fiestas<span class="chip" id="lk-cajas" hidden></span></b><span class="p">Desde $100.000 por persona</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="eventos" href="/eventos-corporativos"><img src="/img/links/eventos-t.webp" width="42" height="42" alt=""><span><b>Eventos de más de 12 personas</b><span class="p">Cotización a medida</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="aprende" href="/aprende"><img src="/img/links/aprende-t.webp" width="42" height="42" alt=""><span><b>Clases de cocina</b><span class="p">Desde $180.000 por clase</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="management" href="/management"><img src="/img/links/management-t.webp" width="42" height="42" alt=""><span><b>Para restaurantes y gastronómicos</b><span class="p">Ficha de costeo gratis</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
   </nav>
+
+  <div class="gh"><b>Así trabajo</b><span>Fotos reales, en casas de clientes</span></div>
+  <div class="gal">
+    <img src="/img/links/g1.webp" width="300" height="300" alt="Daro emplatando postres en la cocina de un cliente">
+    <img src="/img/links/g2.webp" width="300" height="300" alt="Burrata con tomates confitados emplatada">
+    <img src="/img/links/g3.webp" width="300" height="300" alt="Postres emplatados listos para servir">
+  </div>
 
   <footer>
     <a data-l="blog" href="/blog">Recetas y notas</a>
