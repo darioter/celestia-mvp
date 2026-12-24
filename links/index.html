@@ -24,184 +24,115 @@
 <meta property="og:description" content="Todo lo que hago, en un solo lugar: cenas en tu casa, chef semanal, cajas, eventos y clases.">
 <meta property="og:image" content="https://www.chefprivado.ar/og-image.jpg">
 <meta name="theme-color" content="#0D1B2A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
-:root{--nv:#0D1B2A;--nv2:#152A3F;--nv3:#1C3550;--cr:#FAF6EF;--gd:#C9A84C;--gdl:#E8C96B;--mut:rgba(250,246,239,.62);--ln:rgba(250,246,239,.10);--safe:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:#08121D}
-body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cr);-webkit-font-smoothing:antialiased}
+:root{--nv:#0D1B2A;--nv2:#15283C;--cr:#FAF6EF;--gd:#C9A84C;--gdl:#E8C96B;--mut:rgba(250,246,239,.66);--ln:rgba(250,246,239,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nv)}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cr);background:radial-gradient(120% 60% at 50% 0%,#1C3550 0%,var(--nv) 60%);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:2px solid var(--gdl);outline-offset:2px}
-.app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--nv);position:relative;padding-bottom:calc(96px + var(--safe))}
-@media (min-width:520px){html{background:radial-gradient(100% 70% at 50% 0%,#1C3550,#08121D)}.app{margin:28px auto;min-height:auto;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--ln)}}
-
-/* barra superior */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(13,27,42,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.sc{border-color:var(--ln)}
-.top .lg{font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:.01em}
-.top .lg span{color:var(--gd)}
-.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--nv2);transition:transform .12s}
-.ib:active{transform:scale(.9)}
-.ib svg{width:18px;height:18px}
-
-/* perfil */
-.pf{padding:8px 20px 0;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
-.av{width:84px;height:84px;border-radius:50%;object-fit:cover;padding:3px;background:conic-gradient(from 200deg,var(--gdl),var(--gd),#7a5f1e,var(--gdl))}
-.av-w{position:relative}
-.dot{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:#3DDC84;border:3px solid var(--nv)}
-.pf h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:27px;line-height:1.05}
-.pf .rol{font-size:13.5px;color:var(--gd);margin-top:3px}
-.bio{padding:14px 20px 0;font-size:15px;line-height:1.5;color:var(--mut)}
-.bio b{color:var(--cr);font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:var(--nv2);border-radius:18px;padding:12px 4px}
-.facts div{text-align:center;border-left:1px solid var(--ln)}
-.facts div:first-child{border:0}
-.facts b{display:block;font-size:15px;font-weight:600}
-.facts span{font-size:11.5px;color:var(--mut)}
-
-/* historias */
-.st{display:flex;gap:14px;overflow-x:auto;padding:20px 20px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}
-.st::-webkit-scrollbar{display:none}
-.st button{flex:none;width:70px;text-align:center;scroll-snap-align:start}
-.st img{width:66px;height:66px;border-radius:50%;object-fit:cover;padding:2.5px;background:conic-gradient(var(--gdl),var(--gd),var(--gdl));display:block;margin:0 auto;transition:transform .12s}
-.st button:active img{transform:scale(.92)}
-.st span{display:block;font-size:11.5px;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* servicios */
-.sh{display:flex;justify-content:space-between;align-items:baseline;padding:24px 20px 12px}
-.sh h2{font-size:19px;font-weight:600}
-.sh small{font-size:12.5px;color:var(--mut)}
-.gr{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.tl{position:relative;display:flex;flex-direction:column;background:var(--nv2);border-radius:22px;overflow:hidden;transition:transform .12s}
-.tl:active{transform:scale(.97)}
-.tl img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
-.tl .tx{padding:10px 12px 13px}
-.tl b{display:block;font-size:15px;font-weight:600;line-height:1.2}
-.tl small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.3}
-.tl .p{display:block;font-size:12.5px;color:var(--gdl);margin-top:6px;font-weight:500}
-.tl.big{grid-column:1/-1}
-.tl.big img{aspect-ratio:840/460}
-.tl.big .tx{position:absolute;inset:auto 0 0 0;padding:70px 16px 16px;background:linear-gradient(rgba(8,18,29,0),rgba(8,18,29,.75) 45%,rgba(8,18,29,.95))}
-.tl.big b{font-size:20px}
-.tl.big small{color:rgba(250,246,239,.8);font-size:13.5px}
-.tl.wide{grid-column:1/-1;flex-direction:row;align-items:center}
-.tl.wide img{width:42%;aspect-ratio:auto;align-self:stretch}
-.bdg{position:absolute;top:10px;left:10px;font-size:11.5px;font-weight:600;background:var(--gd);color:var(--nv);border-radius:999px;padding:4px 10px}
-.bdg.lt{background:rgba(13,27,42,.78);color:var(--gdl);backdrop-filter:blur(6px)}
-
-/* sobre mí */
-.ab{margin:24px 16px 0;padding:18px;background:var(--nv2);border-radius:22px}
-.ab h2{font-size:17px;font-weight:600;margin-bottom:8px}
-.ab p{font-size:14.5px;line-height:1.55;color:var(--mut)}
-.ab p b{color:var(--cr);font-weight:500}
-.lk{margin:12px 16px 0;background:var(--nv2);border-radius:22px;overflow:hidden}
-.lk a{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;font-size:15px;border-top:1px solid var(--ln)}
-.lk a:first-child{border:0}
-.lk a:active{background:var(--nv3)}
-.lk svg{width:16px;height:16px;color:var(--mut)}
-.legal{text-align:center;font-size:11.5px;color:rgba(250,246,239,.35);margin:22px 0 6px}
-
-/* barra de acción */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + var(--safe));background:linear-gradient(transparent,rgba(13,27,42,.96) 30%);display:flex;justify-content:center}
-.bar-in{width:100%;max-width:408px;display:flex;gap:10px}
-.wa{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:56px;border-radius:18px;background:var(--gd);color:var(--nv);font-weight:600;font-size:16px;box-shadow:0 10px 30px rgba(201,168,76,.28);transition:transform .12s,background .15s}
-.wa:active{transform:scale(.97)}
-.wa:hover{background:var(--gdl)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gdl);outline-offset:3px;border-radius:14px}
+.w{max-width:460px;margin:0 auto;padding:40px 20px 36px}
+header{text-align:center}
+.av{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--gd);box-shadow:0 0 0 6px rgba(201,168,76,.12)}
+.brand{display:block;margin-top:16px;font-size:13px;color:var(--gd);letter-spacing:.04em}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:36px;line-height:1.05;margin-top:4px}
+.bio{margin:12px auto 0;max-width:340px;font-size:15px;line-height:1.5;color:var(--mut)}
+.zona{display:inline-block;margin-top:12px;font-size:13px;color:var(--cr);border:1px solid var(--ln);border-radius:999px;padding:5px 12px}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;margin:34px 0 12px}
+.sv{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:64px 1fr 16px;gap:14px;align-items:center;padding:10px 14px 10px 10px;background:var(--nv2);border:1px solid var(--ln);border-radius:16px;transition:border-color .15s,background .15s}
+.it:hover{border-color:rgba(201,168,76,.55);background:#1A3048}
+.it img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.it b{display:block;font-weight:500;font-size:16px;line-height:1.25}
+.it small{display:block;font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.it .p{display:block;font-size:13px;color:var(--gdl);margin-top:4px}
+.it svg{width:16px;height:16px;color:var(--gd)}
+.chip{display:inline-block;margin-top:5px;font-size:12px;background:rgba(201,168,76,.16);color:var(--gdl);border-radius:999px;padding:2px 9px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
+.gal-n{font-size:13px;color:var(--mut);margin-top:8px}
+.sobre{font-size:15px;line-height:1.6;color:var(--mut)}
+.sobre strong{color:var(--cr);font-weight:500}
+footer{margin-top:34px;padding-top:22px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+footer a{font-size:14px;border:1px solid var(--ln);border-radius:999px;padding:9px 16px;transition:border-color .15s}
+footer a:hover{border-color:var(--gd)}
+.legal{text-align:center;font-size:12px;color:rgba(250,246,239,.4);margin-top:18px}
+.w{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(13,27,42,0),rgba(13,27,42,.96) 35%);display:flex;justify-content:center}
+.bar-in{width:100%;max-width:420px;display:flex;gap:10px}
+.wa{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:56px;border-radius:18px;background:var(--gd);color:var(--nv);font-weight:500;font-size:16.5px;box-shadow:0 10px 30px rgba(201,168,76,.25);transition:transform .12s,background .15s}
+.wa:hover{background:var(--gdl)}.wa:active{transform:scale(.97)}
 .wa svg{width:22px;height:22px}
-.ig{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--nv3);border:1px solid var(--ln);transition:transform .12s}
-.ig:active{transform:scale(.92)}
-.ig svg{width:22px;height:22px}
-@media (min-width:520px){.bar{position:sticky;background:linear-gradient(transparent,var(--nv) 30%)}.app{padding-bottom:0}}
-
-/* visor de historias */
-.vw{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center}
-.vw.on{display:flex}
-.vw img{max-width:100%;max-height:100%;object-fit:contain}
-.vw .bars{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:4px}
-.vw .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-.vw .bars i b{display:block;height:100%;width:0;background:#fff}
-.vw .cap{position:absolute;left:16px;right:16px;bottom:calc(28px + var(--safe));font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.vw .x{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:10px;width:44px;height:44px;font-size:26px;line-height:1}
-.vw .nav{position:absolute;top:60px;bottom:80px;width:40%}
-.vw .pv{left:0}.vw .nx{right:0}
+.ig{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:#1C3550;border:1px solid var(--ln);transition:transform .12s}
+.ig:active{transform:scale(.92)}.ig svg{width:22px;height:22px}
+.it:active{transform:scale(.98)}.it{transition:border-color .15s,background .15s,transform .12s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="top" id="top">
-    <span class="lg">Celestia<span>.</span></span>
-    <button class="ib" id="share" aria-label="Compartir">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
-    </button>
-  </div>
+<main class="w">
+  <header>
+    <img class="av" src="/img/links/daro.webp" width="112" height="112" alt="Daro Castello, chef de Celestia">
+    <span class="brand">Celestia · Chef privado</span>
+    <h1>Daro Castello</h1>
+    <p class="bio">Diseño el menú, hago las compras y termino cada plato en tu cocina. Vos solo ponés la mesa y los invitados.</p>
+    <span class="zona">CABA y GBA · almuerzo o cena, cualquier día</span>
+  </header>
 
-  <section class="pf">
-    <div class="av-w"><img class="av" src="/img/links/daro.webp" width="84" height="84" alt="Daro Castello"><i class="dot" title="Tomando pedidos"></i></div>
-    <div><h1>Daro Castello</h1><p class="rol">Chef privado · CABA y GBA</p></div>
-  </section>
-  <p class="bio">Diseño el menú, hago las compras y termino cada plato <b>en tu cocina</b>. Vos solo ponés la mesa y los invitados.</p>
-  <div class="facts" aria-label="Datos rápidos">
-    <div><b>3 o 7</b><span>pasos por menú</span></div>
-    <div><b>Todos</b><span>los días</span></div>
-    <div><b>Yo</b><span>cocino y sirvo</span></div>
-  </div>
-
-  <div class="st" aria-label="Fotos reales">
-    <button data-i="0"><img src="/img/links/s1.webp" width="66" height="66" alt=""><span>Emplatando</span></button>
-    <button data-i="1"><img src="/img/links/s2.webp" width="66" height="66" alt=""><span>Entradas</span></button>
-    <button data-i="2"><img src="/img/links/s3.webp" width="66" height="66" alt=""><span>Postres</span></button>
-    <button data-i="3"><img src="/img/links/s4.webp" width="66" height="66" alt=""><span>Masas</span></button>
-    <button data-i="4"><img src="/img/links/s5.webp" width="66" height="66" alt=""><span>Fiestas</span></button>
-    <button data-i="5"><img src="/img/links/s6.webp" width="66" height="66" alt=""><span>Mise en place</span></button>
-  </div>
-
-  <div class="sh"><h2>¿Qué estás buscando?</h2><small>Tocá para ver</small></div>
-  <nav class="gr" aria-label="Servicios">
-    <a class="tl big" data-l="cena" href="/#bl-agenda">
-      <img src="/img/links/cena-w.webp" width="840" height="460" alt="">
-      <span class="bdg">El más pedido</span>
-      <span class="tx"><b>Cena o almuerzo en tu casa</b><small>Menú de 3 pasos o degustación de 7, servido en tu mesa</small><span class="p">Desde $480.000 para 2 · ingredientes incluidos</span></span>
+  <h2>¿Qué estás buscando?</h2>
+  <nav class="sv" aria-label="Servicios">
+    <a class="it" data-l="cena" href="/#bl-agenda">
+      <img src="/img/links/cena-w.webp" width="64" height="64" alt="">
+      <span><b>Cena o almuerzo en tu casa</b><small>Menú de 3 pasos o degustación de 7, cocinado y servido en tu mesa.</small><span class="p">Desde $480.000 para 2, ingredientes incluidos</span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
     </a>
-    <a class="tl" data-l="chef-semanal" href="/chef-semanal">
-      <img src="/img/links/semanal-t.webp" width="400" height="300" alt="">
-      <span class="tx"><b>Chef semanal</b><small>La semana resuelta en tu heladera</small><span class="p">Desde $480.000 / jornada</span></span>
+    <a class="it" data-l="chef-semanal" href="/chef-semanal">
+      <img src="/img/links/semanal-t.webp" width="64" height="64" alt="">
+      <span><b>Chef semanal</b><small>Cocino en tu casa 10 a 12 platos por jornada y te dejo la semana resuelta.</small><span class="p">Desde $480.000 por jornada</span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
     </a>
-    <a class="tl" data-l="cajas" href="/cajas">
-      <img src="/img/links/cajas-t.webp" width="400" height="300" alt="">
-      <span class="bdg lt" id="lk-cajas" hidden></span>
-      <span class="tx"><b>Cajas de fiestas</b><small>Cenas listas para servir, con envío</small><span class="p">Desde $100.000 / persona</span></span>
+    <a class="it" data-l="cajas" href="/cajas">
+      <img src="/img/links/cajas-t.webp" width="64" height="64" alt="">
+      <span><b>Cajas de fiestas</b><small>Cenas completas listas para servir, con envío en CABA y GBA.</small><span class="p">Desde $100.000 por persona</span><span class="chip" id="lk-cajas" hidden></span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
     </a>
-    <a class="tl" data-l="eventos" href="/eventos-corporativos">
-      <img src="/img/links/eventos-t.webp" width="400" height="300" alt="">
-      <span class="tx"><b>Eventos +12</b><small>Cumpleaños, empresas y celebraciones</small><span class="p">A medida</span></span>
+    <a class="it" data-l="eventos" href="/eventos-corporativos">
+      <img src="/img/links/eventos-t.webp" width="64" height="64" alt="">
+      <span><b>Eventos de más de 12 personas</b><small>Cumpleaños, empresas y celebraciones, con equipo.</small><span class="p">Cotización a medida</span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
     </a>
-    <a class="tl" data-l="aprende" href="/aprende">
-      <img src="/img/links/aprende-t.webp" width="400" height="300" alt="">
-      <span class="tx"><b>Clases de cocina</b><small>En tu casa, solo o con amigos</small><span class="p">Desde $180.000 / clase</span></span>
+    <a class="it" data-l="aprende" href="/aprende">
+      <img src="/img/links/aprende-t.webp" width="64" height="64" alt="">
+      <span><b>Clases de cocina</b><small>En tu casa, solo o con amigos, de pastas a panes.</small><span class="p">Desde $180.000 por clase</span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
     </a>
-    <a class="tl wide" data-l="management" href="/management">
-      <img src="/img/links/management-t.webp" width="840" height="300" alt="">
-      <span class="tx"><b>Para gastronómicos</b><small>Costeo, carta y gestión para tu restaurante</small><span class="p">Ficha de costeo gratis</span></span>
+    <a class="it" data-l="management" href="/management">
+      <img src="/img/links/management-t.webp" width="64" height="64" alt="">
+      <span><b>Para restaurantes y gastronómicos</b><small>Costeo, carta y gestión. Empezá con la ficha de costeo.</small><span class="p">Ficha de costeo gratis</span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
     </a>
   </nav>
 
-  <section class="ab">
-    <h2>Sobre mí</h2>
-    <p>Soy <b>cocinero formado en la EAG y arquitecto</b>. Por eso pienso cada cena como un proyecto: el menú, los tiempos y la mesa. En Celestia cocino yo, en tu cocina, para que la noche sea de ustedes.</p>
-  </section>
-
-  <div class="lk">
-    <a data-l="blog" href="/blog">Recetas y notas <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
-    <a data-l="sitio" href="/">Ver el sitio completo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+  <h2>Así trabajo</h2>
+  <div class="gal">
+    <img src="/img/links/v1.webp" width="400" height="500" alt="Daro emplatando postres en la cocina de un cliente" loading="lazy">
+    <img src="/img/links/v2.webp" width="400" height="500" alt="Burrata emplatada con tomates confitados" loading="lazy">
+    <img src="/img/links/v3.webp" width="400" height="500" alt="Postres emplatados listos para servir" loading="lazy">
   </div>
-  <p class="legal">Celestia Chef Privado · chefprivado.ar</p>
+  <p class="gal-n">Fotos reales, en casas de clientes.</p>
 
+  <h2>Sobre mí</h2>
+  <p class="sobre">Soy <strong>cocinero formado en la EAG y arquitecto</strong>. Por eso pienso cada cena como un proyecto: el menú, los tiempos y la mesa. En Celestia cocino yo, en tu cocina, para que la noche sea de ustedes.</p>
+
+  <footer>
+    <a data-l="blog" href="/blog">Recetas y notas</a>
+    <a data-l="sitio" href="/">Ver el sitio completo</a>
+  </footer>
+  <p class="legal">Celestia Chef Privado · chefprivado.ar</p>
+</main>
   <div class="bar">
     <div class="bar-in">
       <a class="wa" data-l="whatsapp" href="https://wa.me/5491160410607?text=Hola%20Daro!%20Vengo%20de%20tu%20link%20y%20quiero%20consultarte%20por%20" target="_blank" rel="noopener">
@@ -213,55 +144,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gdl);outline-offset
       </a>
     </div>
   </div>
-</div>
-
-<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Fotos reales">
-  <div class="bars" id="vw-bars"></div>
-  <img id="vw-img" alt="">
-  <p class="cap" id="vw-cap"></p>
-  <button class="nav pv" id="vw-pv" aria-label="Anterior"></button>
-  <button class="nav nx" id="vw-nx" aria-label="Siguiente"></button>
-  <button class="x" id="vw-x" aria-label="Cerrar">×</button>
-</div>
 
 <script>
 (function(){
-  // Chip de cierre de cajas
+  // Chip de cierre de cajas: misma lógica que la home
   var h=new Date(), d=new Date(h.getFullYear(),h.getMonth(),h.getDate()), y=h.getFullYear(), t='';
-  if (h.getMonth()===11){ if(d<=new Date(y,11,21))t='Navidad: hasta el 21/12'; else if(d<=new Date(y,11,28))t='Año Nuevo: hasta el 28/12'; }
-  var c=document.getElementById('lk-cajas'); if(t){c.textContent=t;c.hidden=false;}
-
-  // Barra superior con borde al hacer scroll
-  var top=document.getElementById('top');
-  addEventListener('scroll',function(){top.classList.toggle('sc',scrollY>8)},{passive:true});
-
-  // Compartir
-  document.getElementById('share').onclick=function(){
-    var u='https://www.chefprivado.ar/links';
-    if(navigator.share) navigator.share({title:'Daro Castello · Celestia',url:u}).catch(function(){});
-    else if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){toast('Link copiado')});
-  };
-  function toast(m){var s=document.createElement('div');s.textContent=m;s.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#FAF6EF;color:#0D1B2A;padding:8px 16px;border-radius:999px;font-size:14px;z-index:60';document.body.appendChild(s);setTimeout(function(){s.remove()},1600)}
-
-  // Visor tipo historias
-  var F=[['v1','Emplatando el postre en la casa de un cliente'],['v2','Burrata con tomates confitados'],['v3','Postres listos para salir'],['v4','Focaccia, hecha a mano'],['v5','Pavo relleno para las fiestas'],['v6','Tomates confitados, la base de todo']];
-  var vw=document.getElementById('vw'),im=document.getElementById('vw-img'),cap=document.getElementById('vw-cap'),bars=document.getElementById('vw-bars'),i=0,tm=null,DUR=4000;
-  bars.innerHTML=F.map(function(){return '<i><b></b></i>'}).join('');
-  var bs=bars.querySelectorAll('b');
-  function show(n){
-    if(n<0)n=0; if(n>=F.length){close();return}
-    i=n; im.src='/img/links/'+F[i][0]+'.webp'; im.alt=F[i][1]; cap.textContent=F[i][1];
-    bs.forEach(function(b,k){b.style.transition='none';b.style.width=k<i?'100%':'0'});
-    requestAnimationFrame(function(){requestAnimationFrame(function(){bs[i].style.transition='width '+DUR+'ms linear';bs[i].style.width='100%'})});
-    clearTimeout(tm); tm=setTimeout(function(){show(i+1)},DUR);
+  if (h.getMonth()===11) {
+    if (d<=new Date(y,11,21)) t='Navidad: pedidos hasta el 21/12';
+    else if (d<=new Date(y,11,28)) t='Año Nuevo: pedidos hasta el 28/12';
   }
-  function close(){vw.classList.remove('on');clearTimeout(tm);document.body.style.overflow=''}
-  document.querySelectorAll('.st button').forEach(function(b){b.onclick=function(){vw.classList.add('on');document.body.style.overflow='hidden';show(+b.dataset.i);document.getElementById('vw-x').focus();if(window.celTrack)celTrack('links_click',{destino:'historia'})}});
-  document.getElementById('vw-nx').onclick=function(){show(i+1)};
-  document.getElementById('vw-pv').onclick=function(){show(i-1)};
-  document.getElementById('vw-x').onclick=close;
-  addEventListener('keydown',function(e){if(!vw.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-
+  var c=document.getElementById('lk-cajas'); if (t){c.textContent=t;c.hidden=false;}
   // Qué botón se toca
   document.addEventListener('click',function(e){var a=e.target.closest('a[data-l]');if(a&&window.celTrack)celTrack('links_click',{destino:a.dataset.l});});
 })();
