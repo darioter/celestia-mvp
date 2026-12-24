@@ -34,33 +34,25 @@ html{background:var(--nv)}
 body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cr);background:radial-gradient(120% 60% at 50% 0%,#1C3550 0%,var(--nv) 60%);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gdl);outline-offset:3px;border-radius:14px}
-.w{max-width:460px;margin:0 auto;padding:40px 20px 36px}
-header{text-align:center}
-.av{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--gd);box-shadow:0 0 0 6px rgba(201,168,76,.12)}
-.brand{display:block;margin-top:16px;font-size:13px;color:var(--gd);letter-spacing:.04em}
-h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:36px;line-height:1.05;margin-top:4px}
-.bio{margin:12px auto 0;max-width:340px;font-size:15px;line-height:1.5;color:var(--mut)}
-.zona{display:inline-block;margin-top:12px;font-size:13px;color:var(--cr);border:1px solid var(--ln);border-radius:999px;padding:5px 12px}
-h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;margin:34px 0 12px}
-.sv{display:grid;gap:10px}
-.it{display:grid;grid-template-columns:64px 1fr 16px;gap:14px;align-items:center;padding:10px 14px 10px 10px;background:var(--nv2);border:1px solid var(--ln);border-radius:16px;transition:border-color .15s,background .15s}
+.w{max-width:440px;margin:0 auto;padding:22px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+header{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center}
+.av{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--gd)}
+.brand{display:block;font-size:12.5px;color:var(--gd)}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.05;margin-top:2px}
+.bio{margin-top:12px;font-size:14px;line-height:1.45;color:var(--mut)}
+.bio b{color:var(--cr);font-weight:500}
+.sv{display:grid;gap:8px;margin-top:16px}
+.it{display:grid;grid-template-columns:44px 1fr 14px;gap:12px;align-items:center;padding:8px 12px 8px 8px;background:var(--nv2);border:1px solid var(--ln);border-radius:14px;transition:border-color .15s,background .15s,transform .12s}
 .it:hover{border-color:rgba(201,168,76,.55);background:#1A3048}
-.it img{width:64px;height:64px;border-radius:12px;object-fit:cover}
-.it b{display:block;font-weight:500;font-size:16px;line-height:1.25}
-.it small{display:block;font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
-.it .p{display:block;font-size:13px;color:var(--gdl);margin-top:4px}
-.it svg{width:16px;height:16px;color:var(--gd)}
-.chip{display:inline-block;margin-top:5px;font-size:12px;background:rgba(201,168,76,.16);color:var(--gdl);border-radius:999px;padding:2px 9px}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
-.gal-n{font-size:13px;color:var(--mut);margin-top:8px}
-.sobre{font-size:15px;line-height:1.6;color:var(--mut)}
-.sobre strong{color:var(--cr);font-weight:500}
-footer{margin-top:34px;padding-top:22px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-footer a{font-size:14px;border:1px solid var(--ln);border-radius:999px;padding:9px 16px;transition:border-color .15s}
-footer a:hover{border-color:var(--gd)}
-.legal{text-align:center;font-size:12px;color:rgba(250,246,239,.4);margin-top:18px}
-.w{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.it:active{transform:scale(.98)}
+.it img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.it b{display:block;font-weight:500;font-size:15px;line-height:1.2}
+.it .p{display:block;font-size:12.5px;color:var(--gdl);margin-top:2px}
+.it svg{width:14px;height:14px;color:var(--gd)}
+.chip{font-size:11px;background:rgba(201,168,76,.18);color:var(--gdl);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+footer{margin-top:14px;display:flex;gap:18px;justify-content:center}
+footer a{font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(250,246,239,.25)}
+footer a:hover{color:var(--cr)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(13,27,42,0),rgba(13,27,42,.96) 35%);display:flex;justify-content:center}
 .bar-in{width:100%;max-width:420px;display:flex;gap:10px}
 .wa{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:56px;border-radius:18px;background:var(--gd);color:var(--nv);font-weight:500;font-size:16.5px;box-shadow:0 10px 30px rgba(201,168,76,.25);transition:transform .12s,background .15s}
@@ -68,70 +60,30 @@ footer a:hover{border-color:var(--gd)}
 .wa svg{width:22px;height:22px}
 .ig{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:#1C3550;border:1px solid var(--ln);transition:transform .12s}
 .ig:active{transform:scale(.92)}.ig svg{width:22px;height:22px}
-.it:active{transform:scale(.98)}.it{transition:border-color .15s,background .15s,transform .12s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="w">
   <header>
-    <img class="av" src="/img/links/daro.webp" width="112" height="112" alt="Daro Castello, chef de Celestia">
-    <span class="brand">Celestia · Chef privado</span>
-    <h1>Daro Castello</h1>
-    <p class="bio">Diseño el menú, hago las compras y termino cada plato en tu cocina. Vos solo ponés la mesa y los invitados.</p>
-    <span class="zona">CABA y GBA · almuerzo o cena, cualquier día</span>
+    <img class="av" src="/img/links/daro.webp" width="68" height="68" alt="Daro Castello">
+    <div><span class="brand">Celestia · Chef privado en CABA y GBA</span><h1>Daro Castello</h1></div>
   </header>
+  <p class="bio">Cocinero (EAG) y arquitecto. Diseño el menú, hago las compras y <b>cocino en tu casa</b>, almuerzo o cena, cualquier día.</p>
 
-  <h2>¿Qué estás buscando?</h2>
   <nav class="sv" aria-label="Servicios">
-    <a class="it" data-l="cena" href="/#bl-agenda">
-      <img src="/img/links/cena-w.webp" width="64" height="64" alt="">
-      <span><b>Cena o almuerzo en tu casa</b><small>Menú de 3 pasos o degustación de 7, cocinado y servido en tu mesa.</small><span class="p">Desde $480.000 para 2, ingredientes incluidos</span></span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </a>
-    <a class="it" data-l="chef-semanal" href="/chef-semanal">
-      <img src="/img/links/semanal-t.webp" width="64" height="64" alt="">
-      <span><b>Chef semanal</b><small>Cocino en tu casa 10 a 12 platos por jornada y te dejo la semana resuelta.</small><span class="p">Desde $480.000 por jornada</span></span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </a>
-    <a class="it" data-l="cajas" href="/cajas">
-      <img src="/img/links/cajas-t.webp" width="64" height="64" alt="">
-      <span><b>Cajas de fiestas</b><small>Cenas completas listas para servir, con envío en CABA y GBA.</small><span class="p">Desde $100.000 por persona</span><span class="chip" id="lk-cajas" hidden></span></span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </a>
-    <a class="it" data-l="eventos" href="/eventos-corporativos">
-      <img src="/img/links/eventos-t.webp" width="64" height="64" alt="">
-      <span><b>Eventos de más de 12 personas</b><small>Cumpleaños, empresas y celebraciones, con equipo.</small><span class="p">Cotización a medida</span></span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </a>
-    <a class="it" data-l="aprende" href="/aprende">
-      <img src="/img/links/aprende-t.webp" width="64" height="64" alt="">
-      <span><b>Clases de cocina</b><small>En tu casa, solo o con amigos, de pastas a panes.</small><span class="p">Desde $180.000 por clase</span></span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </a>
-    <a class="it" data-l="management" href="/management">
-      <img src="/img/links/management-t.webp" width="64" height="64" alt="">
-      <span><b>Para restaurantes y gastronómicos</b><small>Costeo, carta y gestión. Empezá con la ficha de costeo.</small><span class="p">Ficha de costeo gratis</span></span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </a>
+    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="44" height="44" alt=""><span><b>Cena o almuerzo en tu casa</b><span class="p">3 o 7 pasos · desde $480.000 para 2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="chef-semanal" href="/chef-semanal"><img src="/img/links/semanal-t.webp" width="44" height="44" alt=""><span><b>Chef semanal</b><span class="p">Desde $480.000 por jornada</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="cajas" href="/cajas"><img src="/img/links/cajas-t.webp" width="44" height="44" alt=""><span><b>Cajas de fiestas</b><span class="p">Desde $100.000 / persona<span class="chip" id="lk-cajas" hidden></span></span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="eventos" href="/eventos-corporativos"><img src="/img/links/eventos-t.webp" width="44" height="44" alt=""><span><b>Eventos de más de 12 personas</b><span class="p">Cotización a medida</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="aprende" href="/aprende"><img src="/img/links/aprende-t.webp" width="44" height="44" alt=""><span><b>Clases de cocina</b><span class="p">Desde $180.000 por clase</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="management" href="/management"><img src="/img/links/management-t.webp" width="44" height="44" alt=""><span><b>Para restaurantes y gastronómicos</b><span class="p">Ficha de costeo gratis</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
   </nav>
-
-  <h2>Así trabajo</h2>
-  <div class="gal">
-    <img src="/img/links/v1.webp" width="400" height="500" alt="Daro emplatando postres en la cocina de un cliente" loading="lazy">
-    <img src="/img/links/v2.webp" width="400" height="500" alt="Burrata emplatada con tomates confitados" loading="lazy">
-    <img src="/img/links/v3.webp" width="400" height="500" alt="Postres emplatados listos para servir" loading="lazy">
-  </div>
-  <p class="gal-n">Fotos reales, en casas de clientes.</p>
-
-  <h2>Sobre mí</h2>
-  <p class="sobre">Soy <strong>cocinero formado en la EAG y arquitecto</strong>. Por eso pienso cada cena como un proyecto: el menú, los tiempos y la mesa. En Celestia cocino yo, en tu cocina, para que la noche sea de ustedes.</p>
 
   <footer>
     <a data-l="blog" href="/blog">Recetas y notas</a>
     <a data-l="sitio" href="/">Ver el sitio completo</a>
   </footer>
-  <p class="legal">Celestia Chef Privado · chefprivado.ar</p>
 </main>
   <div class="bar">
     <div class="bar-in">
@@ -150,8 +102,8 @@ footer a:hover{border-color:var(--gd)}
   // Chip de cierre de cajas: misma lógica que la home
   var h=new Date(), d=new Date(h.getFullYear(),h.getMonth(),h.getDate()), y=h.getFullYear(), t='';
   if (h.getMonth()===11) {
-    if (d<=new Date(y,11,21)) t='Navidad: pedidos hasta el 21/12';
-    else if (d<=new Date(y,11,28)) t='Año Nuevo: pedidos hasta el 28/12';
+    if (d<=new Date(y,11,21)) t='Navidad: hasta 21/12';
+    else if (d<=new Date(y,11,28)) t='Año Nuevo: hasta 28/12';
   }
   var c=document.getElementById('lk-cajas'); if (t){c.textContent=t;c.hidden=false;}
   // Qué botón se toca
