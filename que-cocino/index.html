@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-578D98JM6M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (/chefprivado\.ar$/.test(location.hostname)) gtag('config', 'G-578D98JM6M');
+</script>
+<script src="/js/analytics.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>¿Qué cocino con mi presupuesto? · Planificador de comidas | Celestia</title>
+<meta name="description" content="Decinos cuánta plata tenés y para cuántos días: te armamos el menú, las recetas y la lista de compras con precios reales de Carrefour, Jumbo, Día y ChangoMás.">
+<link rel="canonical" href="https://www.chefprivado.ar/que-cocino">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.chefprivado.ar/que-cocino">
+<meta property="og:title" content="¿Qué cocino con mi presupuesto?">
+<meta property="og:description" content="Menú de la semana, recetas y lista de compras con precios reales de supermercados, según la plata que tenés.">
+<meta property="og:image" content="https://www.chefprivado.ar/og-image.jpg">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" type="image/jpeg" href="/img/icon-7f6ecf63.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0D1B2A;--cr:#FAF6EF;--cr2:#F1EADD;--gd:#C9A84C;--gdk:#8A6A1C;--ink:#1B2633;--mut:#5F6B78;--ln:#E4DCCB;--ok:#3F8F5A;--bad:#B5473A;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--cr);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* encabezado */
+.hd{background:var(--nv);color:var(--cr);padding:18px 0 34px}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.nav a{text-decoration:none}
+.nav .lg{font-family:'DM Serif Display',serif;font-size:20px}
+.nav .lg span{color:var(--gd)}
+.hd h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.05;margin-top:30px;max-width:620px}
+.hd p{font-size:16px;line-height:1.5;color:rgba(250,246,239,.75);margin-top:12px;max-width:560px}
+
+/* formulario */
+.form{background:#fff;border-radius:22px;box-shadow:0 10px 40px rgba(13,27,42,.12);padding:20px;margin-top:-22px;position:relative}
+.plata{display:flex;align-items:center;gap:8px;border:2px solid var(--ln);border-radius:16px;padding:6px 14px;transition:border-color .15s}
+.plata:focus-within{border-color:var(--gd)}
+.plata span{font-size:28px;font-weight:600;color:var(--mut)}
+.plata input{border:0;outline:0;font-size:30px;font-weight:600;width:100%;background:none;padding:4px 0}
+.lbl{display:block;font-size:13px;font-weight:600;margin:16px 0 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:14px;background:#fff;transition:all .12s}
+.seg button.on{background:var(--nv);border-color:var(--nv);color:var(--cr)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cta{width:100%;margin-top:20px;height:56px;border-radius:16px;background:var(--gd);color:var(--nv);font-weight:600;font-size:17px;transition:transform .12s,background .15s}
+.cta:hover{background:#D8B85A}.cta:active{transform:scale(.98)}
+.cta:disabled{opacity:.6}
+.nota{font-size:12.5px;color:var(--mut);margin-top:10px;text-align:center}
+
+/* resultado */
+#res{display:none;padding-bottom:calc(40px + var(--safe))}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin:34px 0 6px}
+.sub{font-size:14.5px;color:var(--mut);margin-bottom:14px;line-height:1.45}
+.resumen{background:var(--nv);color:var(--cr);border-radius:22px;padding:20px;margin-top:28px}
+.resumen .big{font-family:'DM Serif Display',serif;font-size:40px;line-height:1}
+.resumen .big small{font-family:'DM Sans',sans-serif;font-size:15px;color:rgba(250,246,239,.7)}
+.barra{height:10px;background:rgba(250,246,239,.15);border-radius:5px;margin:14px 0 8px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--gd);border-radius:5px}
+.resumen .msg{font-size:14.5px;line-height:1.45;color:rgba(250,246,239,.85)}
+.resumen .msg b{color:var(--gd)}
+.supers{display:grid;gap:8px}
+.sp{display:grid;grid-template-columns:96px 1fr 104px;align-items:center;gap:10px;background:#fff;border:1.5px solid transparent;border-radius:14px;padding:10px 12px;text-align:left;transition:border-color .15s}
+.sp.on{border-color:var(--gd)}
+.sp b{font-size:14.5px}
+.sp .bb{height:8px;border-radius:4px;background:var(--cr2);overflow:hidden}
+.sp .bb i{display:block;height:100%;background:var(--nv);border-radius:4px}
+.sp.on .bb i{background:var(--gd)}
+.sp .pr{text-align:right;font-weight:600;font-size:14.5px}
+.sp .pr small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}
+.dias{display:grid;gap:8px}
+.dia{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px}
+.dia .n{font-size:12px;color:var(--mut);line-height:1.2}
+.dia .n b{display:block;font-size:15px;color:var(--ink)}
+.dia .r{font-weight:500;font-size:15px;line-height:1.25}
+.dia .r small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:2px}
+.cambiar{font-size:12.5px;color:var(--gdk);border:1.5px solid var(--ln);border-radius:999px;padding:6px 11px;background:#fff}
+details.rec{background:#fff;border-radius:16px;margin-bottom:8px;overflow:hidden}
+details.rec summary{list-style:none;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:500}
+details.rec summary::-webkit-details-marker{display:none}
+details.rec summary small{color:var(--mut);font-weight:400;white-space:nowrap}
+details.rec .bd{padding:0 16px 16px;font-size:14.5px;line-height:1.5}
+details.rec ul{margin:6px 0 10px 18px}
+details.rec ol{margin:6px 0 0 18px}
+details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--gdk);margin-top:8px}
+.lista{background:#fff;border-radius:18px;overflow:hidden}
+.lista h5{font-size:12px;font-weight:600;color:var(--gdk);padding:12px 16px 4px;text-transform:uppercase;letter-spacing:.05em}
+.lista label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid #F3EEE3;font-size:14.5px;cursor:pointer}
+.lista input{width:20px;height:20px;accent-color:var(--ok)}
+.lista input:checked~span{text-decoration:line-through;color:var(--mut)}
+.lista small{color:var(--mut);display:block;font-size:12px}
+.lista .p{font-weight:600;white-space:nowrap}
+.lista .tot{display:flex;justify-content:space-between;padding:14px 16px;border-top:2px solid var(--ln);font-weight:600}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.wa{background:#25D366;color:#fff}.btn.sec{background:var(--cr2)}
+.chef{margin-top:30px;background:var(--nv);color:var(--cr);border-radius:22px;padding:22px;display:grid;gap:10px}
+.chef h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;line-height:1.15}
+.chef p{font-size:14.5px;color:rgba(250,246,239,.78);line-height:1.5}
+.chef a{justify-self:start;background:var(--gd);color:var(--nv);font-weight:600;text-decoration:none;padding:12px 18px;border-radius:12px}
+.fuente{font-size:12px;color:var(--mut);margin-top:20px;line-height:1.5}
+.aviso{background:#FFF6E0;border:1px solid #F0DDA8;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.45}
+@media(max-width:520px){.fila{grid-template-columns:1fr}.sp{grid-template-columns:78px 1fr 92px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="w">
+    <nav class="nav"><a class="lg" href="/">Celestia<span>.</span></a><a href="/chef-semanal">Chef semanal →</a></nav>
+    <h1>¿Qué cocino con la plata que tengo?</h1>
+    <p>Decinos tu presupuesto y para cuántos días. Te armamos el menú, las recetas y la lista de compras con precios reales de supermercados.</p>
+  </div>
+</header>
+
+<main class="w">
+  <section class="form" aria-label="Tu presupuesto">
+    <label class="lbl" for="plata" style="margin-top:0">¿Cuánto querés gastar en el súper?</label>
+    <div class="plata"><span>$</span><input id="plata" inputmode="numeric" autocomplete="off" value="80.000" aria-label="Presupuesto en pesos"></div>
+    <div class="fila">
+      <div><span class="lbl">Personas</span><div class="seg" data-k="personas"><button>1</button><button class="on">2</button><button>3</button><button>4</button><button>5</button><button>6</button></div></div>
+      <div><span class="lbl">Días</span><div class="seg" data-k="dias"><button>3</button><button>5</button><button class="on">7</button></div></div>
+    </div>
+    <span class="lbl">Comidas</span>
+    <div class="seg" data-k="comidas"><button class="on" data-v="1">Solo la cena</button><button data-v="2">Almuerzo y cena</button></div>
+    <span class="lbl">Preferencias <small style="font-weight:400;color:var(--mut)">(opcional)</small></span>
+    <div class="seg" data-k="tags" data-multi="1"><button data-v="veg">Vegetariano</button><button data-v="sintacc">Sin TACC</button><button data-v="liviano">Liviano</button><button data-v="rapido">Rápido</button></div>
+    <button class="cta" id="armar">Armar mi menú</button>
+    <p class="nota" id="nota-precios">Cargando precios de supermercados…</p>
+  </section>
+
+  <section id="res" aria-live="polite">
+    <div class="resumen" id="resumen"></div>
+
+    <h2>¿Dónde conviene comprar?</h2>
+    <p class="sub">El total de la lista en cada súper. Tocá uno para ver la lista con sus precios.</p>
+    <div class="supers" id="supers"></div>
+
+    <h2>Tu menú</h2>
+    <p class="sub" id="menu-sub"></p>
+    <div class="dias" id="dias"></div>
+
+    <h2>Recetas</h2>
+    <p class="sub">Cantidades ajustadas a tu cantidad de personas.</p>
+    <div id="recetas"></div>
+
+    <h2>Lista de compras</h2>
+    <p class="sub" id="lista-sub"></p>
+    <div class="lista" id="lista"></div>
+    <div class="acc"><a class="btn wa" id="wa" target="_blank" rel="noopener">Mandarme la lista</a><button class="btn sec" id="copiar">Copiar lista</button></div>
+
+    <div class="chef">
+      <h3>¿Y si no tenés tiempo de cocinar?</h3>
+      <p>En una jornada en tu casa cocino 10 a 12 preparaciones y te dejo la semana resuelta, envasada y rotulada. Vos hacés las compras con mi lista o las hago yo.</p>
+      <a href="/chef-semanal" data-l="que-cocino-chef">Conocé Chef semanal</a>
+    </div>
+    <p class="fuente" id="fuente"></p>
+  </section>
+</main>
+
+<script src="/js/recetas-base.js"></script>
+<script>
+(function () {
+  const SUPA_URL = 'https://qolpnuscpmzqeacshfvu.supabase.co';
+  const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvbHBudXNjcG16cWVhY3NoZnZ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3NjQ3OTQsImV4cCI6MjA5MTM0MDc5NH0.BJOz5Gwkeb1NqID_gkGKD5YlymifMtOwaf8iQMaBCx8';
+  const SUPERS = { carrefour: 'Carrefour', jumbo: 'Jumbo', dia: 'Día', changomas: 'ChangoMás' };
+  const $ = id => document.getElementById(id);
+  const plata = n => '$' + Math.round(n).toLocaleString('es-AR');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const R = window.RECETAS_BASE, PU = window.PESO_UNIDAD;
+  let PREC = null, FECHA = '', plan = null, superSel = null;
+
+  /* ---------- precios ---------- */
+  // Tamaño del envase a partir del nombre del producto ("x 500 g", "1 l", "por kg", "x 12 u")
+  function tamano(n) {
+    n = n.toLowerCase().replace(',', '.'); let m;
+    if ((m = n.match(/(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*(g|gr|grs|ml|cc)\b/))) return { b: /ml|cc/.test(m[3]) ? 'l' : 'kg', q: m[1] * m[2] / 1000 };
+    if ((m = n.match(/(\d+(?:\.\d+)?)\s*(kg|kgs|kilo)s?\b/))) return { b: 'kg', q: +m[1] };
+    if ((m = n.match(/(\d+(?:\.\d+)?)\s*(g|gr|grs|gramos)\b/))) return { b: 'kg', q: m[1] / 1000 };
+    if ((m = n.match(/(\d+(?:\.\d+)?)\s*(ml|cc|cm3)\b/))) return { b: 'l', q: m[1] / 1000 };
+    if ((m = n.match(/(\d+(?:\.\d+)?)\s*(l|lt|lts|litro|litros)\b/))) return { b: 'l', q: +m[1] };
+    if (/docena/.test(n)) return { b: 'u', q: 12 };
+    if ((m = n.match(/x\s*(\d+)\s*(u|un|uni|unid|unidades)\b/) || n.match(/(\d+)\s*(u|un|unid|unidades)\b/))) return { b: 'u', q: +m[1] };
+    if (/(por|x)\s*kg|kg\b/.test(n)) return { b: 'kg', q: 1, suelto: true };
+    if (/(por|x)\s*u(nidad)?\b/.test(n)) return { b: 'u', q: 1, suelto: true };
+    return null;
+  }
+  // Convierte una cantidad entre kg, l y u para una clave
+  function convertir(q, de, a, clave) {
+    if (de === a) return q;
+    const liq = x => x === 'l' ? 'kg' : x; if (liq(de) === liq(a)) return q;
+    const pu = PU[clave]; if (!pu) return null;
+    return de === 'u' ? q * pu : q / pu;
+  }
+  // Para cada clave y súper: el producto, su envase y precio por unidad base. Descarta precios fuera de rango.
+  function prepararPrecios(rows) {
+    const by = {};
+    rows.forEach(r => {
+      let t = tamano(r.nombre || '');
+      if (!t) t = { b: PU[r.clave] && !/kg/.test(r.nombre || '') ? 'u' : 'kg', q: 1, suelto: true };
+      (by[r.clave] = by[r.clave] || []).push({ super: r.super, nombre: r.nombre, precio: +r.precio, b: t.b, q: t.q, suelto: !!t.suelto });
+    });
+    const out = {};
+    Object.entries(by).forEach(([clave, list]) => {
+      const base = list[0].b;
+      list.forEach(x => { const q = convertir(x.q, x.b, base, clave); x.unit = q ? x.precio / q : null; });
+      const us = list.map(x => x.unit).filter(Boolean).sort((a, b) => a - b);
+      if (!us.length) return;
+      const med = us[Math.floor(us.length / 2)];
+      out[clave] = { base, med, items: list.filter(x => x.unit && x.unit > med * 0.4 && x.unit < med * 2.5) };
+    });
+    return out;
+  }
+  async function cargarPrecios() {
+    const h = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
+    const f = await (await fetch(SUPA_URL + '/rest/v1/canasta_precios?select=fecha&super=eq.jumbo&order=fecha.desc&limit=1', { headers: h })).json();
+    FECHA = f && f[0] && f[0].fecha;
+    const rows = await (await fetch(SUPA_URL + '/rest/v1/canasta_precios?select=super,clave,nombre,precio&fecha=eq.' + FECHA + '&clave=not.like.beb_*&limit=3000', { headers: h })).json();
+    PREC = prepararPrecios(rows);
+  }
+
+  /* ---------- costos ---------- */
+  // Lo que hay que comprar de una clave en un súper: envases enteros (o kilos exactos si es suelto)
+  function compra(clave, cant, unidad, sup) {
+    const p = PREC[clave]; if (!p) return null;
+    const opts = sup ? p.items.filter(x => x.super === sup) : p.items.filter(x => SUPERS[x.super]);
+    const elegir = list => list.map(x => {
+      const need = convertir(cant, unidad, x.b, clave); if (need == null) return null;
+      const n = x.suelto ? need / x.q : Math.max(1, Math.ceil(need / x.q - 0.05));
+      return { ...x, envases: n, costo: n * x.precio, need };
+    }).filter(Boolean).sort((a, b) => a.costo - b.costo)[0];
+    const r = elegir(opts);
+    if (r) return r;
+    // No está en ese súper: usamos el precio medio de los demás
+    const need = convertir(cant, unidad, p.base, clave);
+    return need == null ? null : { super: null, nombre: '', costo: need * p.med, need, estimado: true, envases: 0, b: p.base };
+  }
+  // Costo proporcional de una receta (lo que se usa, no el envase entero), para elegir recetas
+  function costoReceta(rec, personas) {
+    const f = personas / 4; let t = 0;
+    rec.ing.forEach(([c, q, u]) => { const p = PREC[c]; if (!p) return; const need = convertir(q * f, u, p.base, c); if (need != null) t += need * p.items.reduce((m, x) => Math.min(m, x.unit), Infinity); });
+    return t;
+  }
+  // Suma todos los ingredientes del plan y calcula la compra en un súper (o el más barato por producto)
+  function lista(menu, personas, sup) {
+    const tot = {};
+    menu.forEach(rec => rec.ing.forEach(([c, q, u, nom]) => {
+      const p = PREC[c]; const base = p ? p.base : u; const v = convertir(q * personas / 4, u, base, c);
+      if (!tot[c]) tot[c] = { clave: c, nom, base, cant: 0 }; tot[c].cant += v == null ? 0 : v;
+    }));
+    const items = Object.values(tot).map(x => ({ ...x, compra: compra(x.clave, x.cant, x.base, sup) })).filter(x => x.compra);
+    return { items, total: items.reduce((a, x) => a + x.compra.costo, 0), faltan: items.filter(x => x.compra.estimado).length };
+  }
+
+  /* ---------- plan ---------- */
+  function candidatas(tags) { return R.filter(r => tags.every(t => r.tags.includes(t))).filter(r => r.ing.every(([c]) => PREC[c])); }
+  function armarPlan(cfg) {
+    const N = cfg.dias * cfg.comidas, cands = candidatas(cfg.tags);
+    if (!cands.length) return null;
+    cands.forEach(r => r._c = costoReceta(r, cfg.personas));
+    const porCosto = cands.slice().sort((a, b) => a._c - b._c);
+    const maxRep = Math.ceil(N / cands.length);
+    // 1) el menú más barato posible, con variedad
+    let menu = []; for (let i = 0; i < N; i++) menu.push(porCosto[i % porCosto.length]);
+    const totalDe = m => Math.min(...Object.keys(SUPERS).map(s => lista(m, cfg.personas, s).total));
+    let total = totalDe(menu);
+    // 2) si sobra plata, mejora platos (más puntaje) mientras entre en el presupuesto
+    if (total < cfg.presupuesto) {
+      const mejores = cands.slice().sort((a, b) => b.puntaje - a.puntaje || b._c - a._c);
+      let mejoro = true, vueltas = 0;
+      while (mejoro && vueltas++ < 4) {
+        mejoro = false;
+        for (let i = 0; i < menu.length; i++) {
+          for (const r of mejores) {
+            if (r.puntaje <= menu[i].puntaje || menu.filter(x => x === r).length >= maxRep) continue;
+            const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
+            if (t <= cfg.presupuesto) { menu = prueba; total = t; mejoro = true; break; }
+          }
+        }
+      }
+    }
+    // Ordena para no repetir dos días seguidos
+    menu.sort((a, b) => a.id < b.id ? -1 : 1); const orden = []; const pool = menu.slice();
+    while (pool.length) { const i = pool.findIndex(r => !orden.length || r !== orden[orden.length - 1]); orden.push(pool.splice(i < 0 ? 0 : i, 1)[0]); }
+    return { menu: orden, cands, cfg };
+  }
+
+  /* ---------- pantalla ---------- */
+  const cfgActual = () => {
+    const seg = k => document.querySelector(`.seg[data-k="${k}"] .on`);
+    return {
+      presupuesto: +($('plata').value.replace(/\D/g, '')) || 0,
+      personas: +seg('personas').textContent, dias: +seg('dias').textContent, comidas: +seg('comidas').dataset.v,
+      tags: [...document.querySelectorAll('.seg[data-k="tags"] .on')].map(b => b.dataset.v)
+    };
+  };
+  function render() {
+    const { menu, cfg } = plan;
+    const porSuper = Object.keys(SUPERS).map(s => ({ s, ...lista(menu, cfg.personas, s) })).sort((a, b) => a.total - b.total);
+    const comb = lista(menu, cfg.personas, null);
+    if (!superSel) superSel = porSuper[0].s;
+    const sel = superSel === 'comb' ? comb : porSuper.find(x => x.s === superSel);
+    const mejor = porSuper[0], dif = cfg.presupuesto - sel.total, pct = Math.min(100, sel.total / Math.max(cfg.presupuesto, 1) * 100);
+    const comidas = cfg.dias * cfg.comidas;
+    $('resumen').innerHTML = `<div class="big">${plata(sel.total)} <small>de ${plata(cfg.presupuesto)}</small></div>
+      <div class="barra"><i style="width:${pct}%;${dif < 0 ? 'background:#E57373' : ''}"></i></div>
+      <p class="msg">${dif >= 0
+        ? `Te alcanza para <b>${comidas} comidas para ${cfg.personas}</b> y te sobran <b>${plata(dif)}</b>. Sale ${plata(sel.total / comidas / cfg.personas)} por plato.`
+        : `Con el menú más económico, ${comidas} comidas para ${cfg.personas} salen <b>${plata(sel.total)}</b>: te faltan <b>${plata(-dif)}</b>. Probá con menos días o sin preferencias.`}</p>`;
+    const maxT = Math.max(...porSuper.map(x => x.total), comb.total);
+    const fila = (key, nombre, t, extra) => `<button class="sp${superSel === key ? ' on' : ''}" data-s="${key}"><b>${nombre}</b><span class="bb"><i style="width:${t / maxT * 100}%"></i></span><span class="pr">${plata(t)}<small>${extra}</small></span></button>`;
+    $('supers').innerHTML = porSuper.map((x, i) => fila(x.s, SUPERS[x.s], x.total, i === 0 ? 'el más barato' : '+' + plata(x.total - mejor.total) + (x.faltan ? ' · ' + x.faltan + ' estim.' : ''))).join('')
+      + fila('comb', 'Combinando', comb.total, 'lo más barato de cada uno');
+    document.querySelectorAll('.sp').forEach(b => b.onclick = () => { superSel = b.dataset.s; render(); });
+
+    $('menu-sub').textContent = `${comidas} comidas para ${cfg.personas} persona${cfg.personas > 1 ? 's' : ''}. Si un plato no te convence, cambialo.`;
+    $('dias').innerHTML = menu.map((r, i) => {
+      const dia = Math.floor(i / cfg.comidas) + 1, cual = cfg.comidas === 2 ? (i % 2 ? 'Cena' : 'Almuerzo') : 'Cena';
+      return `<div class="dia"><div class="n"><b>Día ${dia}</b>${cual}</div><div class="r">${esc(r.nombre)}<small>${r.tiempo} min · ${plata(r._c / cfg.personas)} por plato</small></div><button class="cambiar" data-i="${i}">Cambiar</button></div>`;
+    }).join('');
+    document.querySelectorAll('.cambiar').forEach(b => b.onclick = () => cambiar(+b.dataset.i));
+
+    const unicas = [...new Set(menu)];
+    $('recetas').innerHTML = unicas.map(r => `<details class="rec"><summary>${esc(r.nombre)}<small>${r.tiempo} min</small></summary><div class="bd">
+      <h4>Ingredientes para ${cfg.personas}</h4><ul>${r.ing.map(([c, q, u, n]) => `<li>${esc(n)}: ${cant(q * cfg.personas / 4, u)}</li>`).join('')}<li>Sal, pimienta y especias</li></ul>
+      <h4>Preparación</h4><ol>${r.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div></details>`).join('');
+
+    const nombreSup = superSel === 'comb' ? 'combinando súpers' : 'en ' + SUPERS[superSel];
+    $('lista-sub').textContent = `Precios ${nombreSup}. Se redondea a envases enteros, por eso puede sobrarte algo para la despensa.`;
+    const grupos = {}; const sec = c => Object.keys(window.SECCION).find(k => window.SECCION[k].includes(c)) || 'Almacén';
+    sel.items.forEach(x => (grupos[sec(x.clave)] = grupos[sec(x.clave)] || []).push(x));
+    const ordenSec = ['Carnicería y pescadería', 'Verdulería', 'Lácteos y frescos', 'Almacén'];
+    $('lista').innerHTML = ordenSec.filter(k => grupos[k]).map(k => `<h5>${k}</h5>` + grupos[k].map(x => {
+      const c = x.compra, det = c.estimado ? 'precio estimado: no lo encontramos en este súper' : (c.suelto ? cant(c.need, c.b) : `${c.envases} × ${esc(c.nombre)}`) + (superSel === 'comb' && c.super ? ' · ' + SUPERS[c.super] : '');
+      return `<label><input type="checkbox"><span>${esc(x.nom)}<small>${cant(x.cant, x.base)} · ${det}</small></span><span class="p">${plata(c.costo)}</span></label>`;
+    }).join('')).join('') + `<div class="tot"><span>Total</span><span>${plata(sel.total)}</span></div>`;
+
+    const txt = 'Lista de compras (' + comidas + ' comidas para ' + cfg.personas + ')\n' + sel.items.map(x => '• ' + x.nom + ': ' + cant(x.cant, x.base)).join('\n') + '\nTotal estimado: ' + plata(sel.total) + '\nArmada en chefprivado.ar/que-cocino';
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    $('copiar').onclick = () => navigator.clipboard.writeText(txt).then(() => { $('copiar').textContent = '¡Copiada!'; setTimeout(() => $('copiar').textContent = 'Copiar lista', 1500); });
+    $('fuente').textContent = `Precios relevados el ${new Date(FECHA + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} en Carrefour, Jumbo, Día y ChangoMás (CABA). Pueden variar según sucursal y promociones. Sal, pimienta y especias no se incluyen.`;
+  }
+  function cant(q, u) {
+    if (u === 'u') return Math.ceil(q * 2) / 2 + (q > 1 ? ' unidades' : ' unidad');
+    if (q < 1) return Math.round(q * 1000 / 10) * 10 + (u === 'l' ? ' ml' : ' g');
+    return (Math.round(q * 10) / 10).toString().replace('.', ',') + (u === 'l' ? ' l' : ' kg');
+  }
+  function cambiar(i) {
+    const usadas = plan.menu.map(r => r.id), actual = plan.menu[i];
+    const alt = plan.cands.filter(r => r !== actual).sort((a, b) => (usadas.includes(a.id) - usadas.includes(b.id)) || Math.abs(a._c - actual._c) - Math.abs(b._c - actual._c));
+    plan.menu[i] = alt[(plan._rot = (plan._rot || 0) + 1) % Math.min(alt.length, 4)] || actual;
+    render();
+  }
+
+  /* ---------- controles ---------- */
+  document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (s.dataset.multi) b.classList.toggle('on'); else { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); }
+  }));
+  $('plata').addEventListener('input', e => { const n = e.target.value.replace(/\D/g, ''); e.target.value = n ? (+n).toLocaleString('es-AR') : ''; });
+  $('armar').onclick = async () => {
+    if (!PREC) { $('armar').disabled = true; $('armar').textContent = 'Cargando precios…'; await listo; $('armar').disabled = false; $('armar').textContent = 'Armar mi menú'; }
+    const cfg = cfgActual();
+    if (cfg.presupuesto < 1000) { $('plata').focus(); return; }
+    plan = armarPlan(cfg); superSel = null;
+    if (!plan) { $('res').style.display = 'block'; $('resumen').innerHTML = '<p class="msg">No tenemos recetas con todas esas preferencias juntas. Probá sacando alguna.</p>'; return; }
+    $('res').style.display = 'block'; render();
+    $('resumen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.celTrack) celTrack('que_cocino_plan', { presupuesto: cfg.presupuesto, personas: cfg.personas, dias: cfg.dias });
+  };
+  const listo = cargarPrecios().then(() => {
+    $('nota-precios').textContent = 'Con precios del ' + new Date(FECHA + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long' }) + ' en Carrefour, Jumbo, Día y ChangoMás.';
+  }).catch(() => { $('nota-precios').textContent = 'No pudimos cargar los precios. Probá de nuevo en un rato.'; });
+})();
+</script>
+</body>
+</html>
