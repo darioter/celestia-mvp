@@ -115,6 +115,20 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
 .chef h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;line-height:1.15}
 .chef p{font-size:14.5px;color:rgba(250,246,239,.78);line-height:1.5}
 .chef a{justify-self:start;background:var(--gd);color:var(--nv);font-weight:600;text-decoration:none;padding:12px 18px;border-radius:12px}
+.chef .jn{display:flex;gap:10px;align-items:baseline;margin-top:2px}
+.chef .jn b{font-family:'DM Serif Display',serif;font-weight:400;font-size:44px;line-height:1;color:var(--gd)}
+.chef .jn span{font-size:15px;color:rgba(250,246,239,.85)}
+.chef table{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.chef td{padding:8px 0;border-bottom:1px solid rgba(250,246,239,.12)}
+.chef td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.chef tr.t td{border:0;font-size:16px;color:var(--gd)}
+.chef .ch{display:flex;gap:6px;flex-wrap:wrap}
+.chef .ch button{border:1px solid rgba(250,246,239,.3);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--cr)}
+.chef .ch button.on{background:var(--gd);border-color:var(--gd);color:var(--nv)}
+.chef .bt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.chef a.wa2{background:#25D366;color:#fff;justify-self:stretch;text-align:center}
+.chef a.mas{background:none;color:rgba(250,246,239,.8);text-decoration:underline;padding:0;font-weight:500;font-size:14px}
+.chef small{font-size:12.5px;color:rgba(250,246,239,.6);line-height:1.45}
 .fuente{font-size:12px;color:var(--mut);margin-top:20px;line-height:1.5}
 .aviso{background:#FFF6E0;border:1px solid #F0DDA8;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.45}
 @media(max-width:520px){.fila{grid-template-columns:1fr}.sp{grid-template-columns:78px 1fr 92px}}
@@ -166,11 +180,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     <div class="lista" id="lista"></div>
     <div class="acc"><a class="btn wa" id="wa" target="_blank" rel="noopener">Mandarme la lista</a><button class="btn sec" id="copiar">Copiar lista</button></div>
 
-    <div class="chef">
-      <h3>¿Y si no tenés tiempo de cocinar?</h3>
-      <p>En una jornada en tu casa cocino 10 a 12 preparaciones y te dejo la semana resuelta, envasada y rotulada. Vos hacés las compras con mi lista o las hago yo.</p>
-      <a href="/chef-semanal" data-l="que-cocino-chef">Conocé Chef semanal</a>
-    </div>
+    <div class="chef" id="chef"></div>
     <p class="fuente" id="fuente"></p>
   </section>
 </main>
@@ -405,7 +415,37 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     const txt = 'Lista de compras (' + comidas + ' comidas para ' + cfg.personas + ')\n' + sel.items.map(x => '• ' + x.nom + ': ' + cant(x.cant, x.base)).join('\n') + '\nTotal estimado: ' + plata(sel.total) + '\nArmada en chefprivado.ar/que-cocino';
     $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     $('copiar').onclick = () => navigator.clipboard.writeText(txt).then(() => { $('copiar').textContent = '¡Copiada!'; setTimeout(() => $('copiar').textContent = 'Copiar lista', 1500); });
+    renderChef(sel.total);
     $('fuente').textContent = `Precios relevados el ${new Date(FECHA + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} en ${listaSupers()} (CABA). Pueden variar según sucursal y promociones. Sal, pimienta y especias no se incluyen.`;
+  }
+
+  /* ---------- Chef semanal: cuántas jornadas hacen falta para cocinar este menú ---------- */
+  // Una jornada (6–7 h) son 10 a 12 preparaciones: unos 6 platos completos y comida para ~4 días (8 comidas de la casa).
+  const HON = p => p <= 2 ? 480000 : p <= 4 ? 552000 : 648000, COMPRAS = 60000, PLATOS_X_JORNADA = 6, COMIDAS_X_JORNADA = 8;
+  let comprasChef = false;
+  function renderChef(ingredientes) {
+    const { menu, cfg } = plan, distintos = new Set(menu).size, comidas = menu.length;
+    const jornadas = Math.max(1, Math.ceil(distintos / PLATOS_X_JORNADA), Math.ceil(comidas / COMIDAS_X_JORNADA));
+    const hon = HON(cfg.personas) * jornadas, comp = comprasChef ? COMPRAS * jornadas : 0, total = hon + comp + ingredientes;
+    const libres = jornadas * COMIDAS_X_JORNADA - comidas;
+    const txt = 'Hola Daro! Armé un menú en chefprivado.ar/que-cocino y quiero que me lo cocines.\n'
+      + `${comidas} comidas para ${cfg.personas} · ${jornadas} jornada${jornadas > 1 ? 's' : ''}\n`
+      + [...new Set(menu)].map(r => '• ' + r.nombre).join('\n')
+      + `\nCompras: ${comprasChef ? 'las hacés vos' : 'las hago yo'}\nHonorario estimado: ${plata(hon + comp)} + ingredientes (~${plata(ingredientes)})`;
+    $('chef').innerHTML = `
+      <h3>¿Y si no tenés tiempo de cocinar? Te lo cocino yo.</h3>
+      <div class="jn"><b>${jornadas}</b><span>jornada${jornadas > 1 ? 's' : ''} de chef semanal para cocinar todo este menú</span></div>
+      <p>Son ${distintos} platos distintos y ${comidas} comidas para ${cfg.personas}. En ${jornadas > 1 ? 'cada jornada' : 'una jornada'} de 6 a 7 horas cocino en tu casa y te dejo todo envasado y rotulado, parte en heladera y parte en freezer.${libres >= 2 ? ` En esa jornada entran unas ${libres} comidas más, si querés sumar.` : ''}</p>
+      <div class="ch"><button class="${comprasChef ? '' : 'on'}" data-c="0">Las compras las hago yo</button><button class="${comprasChef ? 'on' : ''}" data-c="1">Que las haga el chef (+${plata(COMPRAS)})</button></div>
+      <table>
+        <tr><td>Honorario · ${jornadas} jornada${jornadas > 1 ? 's' : ''} para ${cfg.personas <= 2 ? '1 a 2' : cfg.personas <= 4 ? '3 a 4' : '5 a 6'} personas</td><td>${plata(hon)}</td></tr>
+        ${comprasChef ? `<tr><td>Compras</td><td>${plata(comp)}</td></tr>` : ''}
+        <tr><td>Ingredientes de esta lista, al costo</td><td>~${plata(ingredientes)}</td></tr>
+        <tr class="t"><td>Total estimado</td><td>${plata(total)}</td></tr>
+      </table>
+      <small>Viáticos según la zona. El menú final lo ajustamos juntos a tus gustos y restricciones.</small>
+      <div class="bt"><a class="wa2" data-l="que-cocino-chef-wa" href="https://wa.me/5491160410607?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Quiero que me lo cocines</a><a class="mas" href="/chef-semanal" data-l="que-cocino-chef">Cómo funciona</a></div>`;
+    $('chef').querySelectorAll('.ch button').forEach(b => b.onclick = () => { comprasChef = b.dataset.c === '1'; renderChef(ingredientes); });
   }
   function listaSupers() { const n = Object.values(SUPERS); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n.join(''); }
   function cant(q, u) {
