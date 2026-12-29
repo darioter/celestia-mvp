@@ -42,7 +42,7 @@ button{cursor:pointer;border:0;background:none}
 .hd .k i{width:7px;height:7px;border-radius:50%;background:#5DBF87;box-shadow:0 0 0 4px rgba(93,191,135,.2)}
 .nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 .nav a{text-decoration:none}
-.nav .lg{font-family:'DM Serif Display',serif;font-size:20px}
+.nav .lg img{display:block;height:40px;width:auto}
 .nav .lg span{color:var(--gd)}
 .hd h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.02;margin-top:14px;max-width:640px;letter-spacing:-.01em}
 .hd p{font-size:16px;line-height:1.5;color:rgba(250,246,239,.75);margin-top:12px;max-width:560px}
@@ -57,7 +57,17 @@ button{cursor:pointer;border:0;background:none}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{border:1.5px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:14px;background:#fff;transition:all .12s}
 .seg button.on{background:var(--nv);border-color:var(--nv);color:var(--cr)}
-.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg.pers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.seg.pers button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid #E8E0D5;border-radius:16px;padding:12px 4px 10px;background:#fff;box-shadow:0 4px 16px rgba(13,27,42,.05);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.seg.pers button:hover{transform:translateY(-2px);border-color:#E2C97E}
+.seg.pers button.on{background:#FFFBF0;color:var(--ink);border-color:var(--gd);box-shadow:0 0 0 4px rgba(201,168,76,.15)}
+.seg.pers .ppl{display:flex;justify-content:center;align-items:flex-end;height:30px;margin-bottom:2px}
+.seg.pers .ppl svg{width:20px;height:24px;fill:none;stroke:var(--gd);stroke-width:1.8;margin:0 -4px;transition:transform .25s}
+.seg.pers button.on .ppl svg{stroke:#8a6418;transform:translateY(-2px)}
+.seg.pers b{font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;line-height:1}
+.seg.pers small{font-size:11px;color:#8a7a62}
+@media(max-width:520px){.seg.pers{grid-template-columns:repeat(3,1fr)}}
+.fila{display:grid;grid-template-columns:1fr;gap:0}
 .cta{width:100%;margin-top:20px;height:56px;border-radius:16px;background:var(--gd);color:var(--nv);font-weight:600;font-size:17px;transition:transform .12s,background .15s}
 .cta:hover{background:#D8B85A}.cta:active{transform:scale(.98)}
 .cta:disabled{opacity:.6}
@@ -183,7 +193,7 @@ h2{scroll-margin-top:64px}
 <body>
 <header class="hd">
   <div class="w">
-    <nav class="nav"><a class="lg" href="/">Celestia<span>.</span></a><a href="/chef-semanal">Chef semanal →</a></nav>
+    <nav class="nav"><a class="lg" href="/" aria-label="Celestia Chef Privado, ir al inicio"><img src="/img/logo-celestia.webp" width="146" height="40" alt="Celestia Chef Privado"></a><a href="/chef-semanal">Chef semanal →</a></nav>
     <span class="k"><i></i><span id="k-precios">Precios reales de supermercados, actualizados cada lunes</span></span>
     <h1>¿Qué cocino con la plata que tengo?</h1>
     <p>Decinos tu presupuesto y para cuántos días. Te armamos el menú, las recetas y la lista de compras con precios reales de supermercados.</p>
@@ -198,7 +208,7 @@ h2{scroll-margin-top:64px}
     <div class="rapidos" id="rapidos"><button data-v="50000">$50.000</button><button data-v="100000">$100.000</button><button data-v="150000" class="on">$150.000</button><button data-v="250000">$250.000</button></div>
     <div class="medidor" id="medidor" aria-live="polite"><div class="tit"><span>Con ese monto, tu menú es</span><b id="med-n">…</b></div><div class="seg3"><i></i><i></i><i></i></div><div class="lab"><span>Económico</span><span>Casero</span><span>Gourmet</span></div><small id="med-t"></small></div>
     <div class="fila">
-      <div><span class="lbl">Personas</span><div class="seg" data-k="personas"><button>1</button><button class="on">2</button><button>3</button><button>4</button><button>5</button><button>6</button></div></div>
+      <div><span class="lbl">Personas</span><div class="seg pers" data-k="personas"><button data-v="1"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>1</b><small>persona</small></button><button data-v="2" class="on"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>2</b><small>personas</small></button><button data-v="3"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>3</b><small>personas</small></button><button data-v="4"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>4</b><small>personas</small></button><button data-v="5"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>5</b><small>personas</small></button><button data-v="6"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>6</b><small>personas</small></button></div></div>
       <div><span class="lbl">Días</span><div class="seg" data-k="dias"><button>3</button><button>5</button><button class="on">7</button></div></div>
     </div>
     <span class="lbl">Comidas</span>
@@ -415,7 +425,7 @@ h2{scroll-margin-top:64px}
     const seg = k => document.querySelector(`.seg[data-k="${k}"] .on`);
     return {
       presupuesto: +($('plata').value.replace(/\D/g, '')) || 0,
-      personas: +seg('personas').textContent, dias: +seg('dias').textContent, comidas: +seg('comidas').dataset.v,
+      personas: +seg('personas').dataset.v, dias: +seg('dias').textContent, comidas: +seg('comidas').dataset.v,
       tags: [...document.querySelectorAll('.seg[data-k="tags"] .on')].map(b => b.dataset.v)
     };
   };
