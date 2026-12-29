@@ -272,34 +272,61 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
   /* ---------- plan ---------- */
   function candidatas(tags) { return R.filter(r => tags.every(t => r.tags.includes(t))).filter(r => r.ing.every(([c]) => PREC[c])); }
   function armarPlan(cfg) {
-    const N = cfg.dias * cfg.comidas, cands = candidatas(cfg.tags);
+    const pedidas = cfg.dias * cfg.comidas, cands = candidatas(cfg.tags);
     if (!cands.length) return null;
     cands.forEach(r => r._c = costoReceta(r, cfg.personas));
     const porCosto = cands.slice().sort((a, b) => a._c - b._c);
-    const maxRep = Math.ceil(N / cands.length);
-    // 1) el menú más barato posible, con variedad
-    let menu = []; for (let i = 0; i < N; i++) menu.push(porCosto[i % porCosto.length]);
-    const totalDe = m => Math.min(...Object.keys(SUPERS).map(s => lista(m, cfg.personas, s).total));
+    const maxRep = Math.max(2, Math.ceil(pedidas / cands.length));
+    const cuenta = (m, r) => m.filter(x => x === r).length;
+    // Total más bajo posible para ese menú: en un solo súper o combinando
+    const totalDe = m => Math.min(lista(m, cfg.personas, null).total, ...Object.keys(SUPERS).map(s => lista(m, cfg.personas, s).total));
+
+    // 1) Menú lo más barato posible. Arranca por las recetas más económicas y prueba cambios:
+    //    repetir un plato o usar recetas que comparten ingredientes baja el total porque se aprovechan los envases.
+    let menu = []; for (let i = 0; i < pedidas; i++) menu.push(porCosto[i % Math.min(porCosto.length, pedidas)]);
     let total = totalDe(menu);
-    // 2) si sobra plata, mejora platos (más puntaje) mientras entre en el presupuesto
-    if (total < cfg.presupuesto) {
+    const baratas = porCosto.slice(0, 24);
+    for (let pasada = 0; pasada < 3 && total > cfg.presupuesto; pasada++) {
+      let mejoro = false;
+      for (let i = 0; i < menu.length; i++) {
+        let mejor = null, mt = total;
+        for (const r of baratas) {
+          if (r === menu[i] || cuenta(menu, r) >= maxRep) continue;
+          const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
+          if (t < mt - 1) { mejor = r; mt = t; }
+        }
+        if (mejor) { menu[i] = mejor; total = mt; mejoro = true; }
+      }
+      if (!mejoro) break;
+    }
+    const totalCompleto = total;
+
+    // 2) Si aun así no alcanza: se arman las comidas que entran con esa plata (se sacan las más caras)
+    while (total > cfg.presupuesto && menu.length > 1) {
+      let peor = 0, pt = Infinity;
+      menu.forEach((_, i) => { const prueba = menu.filter((_, j) => j !== i); const t = totalDe(prueba); if (t < pt) { pt = t; peor = i; } });
+      menu.splice(peor, 1); total = pt;
+    }
+
+    // 3) Si sobra plata: mejora platos (más puntaje) mientras siga entrando en el presupuesto
+    if (total < cfg.presupuesto && menu.length === pedidas) {
       const mejores = cands.slice().sort((a, b) => b.puntaje - a.puntaje || b._c - a._c);
-      let mejoro = true, vueltas = 0;
-      while (mejoro && vueltas++ < 4) {
-        mejoro = false;
+      for (let vuelta = 0; vuelta < 4; vuelta++) {
+        let mejoro = false;
         for (let i = 0; i < menu.length; i++) {
           for (const r of mejores) {
-            if (r.puntaje <= menu[i].puntaje || menu.filter(x => x === r).length >= maxRep) continue;
+            if (r.puntaje <= menu[i].puntaje || cuenta(menu, r) >= maxRep) continue;
             const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
             if (t <= cfg.presupuesto) { menu = prueba; total = t; mejoro = true; break; }
           }
         }
+        if (!mejoro) break;
       }
     }
-    // Ordena para no repetir dos días seguidos
+    // Ordena para no repetir el mismo plato dos comidas seguidas
     menu.sort((a, b) => a.id < b.id ? -1 : 1); const orden = []; const pool = menu.slice();
     while (pool.length) { const i = pool.findIndex(r => !orden.length || r !== orden[orden.length - 1]); orden.push(pool.splice(i < 0 ? 0 : i, 1)[0]); }
-    return { menu: orden, cands, cfg };
+    return { menu: orden, cands, cfg, pedidas, totalCompleto };
   }
 
   /* ---------- pantalla ---------- */
@@ -315,15 +342,17 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     const { menu, cfg } = plan;
     const porSuper = Object.keys(SUPERS).map(s => ({ s, ...lista(menu, cfg.personas, s) })).sort((a, b) => a.total - b.total);
     const comb = lista(menu, cfg.personas, null);
-    if (!superSel) superSel = porSuper[0].s;
+    if (!superSel) superSel = comb.total < porSuper[0].total - 500 && porSuper[0].total > cfg.presupuesto ? 'comb' : porSuper[0].s;
     const sel = superSel === 'comb' ? comb : porSuper.find(x => x.s === superSel);
     const mejor = porSuper[0], dif = cfg.presupuesto - sel.total, pct = Math.min(100, sel.total / Math.max(cfg.presupuesto, 1) * 100);
-    const comidas = cfg.dias * cfg.comidas;
+    const comidas = menu.length, incompleto = menu.length < plan.pedidas;
     $('resumen').innerHTML = `<div class="big">${plata(sel.total)} <small>de ${plata(cfg.presupuesto)}</small></div>
       <div class="barra"><i style="width:${pct}%;${dif < 0 ? 'background:#E57373' : ''}"></i></div>
-      <p class="msg">${dif >= 0
-        ? `Te alcanza para <b>${comidas} comidas para ${cfg.personas}</b> y te sobran <b>${plata(dif)}</b>. Sale ${plata(sel.total / comidas / cfg.personas)} por plato.`
-        : `Con el menú más económico, ${comidas} comidas para ${cfg.personas} salen <b>${plata(sel.total)}</b>: te faltan <b>${plata(-dif)}</b>. Probá con menos días o sin preferencias.`}</p>`;
+      <p class="msg">${incompleto
+        ? `Con ${plata(cfg.presupuesto)} te alcanza para <b>${comidas} de las ${plan.pedidas} comidas</b>, con las recetas más económicas. Para completarlas necesitás unos <b>${plata(plan.totalCompleto - cfg.presupuesto)}</b> más.`
+        : dif >= 0
+          ? `Te alcanza para <b>${comidas} comidas para ${cfg.personas}</b>${dif > 500 ? ` y te sobran <b>${plata(dif)}</b>` : ''}. Sale ${plata(sel.total / comidas / cfg.personas)} por plato.`
+          : `En este súper te pasás por <b>${plata(-dif)}</b>. Elegí el más barato de la lista.`}</p>`;
     const maxT = Math.max(...porSuper.map(x => x.total), comb.total);
     const fila = (key, nombre, t, extra) => `<button class="sp${superSel === key ? ' on' : ''}" data-s="${key}"><b>${nombre}</b><span class="bb"><i style="width:${t / maxT * 100}%"></i></span><span class="pr">${plata(t)}<small>${extra}</small></span></button>`;
     $('supers').innerHTML = porSuper.map((x, i) => fila(x.s, SUPERS[x.s], x.total, i === 0 ? 'el más barato' : '+' + plata(x.total - mejor.total) + (x.faltan ? ' · ' + x.faltan + ' estim.' : ''))).join('')
