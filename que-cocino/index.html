@@ -93,7 +93,7 @@ h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin:34
 .dia .n b{display:block;font-size:15px;color:var(--ink)}
 .dia .r{font-weight:500;font-size:15px;line-height:1.25}
 .dia .r small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:2px}
-.cambiar{font-size:12.5px;color:var(--gdk);border:1.5px solid var(--ln);border-radius:999px;padding:6px 11px;background:#fff}
+.cambiar{font-size:12px;color:var(--gdk);border:1.5px solid var(--ln);border-radius:999px;padding:5px 10px;background:#fff;white-space:nowrap;flex:none}
 details.rec{background:#fff;border-radius:16px;margin-bottom:8px;overflow:hidden}
 details.rec summary{list-style:none;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:500}
 details.rec summary::-webkit-details-marker{display:none}
@@ -156,7 +156,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
 .dia .n{font-size:11.5px;text-transform:none}
 .dia .n b{display:inline;font-size:12px;color:var(--gdk);margin-right:4px}
 .dia .r{grid-column:2}
-.dia .pie{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:10px;border-top:1px solid #F3EEE3;font-size:12.5px;color:var(--mut)}
+.dia .pie{grid-column:1/-1;display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:6px;padding-top:10px;border-top:1px solid #F3EEE3;font-size:12.5px;color:var(--mut)}
 .dia.flash{animation:flash .6s}
 @keyframes flash{from{background:#FFF3D1}to{background:#fff}}
 /* aparición de resultados */
@@ -581,7 +581,7 @@ h2{scroll-margin-top:64px}
     if (window.celTrack && plan) celTrack('que_cocino_plan', { presupuesto: plan.cfg.presupuesto, personas: plan.cfg.personas, dias: plan.cfg.dias });
   };
   // Pestañas: marca la sección visible. Barra fija: aparece cuando el formulario sale de pantalla.
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '0px 0px -70% 0px' });
   ['t-res', 't-sup', 't-menu', 't-rec', 't-lista', 't-chef'].forEach(id => $(id) && io.observe($(id)));
   new IntersectionObserver(([en]) => $('fija').classList.toggle('on', !en.isIntersecting && !!plan)).observe(document.querySelector('.form'));
   const listo = cargarPrecios().then(() => {
