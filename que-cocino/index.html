@@ -435,7 +435,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     $('chef').innerHTML = `
       <h3>¿Y si no tenés tiempo de cocinar? Te lo cocino yo.</h3>
       <div class="jn"><b>${jornadas}</b><span>jornada${jornadas > 1 ? 's' : ''} de chef semanal para cocinar todo este menú</span></div>
-      <p>Son ${distintos} platos distintos y ${comidas} comidas para ${cfg.personas}. En ${jornadas > 1 ? 'cada jornada' : 'una jornada'} de 6 a 7 horas cocino en tu casa y te dejo todo envasado y rotulado, parte en heladera y parte en freezer.${libres >= 2 ? ` En esa jornada entran unas ${libres} comidas más, si querés sumar.` : ''}</p>
+      <p>Son ${distintos} platos distintos y ${comidas} comidas para ${cfg.personas}. En ${jornadas > 1 ? 'cada jornada' : 'una jornada'} de 6 a 7 horas cocino en tu casa y te dejo todo envasado y rotulado, parte en heladera y parte en freezer.${libres >= 2 ? ` En ${jornadas > 1 ? 'esas jornadas' : 'esa jornada'} entran unas ${libres} comidas más, si querés sumar.` : ''}</p>
       <div class="ch"><button class="${comprasChef ? '' : 'on'}" data-c="0">Las compras las hago yo</button><button class="${comprasChef ? 'on' : ''}" data-c="1">Que las haga el chef (+${plata(COMPRAS)})</button></div>
       <table>
         <tr><td>Honorario · ${jornadas} jornada${jornadas > 1 ? 's' : ''} para ${cfg.personas <= 2 ? '1 a 2' : cfg.personas <= 4 ? '3 a 4' : '5 a 6'} personas</td><td>${plata(hon)}</td></tr>
