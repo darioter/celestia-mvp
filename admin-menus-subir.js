@@ -13,7 +13,7 @@
   var ESTILOS = window.CELESTIA_ESTILOS || [];
   var PASOS = window.CELESTIA_PASOS || { 3: ['Entrada', 'Principal', 'Postre'], 7: ['Bienvenida', 'Entrada fría', 'Entrada caliente', 'Intermedio', 'Principal', 'Pre-postre', 'Postre'] };
   var SUBIDOS = 'cel_menus_subidos';
-  var SUPN = { jumbo: 'Jumbo', carrefour: 'Carrefour', dia: 'Día', changomas: 'ChangoMás', newgarden: 'New Garden' };
+  var SUPN = { jumbo: 'Jumbo', carrefour: 'Carrefour', dia: 'Día', changomas: 'ChangoMás', disco: 'Disco', vea: 'Vea', newgarden: 'New Garden' };
   var SUPS = ['jumbo', 'carrefour', 'newgarden']; // dónde se buscan y siguen los ingredientes nuevos (New Garden = dietética: tofu, frutos secos, semillas…)
   function db() { return typeof supa !== 'undefined' ? supa : null; }
 
