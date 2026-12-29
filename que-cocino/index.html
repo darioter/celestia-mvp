@@ -376,7 +376,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     if ($('subir')) $('subir').onclick = () => { $('plata').value = plan.subir.monto.toLocaleString('es-AR'); $('armar').click(); };
     const maxT = Math.max(...porSuper.map(x => x.total), comb.total);
     const fila = (key, nombre, t, extra) => `<button class="sp${superSel === key ? ' on' : ''}" data-s="${key}"><b>${nombre}</b><span class="bb"><i style="width:${t / maxT * 100}%"></i></span><span class="pr">${plata(t)}<small>${extra}</small></span></button>`;
-    $('supers').innerHTML = porSuper.map((x, i) => fila(x.s, SUPERS[x.s], x.total, i === 0 ? 'el más barato' : '+' + plata(x.total - mejor.total) + (x.faltan ? ' · ' + x.faltan + ' estim.' : ''))).join('')
+    $('supers').innerHTML = porSuper.map((x, i) => fila(x.s, SUPERS[x.s], x.total, (i === 0 ? 'el más barato' : '+' + plata(x.total - mejor.total)) + (x.faltan ? ' · ' + x.faltan + ' estim.' : ''))).join('')
       + fila('comb', 'Combinando', comb.total, 'lo más barato de cada uno');
     document.querySelectorAll('.sp').forEach(b => b.onclick = () => { superSel = b.dataset.s; render(); });
 
