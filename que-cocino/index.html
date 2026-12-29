@@ -72,6 +72,10 @@ h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin:34
 .barra i{display:block;height:100%;background:var(--gd);border-radius:5px}
 .resumen .msg{font-size:14.5px;line-height:1.45;color:rgba(250,246,239,.85)}
 .resumen .msg b{color:var(--gd)}
+.nivel{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;margin-bottom:12px;letter-spacing:.02em}
+.nivel.n3{background:var(--gd);color:var(--nv)}.nivel.n2{background:rgba(250,246,239,.16);color:var(--cr)}.nivel.n1{background:rgba(250,246,239,.08);color:rgba(250,246,239,.8)}
+.subir{display:block;width:100%;margin-top:14px;text-align:left;background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.45);color:var(--cr);border-radius:12px;padding:11px 14px;font-size:14px}
+.subir b{color:var(--gd)}
 .supers{display:grid;gap:8px}
 .sp{display:grid;grid-template-columns:96px 1fr 104px;align-items:center;gap:10px;background:#fff;border:1.5px solid transparent;border-radius:14px;padding:10px 12px;text-align:left;transition:border-color .15s}
 .sp.on{border-color:var(--gd)}
@@ -129,7 +133,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
 <main class="w">
   <section class="form" aria-label="Tu presupuesto">
     <label class="lbl" for="plata" style="margin-top:0">¿Cuánto querés gastar en el súper?</label>
-    <div class="plata"><span>$</span><input id="plata" inputmode="numeric" autocomplete="off" value="80.000" aria-label="Presupuesto en pesos"></div>
+    <div class="plata"><span>$</span><input id="plata" inputmode="numeric" autocomplete="off" value="150.000" aria-label="Presupuesto en pesos"></div>
     <div class="fila">
       <div><span class="lbl">Personas</span><div class="seg" data-k="personas"><button>1</button><button class="on">2</button><button>3</button><button>4</button><button>5</button><button>6</button></div></div>
       <div><span class="lbl">Días</span><div class="seg" data-k="dias"><button>3</button><button>5</button><button class="on">7</button></div></div>
@@ -271,47 +275,59 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
 
   /* ---------- plan ---------- */
   function candidatas(tags) { return R.filter(r => tags.every(t => r.tags.includes(t))).filter(r => r.ing.every(([c]) => PREC[c])); }
+  // Nivel de cada receta: 3 Gourmet (elaborada), 2 Casero, 1 Económico (básica)
+  const NIVELES = { 3: 'Gourmet', 2: 'Casero', 1: 'Económico' };
+  const nivel = r => r.tags.includes('elaborada') || r.puntaje >= 5 ? 3 : (r.tags.includes('basica') || r.puntaje <= 2 ? 1 : 2);
+
   function armarPlan(cfg) {
     const pedidas = cfg.dias * cfg.comidas, cands = candidatas(cfg.tags);
     if (!cands.length) return null;
-    cands.forEach(r => r._c = costoReceta(r, cfg.personas));
-    const porCosto = cands.slice().sort((a, b) => a._c - b._c);
-    const maxRep = Math.max(2, Math.ceil(pedidas / cands.length));
+    cands.forEach(r => { r._c = costoReceta(r, cfg.personas); r._n = nivel(r); });
     const cuenta = (m, r) => m.filter(x => x === r).length;
     // Total más bajo posible para ese menú: en un solo súper o combinando
     const totalDe = m => Math.min(lista(m, cfg.personas, null).total, ...Object.keys(SUPERS).map(s => lista(m, cfg.personas, s).total));
 
-    // 1) Menú lo más barato posible. Arranca por las recetas más económicas y prueba cambios:
-    //    repetir un plato o usar recetas que comparten ingredientes baja el total porque se aprovechan los envases.
-    let menu = []; for (let i = 0; i < pedidas; i++) menu.push(porCosto[i % Math.min(porCosto.length, pedidas)]);
-    let total = totalDe(menu);
-    const baratas = porCosto.slice(0, 24);
-    for (let pasada = 0; pasada < 3 && total > cfg.presupuesto; pasada++) {
-      let mejoro = false;
-      for (let i = 0; i < menu.length; i++) {
-        let mejor = null, mt = total;
-        for (const r of baratas) {
-          if (r === menu[i] || cuenta(menu, r) >= maxRep) continue;
-          const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
-          if (t < mt - 1) { mejor = r; mt = t; }
+    // Menú más barato posible con un grupo de recetas. Repetir platos o usar recetas que comparten
+    // ingredientes baja el total porque se aprovechan los envases.
+    function minimizar(pool) {
+      const porCosto = pool.slice().sort((a, b) => a._c - b._c), maxRep = Math.max(2, Math.ceil(pedidas / pool.length));
+      let menu = []; for (let i = 0; i < pedidas; i++) menu.push(porCosto[i % Math.min(porCosto.length, pedidas)]);
+      let total = totalDe(menu); const baratas = porCosto.slice(0, 20);
+      for (let pasada = 0; pasada < 2; pasada++) {
+        let mejoro = false;
+        for (let i = 0; i < menu.length; i++) {
+          let mejor = null, mt = total;
+          for (const r of baratas) {
+            if (r === menu[i] || cuenta(menu, r) >= maxRep) continue;
+            const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
+            if (t < mt - 1) { mejor = r; mt = t; }
+          }
+          if (mejor) { menu[i] = mejor; total = mt; mejoro = true; }
         }
-        if (mejor) { menu[i] = mejor; total = mt; mejoro = true; }
+        if (!mejoro) break;
       }
-      if (!mejoro) break;
+      return { menu, total, pool, maxRep };
     }
+    // Grupo de recetas de cada nivel (si hay pocas con esas preferencias, suma las del nivel de abajo)
+    const grupo = L => { let g = cands.filter(r => r._n === L); if (g.length < 4) g = cands.filter(r => r._n === L || r._n === L - 1 || (L === 1 && r._n === 2)); return g; };
+    const minimos = {};
+    [3, 2, 1].forEach(L => { const g = grupo(L); if (g.length) minimos[L] = minimizar(g); });
+
+    // El nivel más alto que entra en el presupuesto
+    let L = [3, 2, 1].find(n => minimos[n] && minimos[n].total <= cfg.presupuesto) || 1;
+    let { menu, total, pool, maxRep } = minimos[L] || minimizar(cands);
     const totalCompleto = total;
 
-    // 2) Si aun así no alcanza: se arman las comidas que entran con esa plata (se sacan las más caras)
+    // Si ni el nivel económico entra: se arman las comidas que alcanzan (se sacan las más caras)
     while (total > cfg.presupuesto && menu.length > 1) {
       let peor = 0, pt = Infinity;
       menu.forEach((_, i) => { const prueba = menu.filter((_, j) => j !== i); const t = totalDe(prueba); if (t < pt) { pt = t; peor = i; } });
       menu.splice(peor, 1); total = pt;
     }
-
-    // 3) Si sobra plata: mejora platos (más puntaje) mientras siga entrando en el presupuesto
+    // Si sobra plata: mejora platos dentro del mismo nivel, mientras entre en el presupuesto
     if (total < cfg.presupuesto && menu.length === pedidas) {
-      const mejores = cands.slice().sort((a, b) => b.puntaje - a.puntaje || b._c - a._c);
-      for (let vuelta = 0; vuelta < 4; vuelta++) {
+      const mejores = pool.slice().sort((a, b) => b.puntaje - a.puntaje || b._c - a._c);
+      for (let vuelta = 0; vuelta < 3; vuelta++) {
         let mejoro = false;
         for (let i = 0; i < menu.length; i++) {
           for (const r of mejores) {
@@ -323,10 +339,13 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
         if (!mejoro) break;
       }
     }
+    // Lo que falta para subir al nivel siguiente
+    const sig = [L + 1, L + 2].find(n => minimos[n]);
+    const subir = sig ? { nivel: sig, monto: Math.ceil(minimos[sig].total / 1000) * 1000 } : null;
     // Ordena para no repetir el mismo plato dos comidas seguidas
-    menu.sort((a, b) => a.id < b.id ? -1 : 1); const orden = []; const pool = menu.slice();
-    while (pool.length) { const i = pool.findIndex(r => !orden.length || r !== orden[orden.length - 1]); orden.push(pool.splice(i < 0 ? 0 : i, 1)[0]); }
-    return { menu: orden, cands, cfg, pedidas, totalCompleto };
+    menu.sort((a, b) => a.id < b.id ? -1 : 1); const orden = []; const lote = menu.slice();
+    while (lote.length) { const i = lote.findIndex(r => !orden.length || r !== orden[orden.length - 1]); orden.push(lote.splice(i < 0 ? 0 : i, 1)[0]); }
+    return { menu: orden, cands, cfg, pedidas, totalCompleto, nivel: L, subir };
   }
 
   /* ---------- pantalla ---------- */
@@ -346,13 +365,15 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     const sel = superSel === 'comb' ? comb : porSuper.find(x => x.s === superSel);
     const mejor = porSuper[0], dif = cfg.presupuesto - sel.total, pct = Math.min(100, sel.total / Math.max(cfg.presupuesto, 1) * 100);
     const comidas = menu.length, incompleto = menu.length < plan.pedidas;
-    $('resumen').innerHTML = `<div class="big">${plata(sel.total)} <small>de ${plata(cfg.presupuesto)}</small></div>
+    const sube = plan.subir && !incompleto ? `<button class="subir" id="subir">Con ${plata(plan.subir.monto)} tu menú pasa a nivel <b>${NIVELES[plan.subir.nivel]}</b> →</button>` : '';
+    $('resumen').innerHTML = `<span class="nivel n${plan.nivel}">Menú ${NIVELES[plan.nivel]}</span><div class="big">${plata(sel.total)} <small>de ${plata(cfg.presupuesto)}</small></div>
       <div class="barra"><i style="width:${pct}%;${dif < 0 ? 'background:#E57373' : ''}"></i></div>
       <p class="msg">${incompleto
         ? `Con ${plata(cfg.presupuesto)} te alcanza para <b>${comidas} de las ${plan.pedidas} comidas</b>, con las recetas más económicas. Para completarlas necesitás unos <b>${plata(plan.totalCompleto - cfg.presupuesto)}</b> más.`
         : dif >= 0
           ? `Te alcanza para <b>${comidas} comidas para ${cfg.personas}</b>${dif > 500 ? ` y te sobran <b>${plata(dif)}</b>` : ''}. Sale ${plata(sel.total / comidas / cfg.personas)} por plato.`
-          : `En este súper te pasás por <b>${plata(-dif)}</b>. Elegí el más barato de la lista.`}</p>`;
+          : `En este súper te pasás por <b>${plata(-dif)}</b>. Elegí el más barato de la lista.`}</p>${sube}`;
+    if ($('subir')) $('subir').onclick = () => { $('plata').value = plan.subir.monto.toLocaleString('es-AR'); $('armar').click(); };
     const maxT = Math.max(...porSuper.map(x => x.total), comb.total);
     const fila = (key, nombre, t, extra) => `<button class="sp${superSel === key ? ' on' : ''}" data-s="${key}"><b>${nombre}</b><span class="bb"><i style="width:${t / maxT * 100}%"></i></span><span class="pr">${plata(t)}<small>${extra}</small></span></button>`;
     $('supers').innerHTML = porSuper.map((x, i) => fila(x.s, SUPERS[x.s], x.total, i === 0 ? 'el más barato' : '+' + plata(x.total - mejor.total) + (x.faltan ? ' · ' + x.faltan + ' estim.' : ''))).join('')
