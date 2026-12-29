@@ -3855,10 +3855,16 @@ function setFiltroSemanal(estado, btn) {
   renderSemanal();
 }
 
+let semanalFirma = null;
 async function cargarSemanal() {
-  document.getElementById('semanal-grid').innerHTML = '<div class="loading">Cargando...</div>';
+  const grid = document.getElementById('semanal-grid');
+  if (semanalFirma === null) grid.innerHTML = '<div class="loading">Cargando...</div>';
   const { data, error } = await supa.from('reservas').select('*').eq('tipo', 'semanal').order('fecha', { ascending: true });
-  if (error) { document.getElementById('semanal-grid').innerHTML = '<div class="loading">Error al cargar</div>'; return; }
+  if (error) { if (semanalFirma === null) grid.innerHTML = '<div class="loading">Error al cargar</div>'; return; }
+  // El refresco automático (cada 5 s) solo vuelve a dibujar si algo cambió: así no parpadea
+  const firma = JSON.stringify(data || []);
+  if (firma === semanalFirma) return;
+  semanalFirma = firma;
   todasSemanal = data || [];
   renderSemanal();
 }
