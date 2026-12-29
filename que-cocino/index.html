@@ -215,7 +215,8 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     });
     const out = {};
     Object.entries(by).forEach(([clave, list]) => {
-      const base = list[0].b;
+      // Unidad base: kilo o litro si algún súper lo vende así (mejor para comparar); si no, unidades
+      const base = (list.find(x => x.b !== 'u') || list[0]).b;
       list.forEach(x => { const q = convertir(x.q, x.b, base, clave); x.unit = q ? x.precio / q : null; });
       const us = list.map(x => x.unit).filter(Boolean).sort((a, b) => a - b);
       if (!us.length) return;
@@ -329,7 +330,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     $('menu-sub').textContent = `${comidas} comidas para ${cfg.personas} persona${cfg.personas > 1 ? 's' : ''}. Si un plato no te convence, cambialo.`;
     $('dias').innerHTML = menu.map((r, i) => {
       const dia = Math.floor(i / cfg.comidas) + 1, cual = cfg.comidas === 2 ? (i % 2 ? 'Cena' : 'Almuerzo') : 'Cena';
-      return `<div class="dia"><div class="n"><b>Día ${dia}</b>${cual}</div><div class="r">${esc(r.nombre)}<small>${r.tiempo} min · ${plata(r._c / cfg.personas)} por plato</small></div><button class="cambiar" data-i="${i}">Cambiar</button></div>`;
+      return `<div class="dia"><div class="n"><b>Día ${dia}</b>${cual}</div><div class="r">${esc(r.nombre)}<small>${r.tiempo} min · ≈ ${plata(r._c / cfg.personas)} por plato</small></div><button class="cambiar" data-i="${i}">Cambiar</button></div>`;
     }).join('');
     document.querySelectorAll('.cambiar').forEach(b => b.onclick = () => cambiar(+b.dataset.i));
 
@@ -354,7 +355,7 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
     $('fuente').textContent = `Precios relevados el ${new Date(FECHA + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} en Carrefour, Jumbo, Día y ChangoMás (CABA). Pueden variar según sucursal y promociones. Sal, pimienta y especias no se incluyen.`;
   }
   function cant(q, u) {
-    if (u === 'u') return Math.ceil(q * 2) / 2 + (q > 1 ? ' unidades' : ' unidad');
+    if (u === 'u') { const n = Math.max(1, Math.ceil(q - 0.05)); return n + (n > 1 ? ' unidades' : ' unidad'); }
     if (q < 1) return Math.round(q * 1000 / 10) * 10 + (u === 'l' ? ' ml' : ' g');
     return (Math.round(q * 10) / 10).toString().replace('.', ',') + (u === 'l' ? ' l' : ' kg');
   }
