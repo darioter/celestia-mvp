@@ -323,6 +323,7 @@ h2{scroll-margin-top:64px}
 <div class="fija" id="fija"><div class="in"><div><b id="fija-t">$0</b><small id="fija-s"></small></div><a href="#t-lista">Ver lista</a></div></div>
 
 <script src="/js/recetas-base.js"></script>
+<script src="/js/recetas-mas.js"></script>
 <script>
 (function () {
   const SUPA_URL = 'https://qolpnuscpmzqeacshfvu.supabase.co';
@@ -437,15 +438,19 @@ h2{scroll-margin-top:64px}
     // Menú más barato posible con un grupo de recetas. Repetir platos o usar recetas que comparten
     // ingredientes baja el total porque se aprovechan los envases.
     function minimizar(pool) {
-      const porCosto = pool.slice().sort((a, b) => a._c - b._c), maxRep = Math.max(2, Math.ceil(pedidas / pool.length));
-      let menu = []; for (let i = 0; i < pedidas; i++) menu.push(porCosto[i % Math.min(porCosto.length, pedidas)]);
+      const porCosto = pool.slice().sort((a, b) => a._c - b._c), maxRep = Math.ceil(pedidas / pool.length); // 1 = ningún plato se repite si hay recetas suficientes
+      // Variedad: ningún plato repetido y no más de un tercio del menú con la misma base (carne, pollo, pescado, pasta…)
+      const maxCat = Math.max(2, Math.ceil(pedidas / 3));
+      const entra = (m, i, r) => cuenta(m, r) < maxRep && m.filter((x, j) => j !== i && icono(x) === icono(r)).length < maxCat;
+      let menu = [];
+      for (let i = 0; i < pedidas; i++) menu.push(porCosto.find(r => entra(menu, -1, r)) || porCosto.find(r => cuenta(menu, r) < maxRep) || porCosto[i % porCosto.length]);
       let total = totalDe(menu); const baratas = porCosto.slice(0, 20);
       for (let pasada = 0; pasada < 2; pasada++) {
         let mejoro = false;
         for (let i = 0; i < menu.length; i++) {
           let mejor = null, mt = total;
           for (const r of baratas) {
-            if (r === menu[i] || cuenta(menu, r) >= maxRep) continue;
+            if (r === menu[i] || !entra(menu, i, r)) continue;
             const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
             if (t < mt - 1) { mejor = r; mt = t; }
           }
@@ -453,16 +458,16 @@ h2{scroll-margin-top:64px}
         }
         if (!mejoro) break;
       }
-      return { menu, total, pool, maxRep };
+      return { menu, total, pool, maxRep, entra };
     }
     // Grupo de recetas de cada nivel (si hay pocas con esas preferencias, suma las del nivel de abajo)
-    const grupo = L => { let g = cands.filter(r => r._n === L); if (g.length < 4) g = cands.filter(r => r._n === L || r._n === L - 1 || (L === 1 && r._n === 2)); return g; };
+    const grupo = L => { let g = cands.filter(r => r._n === L); if (g.length < Math.min(pedidas, 8)) g = cands.filter(r => r._n === L || r._n === L - 1 || (L === 1 && r._n === 2)); return g; };
     const minimos = {};
     [3, 2, 1].forEach(L => { const g = grupo(L); if (g.length) minimos[L] = minimizar(g); });
 
     // El nivel más alto que entra en el presupuesto
     let L = [3, 2, 1].find(n => minimos[n] && minimos[n].total <= cfg.presupuesto) || 1;
-    let { menu, total, pool, maxRep } = minimos[L] || minimizar(cands);
+    let { menu, total, pool, maxRep, entra } = minimos[L] || minimizar(cands);
     const totalCompleto = total;
 
     // Si ni el nivel económico entra: se arman las comidas que alcanzan (se sacan las más caras)
@@ -478,7 +483,7 @@ h2{scroll-margin-top:64px}
         let mejoro = false;
         for (let i = 0; i < menu.length; i++) {
           for (const r of mejores) {
-            if (r.puntaje <= menu[i].puntaje || cuenta(menu, r) >= maxRep) continue;
+            if (r.puntaje <= menu[i].puntaje || !entra(menu, i, r)) continue;
             const prueba = menu.slice(); prueba[i] = r; const t = totalDe(prueba);
             if (t <= cfg.presupuesto) { menu = prueba; total = t; mejoro = true; break; }
           }
