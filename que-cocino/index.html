@@ -186,6 +186,70 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
 .fija a{margin-left:auto;background:var(--gd);color:var(--nv);font-weight:600;text-decoration:none;border-radius:12px;padding:11px 16px;font-size:14px}
 h2{scroll-margin-top:64px}
 @media (prefers-reduced-motion:reduce){#res.vis *{animation:none!important}.dia:hover{transform:none}}
+
+/* ---------- calculador compacto: entra en una pantalla ---------- */
+.hd{padding:14px 0 54px}
+.hd .k{margin-top:18px}
+.hd h1{font-size:clamp(30px,6vw,48px);margin-top:10px}
+.hd p{font-size:15px;margin-top:8px}
+.form{padding:18px 18px 14px;margin-top:-40px}
+.ft{display:flex;justify-content:space-between;align-items:center}
+.ft .lbl{margin:0}
+.niv{font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:var(--cr2);color:var(--ink);transition:background .3s,color .3s}
+.niv.n3{background:var(--gd);color:var(--nv)}.niv.n2{background:var(--nv);color:var(--cr)}
+.plata{margin-top:8px;padding:2px 14px}
+.plata span{font-size:24px}.plata input{font-size:28px;padding:6px 0}
+.sl{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:6px 0 0;--p:50%;cursor:pointer}
+.sl::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gd) var(--p),var(--ln) var(--p))}
+.sl::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gd) var(--p),var(--ln) var(--p))}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--gd);box-shadow:0 2px 8px rgba(13,27,42,.25);margin-top:-9px;transition:transform .15s}
+.sl::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--gd);box-shadow:0 2px 8px rgba(13,27,42,.25)}
+.sl:active::-webkit-slider-thumb{transform:scale(1.15)}
+.sl:focus-visible{outline:none}.sl:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(201,168,76,.35)}
+.med{display:flex;align-items:center;gap:10px;margin-top:2px}
+.med .seg3{display:grid;grid-template-columns:repeat(3,22px);gap:3px;flex:none}
+.med .seg3 i{height:5px;border-radius:3px;background:var(--ln);transition:background .35s}
+.med .seg3 i.on{background:var(--gd)}
+.med small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{margin-top:10px;padding-top:10px;border-top:1px solid #F1EBDF}
+.ch{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.ch label,.ch .lb{flex:none}
+.ch b{margin-left:auto;font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;min-width:22px;text-align:right;line-height:1}
+.ppl{display:flex;align-items:flex-end;margin-left:auto}
+.ppl svg{width:19px;height:22px;fill:none;stroke:var(--gd);stroke-width:1.8;margin:0 -3px;opacity:.22;transition:opacity .25s,transform .25s,stroke .25s}
+.ppl svg.on{opacity:1;stroke:#8a6418;transform:translateY(-2px)}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:600;background:var(--cr);color:#B9AD97;transition:background .2s,color .2s}
+.dots i.on{background:var(--nv);color:var(--cr)}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--cr);border-radius:12px;padding:3px;margin-top:8px}
+.sw label{position:relative;z-index:1;text-align:center;cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw span{display:block;padding:8px 4px;font-size:13.5px;border-radius:9px;transition:color .25s}
+.sw input:checked+span{color:var(--cr);font-weight:600}
+.sw input:focus-visible+span{outline:2px solid var(--gd)}
+.sw i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:var(--nv);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.sw:has(label:nth-child(2) input:checked) i{transform:translateX(100%)}
+.tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tg label{cursor:pointer}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;border-radius:999px;padding:5px 9px;border:1.5px solid var(--ln);background:#fff;transition:all .2s}
+.tg span::before{content:'';width:8px;height:8px;border-radius:50%;border:1.5px solid #C8BCA6;transition:all .2s}
+.tg input:checked+span{border-color:var(--gd);background:#FFFBF0}
+.tg input:checked+span::before{background:var(--gd);border-color:var(--gd)}
+.tg input:focus-visible+span{outline:2px solid var(--gd)}
+.ver{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--nv);color:var(--cr);border-radius:16px;padding:12px 14px 12px 16px;text-decoration:none;transition:transform .12s}
+.ver:active{transform:scale(.98)}
+.ver b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;line-height:1.05}
+.ver small{display:block;font-size:12px;color:rgba(250,246,239,.7)}
+.ver .fl{flex:none;background:var(--gd);color:var(--nv);font-weight:600;font-size:14px;border-radius:11px;padding:10px 13px}
+.nota{margin-top:8px;font-size:11.5px}
+@media(max-width:600px){.hd p{display:none}.hd{padding-bottom:50px}.hd h1{font-size:30px}.hd .k{font-size:11.5px;margin-top:14px}.nav .lg img{height:34px}}
+@media(min-width:900px){.w{max-width:980px}.hd h1{max-width:none}.hd{padding-bottom:58px}
+.form{display:grid;grid-template-columns:1fr 1.15fr;column-gap:34px;padding:24px 28px 18px}
+.col-a{display:flex;flex-direction:column}.col-a .plata input{font-size:40px}.col-a .plata span{font-size:32px}
+.col-b .ctl:first-child{margin-top:0;padding-top:0;border:0}
+.form>.ver,.form>.nota{grid-column:1/-1}
+.col-a .ver-in{margin-top:auto}}
 @media(max-width:520px){.fila{grid-template-columns:1fr}.sp{grid-template-columns:78px 1fr 92px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -201,21 +265,33 @@ h2{scroll-margin-top:64px}
 </header>
 
 <main class="w">
-  <section class="form" aria-label="Tu presupuesto">
-    <label class="lbl" for="plata" style="margin-top:0">¿Cuánto querés gastar en el súper?</label>
+  <section class="form" aria-label="Armá tu menú">
+    <div class="col-a">
+    <div class="ft"><label class="lbl" for="plata">Presupuesto para el súper</label><span class="niv" id="med-n">…</span></div>
     <div class="plata"><span>$</span><input id="plata" inputmode="numeric" autocomplete="off" value="150.000" aria-label="Presupuesto en pesos"></div>
-    <input type="range" class="rango" id="rango" min="20000" max="500000" step="5000" value="150000" aria-label="Presupuesto">
-    <div class="rapidos" id="rapidos"><button data-v="50000">$50.000</button><button data-v="100000">$100.000</button><button data-v="150000" class="on">$150.000</button><button data-v="250000">$250.000</button></div>
-    <div class="medidor" id="medidor" aria-live="polite"><div class="tit"><span>Con ese monto, tu menú es</span><b id="med-n">…</b></div><div class="seg3"><i></i><i></i><i></i></div><div class="lab"><span>Económico</span><span>Casero</span><span>Gourmet</span></div><small id="med-t"></small></div>
-    <div class="fila">
-      <div><span class="lbl">Personas</span><div class="seg pers" data-k="personas"><button data-v="1"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>1</b><small>persona</small></button><button data-v="2" class="on"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>2</b><small>personas</small></button><button data-v="3"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>3</b><small>personas</small></button><button data-v="4"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>4</b><small>personas</small></button><button data-v="5"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>5</b><small>personas</small></button><button data-v="6"><span class="ppl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b>6</b><small>personas</small></button></div></div>
-      <div><span class="lbl">Días</span><div class="seg" data-k="dias"><button>3</button><button>5</button><button class="on">7</button></div></div>
+    <input type="range" class="sl" id="rango" min="20000" max="500000" step="5000" value="150000" aria-label="Presupuesto">
+    <div class="med" id="medidor" aria-live="polite"><div class="seg3"><i></i><i></i><i></i></div><small id="med-t"></small></div>
     </div>
-    <span class="lbl">Comidas</span>
-    <div class="seg" data-k="comidas"><button class="on" data-v="1">Solo la cena</button><button data-v="2">Almuerzo y cena</button></div>
-    <span class="lbl">Preferencias <small style="font-weight:400;color:var(--mut)">(opcional)</small></span>
-    <div class="seg" data-k="tags" data-multi="1"><button data-v="veg">Vegetariano</button><button data-v="sintacc">Sin TACC</button><button data-v="liviano">Liviano</button><button data-v="rapido">Rápido</button></div>
-    <button class="cta" id="armar">Ver mi menú</button>
+    <div class="col-b">
+
+    <div class="ctl">
+      <div class="ch"><label for="pers">Personas</label><span class="ppl" id="ppl" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b id="pers-v">2</b></div>
+      <input type="range" class="sl" id="pers" min="1" max="6" step="1" value="2" aria-label="Personas">
+    </div>
+    <div class="ctl">
+      <div class="ch"><label for="dias-r">Días</label><span class="dots" id="dots" aria-hidden="true"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></span><b id="dias-v">7</b></div>
+      <input type="range" class="sl" id="dias-r" min="1" max="7" step="1" value="7" aria-label="Días">
+    </div>
+    <div class="ctl">
+      <div class="ch"><span class="lb">Comidas</span></div>
+      <div class="sw" role="radiogroup" aria-label="Comidas"><label><input type="radio" name="comidas" value="1" checked><span>Solo la cena</span></label><label><input type="radio" name="comidas" value="2"><span>Almuerzo y cena</span></label><i aria-hidden="true"></i></div>
+    </div>
+    <div class="ctl">
+      <div class="ch"><span class="lb">Preferencias</span></div>
+      <div class="tg" id="tags"><label><input type="checkbox" value="veg"><span>Vegetariano</span></label><label><input type="checkbox" value="sintacc"><span>Sin TACC</span></label><label><input type="checkbox" value="liviano"><span>Liviano</span></label><label><input type="checkbox" value="rapido"><span>Rápido</span></label></div>
+    </div>
+    </div>
+    <a class="ver" id="ver" href="#t-res"><span><b id="ver-t">…</b><small id="ver-s">Calculando…</small></span><span class="fl">Ver menú ↓</span></a>
     <p class="nota" id="nota-precios">Cargando precios de supermercados…</p>
   </section>
 
@@ -421,14 +497,12 @@ h2{scroll-margin-top:64px}
   }
 
   /* ---------- pantalla ---------- */
-  const cfgActual = () => {
-    const seg = k => document.querySelector(`.seg[data-k="${k}"] .on`);
-    return {
-      presupuesto: +($('plata').value.replace(/\D/g, '')) || 0,
-      personas: +seg('personas').dataset.v, dias: +seg('dias').textContent, comidas: +seg('comidas').dataset.v,
-      tags: [...document.querySelectorAll('.seg[data-k="tags"] .on')].map(b => b.dataset.v)
-    };
-  };
+  const cfgActual = () => ({
+    presupuesto: +($('plata').value.replace(/\D/g, '')) || 0,
+    personas: +$('pers').value, dias: +$('dias-r').value,
+    comidas: +document.querySelector('input[name="comidas"]:checked').value,
+    tags: [...document.querySelectorAll('#tags input:checked')].map(x => x.value)
+  });
   function render() {
     const { menu, cfg } = plan;
     const porSuper = Object.keys(SUPERS).map(s => ({ s, ...lista(menu, cfg.personas, s) })).sort((a, b) => a.total - b.total);
@@ -445,7 +519,7 @@ h2{scroll-margin-top:64px}
         : dif >= 0
           ? `Te alcanza para <b>${comidas} comidas para ${cfg.personas}</b>${dif > 500 ? ` y te sobran <b>${plata(dif)}</b>` : ''}. Sale ${plata(sel.total / comidas / cfg.personas)} por plato.`
           : `En este súper te pasás por <b>${plata(-dif)}</b>. Elegí el más barato de la lista.`}</p>${sube}`;
-    if ($('subir')) $('subir').onclick = () => { $('plata').value = plan.subir.monto.toLocaleString('es-AR'); $('armar').click(); };
+    if ($('subir')) $('subir').onclick = () => ponerMonto(plan.subir.monto);
     const maxT = Math.max(...porSuper.map(x => x.total), comb.total);
     const fila = (key, nombre, t, extra) => `<button class="sp${superSel === key ? ' on' : ''}" data-s="${key}"><b>${nombre}</b><span class="bb"><i style="width:${t / maxT * 100}%"></i></span><span class="pr">${plata(t)}<small>${extra}</small></span></button>`;
     $('supers').innerHTML = porSuper.map((x, i) => fila(x.s, SUPERS[x.s], x.total, (i === 0 ? 'el más barato' : '+' + plata(x.total - mejor.total)) + (x.faltan ? ' · ' + x.faltan + ' estim.' : ''))).join('')
@@ -478,6 +552,7 @@ h2{scroll-margin-top:64px}
     const txt = 'Lista de compras (' + comidas + ' comidas para ' + cfg.personas + ')\n' + sel.items.map(x => '• ' + x.nom + ': ' + cant(x.cant, x.base)).join('\n') + '\nTotal estimado: ' + plata(sel.total) + '\nArmada en chefprivado.ar/que-cocino';
     $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     $('copiar').onclick = () => navigator.clipboard.writeText(txt).then(() => { $('copiar').textContent = '¡Copiada!'; setTimeout(() => $('copiar').textContent = 'Copiar lista', 1500); });
+    plan._total = sel.total;
     renderChef(sel.total);
     document.querySelectorAll('#resumen .cu').forEach(el => contar(el, +el.dataset.v));
     contar($('fija-t'), sel.total); $('fija-s').textContent = `Menú ${NIVELES[plan.nivel]} · ${menu.length} comidas para ${cfg.personas}`;
@@ -541,7 +616,8 @@ h2{scroll-margin-top:64px}
   }
   function medidor() {
     const n = plan.nivel, u = plan.umbrales, cfg = plan.cfg, inc = plan.menu.length < plan.pedidas;
-    $('med-n').textContent = inc ? 'Ajustado' : NIVELES[n];
+    $('med-n').textContent = inc ? 'Ajustado' : 'Menú ' + NIVELES[n]; $('med-n').className = 'niv' + (inc ? '' : ' n' + n);
+    contar($('ver-t'), plan._total || 0); $('ver-s').textContent = `${plan.menu.length} comidas para ${cfg.personas} · ${new Set(plan.menu).size} platos`;
     document.querySelectorAll('#medidor .seg3 i').forEach((x, k) => x.classList.toggle('on', !inc && k < n));
     $('med-t').textContent = inc ? `Alcanza para ${plan.menu.length} de ${plan.pedidas} comidas` : (n < 3 && u[n + 1] ? `Gourmet desde ${plata(Math.ceil(u[3] / 1000) * 1000)}${n === 1 && u[2] ? ' · Casero desde ' + plata(Math.ceil(u[2] / 1000) * 1000) : ''}` : 'El nivel más alto, con platos de restaurante');
   }
@@ -568,26 +644,35 @@ h2{scroll-margin-top:64px}
     $('res').style.display = 'block'; render();
     if (primera) { $('res').classList.add('vis'); primera = false; }
   }
-  const pronto = () => { clearTimeout(tm); tm = setTimeout(recalcular, 220); };
-  document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (s.dataset.multi) b.classList.toggle('on'); else { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); }
-    pronto();
-  }));
+  const pronto = () => { clearTimeout(tm); tm = setTimeout(recalcular, 160); };
+  // Relleno dorado de cada slider hasta el valor elegido
+  const pintar = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  function visuales() {
+    const n = +$('pers').value, d = +$('dias-r').value;
+    $('pers-v').textContent = n; $('dias-v').textContent = d;
+    document.querySelectorAll('#ppl svg').forEach((x, i) => x.classList.toggle('on', i < n));
+    document.querySelectorAll('#dots i').forEach((x, i) => x.classList.toggle('on', i < d));
+    document.querySelectorAll('.sl').forEach(pintar);
+  }
   const ponerMonto = (n, desde) => {
     n = Math.max(0, Math.round(n));
     if (desde !== 'input') $('plata').value = n ? n.toLocaleString('es-AR') : '';
     if (desde !== 'rango') $('rango').value = Math.min(500000, Math.max(20000, n));
-    document.querySelectorAll('#rapidos button').forEach(b => b.classList.toggle('on', +b.dataset.v === n));
-    pronto();
+    pintar($('rango')); pronto();
   };
   $('plata').addEventListener('input', e => { const n = +e.target.value.replace(/\D/g, ''); e.target.value = n ? n.toLocaleString('es-AR') : ''; ponerMonto(n, 'input'); });
   $('rango').addEventListener('input', e => ponerMonto(+e.target.value, 'rango'));
-  $('rapidos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ponerMonto(+b.dataset.v); });
-  $('armar').onclick = async () => {
-    if (!PREC) { $('armar').disabled = true; $('armar').textContent = 'Cargando precios…'; await listo; $('armar').disabled = false; $('armar').textContent = 'Ver mi menú'; }
-    clearTimeout(tm); recalcular();
-    $('resumen').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+  ['pers', 'dias-r'].forEach(id => $(id).addEventListener('input', () => { visuales(); pronto(); }));
+  // Tocar una personita o un día también elige ese valor
+  document.querySelectorAll('#ppl svg').forEach((x, i) => x.addEventListener('click', () => { $('pers').value = i + 1; visuales(); pronto(); }));
+  document.querySelectorAll('#dots i').forEach((x, i) => x.addEventListener('click', () => { $('dias-r').value = i + 1; visuales(); pronto(); }));
+  document.querySelectorAll('input[name="comidas"], #tags input').forEach(x => x.addEventListener('change', pronto));
+  visuales();
+  $('ver').onclick = async e => {
+    e.preventDefault();
+    if (!PREC) await listo;
+    if (!plan) { clearTimeout(tm); recalcular(); }
+    $('t-res').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
     if (window.celTrack && plan) celTrack('que_cocino_plan', { presupuesto: plan.cfg.presupuesto, personas: plan.cfg.personas, dias: plan.cfg.dias });
   };
   // Pestañas: marca la sección visible. Barra fija: aparece cuando el formulario sale de pantalla.
