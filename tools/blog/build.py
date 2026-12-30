@@ -451,8 +451,6 @@ def escribir(rel, contenido):
 def cta_nota(a):
     """Llamado al final de cada nota según lo que el lector vino a buscar."""
     sl, c = a['slug'], a['cat']
-    if c == 'pastas' or 'pasta' in sl or 'noquis' in sl:
-        return ('¿Lo amasamos juntos?', 'Shall we make it together?', 'Pastas entre amigos: de 4 a 10 personas, amasamos, cortamos, rellenamos y comemos lo que hicieron.', 'Pasta with friends: 4 to 10 people, we knead, cut, fill and eat what you made.', '/aprende#amigos', 'Ver Pastas entre amigos →', 'See Pasta with friends →')
     if c == 'trastienda':
         return ('¿Tu restaurante necesita estos números?', 'Does your restaurant need these numbers?', 'Diagnóstico de costos, carta, procesos, equipo y espacio, con presupuesto por mail.', 'Diagnosis of costs, menu, processes, team and space, with a quote by email.', '/management', 'Armar mi diagnóstico →', 'Get my diagnosis →')
     if 'cuanto-cuesta' in sl or 'precio' in sl:
@@ -465,8 +463,6 @@ def cta_nota(a):
         return ('¿Tenés un alquiler temporario?', 'Do you have a short-term rental?', 'Sumale un chef privado a tu propiedad y cobrá el 10% de cada reserva de tus huéspedes.', 'Add a private chef to your property and earn 10% of every guest booking.', '/anfitriones', 'Ver el programa →', 'See the program →')
     if 'nochebuena' in sl or 'navidad' in sl or c == 'recibir':
         return ('La cena lista, sin cocinar', 'Dinner ready, no cooking', 'Cajas con la cena completa, entregadas el día del evento y listas para terminar en minutos.', 'Boxes with the full dinner, delivered on the day and ready to finish in minutes.', '/cajas', 'Ver las cajas →', 'See the boxes →')
-    if c in ('basicos', 'cortes', 'salsas', 'pasteleria', 'panes', 'emplatado', 'carnes', 'mar', 'seguridad', 'despensa'):
-        return ('¿Querés aprenderlo conmigo?', 'Want to learn it with me?', 'Curso de 6 clases en tu cocina: observás, cocinamos juntos, cocinás vos y yo te observo.', 'A 6-class course in your kitchen: you watch, we cook together, you cook while I watch.', '/aprende', 'Ver el curso →', 'See the course →')
     return ('¿Querés que lo cocine en tu casa?', 'Want me to cook it at your home?', 'Menús de 3 o 7 pasos, terminados en tu casa y con servicio completo en CABA y GBA.', '3- or 7-course menus, finished at your home with full service in Buenos Aires.', '/#bl-agenda', 'Ver fechas y precios →', 'See dates and prices →')
 
 def articulo(a):

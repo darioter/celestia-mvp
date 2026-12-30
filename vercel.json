@@ -3,6 +3,16 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/aprende",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/aprende/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
       "source": "/login",
       "has": [
         {
@@ -171,9 +181,21 @@
       "destination": "/",
       "permanent": false
     },
-    { "source": "/clientes/index-cliente.html", "destination": "/clientes", "permanent": true },
-    { "source": "/chef/index-chef.html", "destination": "/chef", "permanent": true },
-    { "source": "/chef-registro/chefregistroindex.html", "destination": "/chef-registro", "permanent": true }
+    {
+      "source": "/clientes/index-cliente.html",
+      "destination": "/clientes",
+      "permanent": true
+    },
+    {
+      "source": "/chef/index-chef.html",
+      "destination": "/chef",
+      "permanent": true
+    },
+    {
+      "source": "/chef-registro/chefregistroindex.html",
+      "destination": "/chef-registro",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {

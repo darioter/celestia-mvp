@@ -670,4 +670,5 @@ def sitemap():
     import sys as _s; _s.path.insert(0, os.path.join(ROOT, 'tools')); import sitemap as _sm; _sm.generar()
 
 if __name__ == '__main__':
-    build(); franja_landing(); sitemap(); print('ok aprende')
+    # Las clases salieron de la oferta (2026-12-30): /aprende redirige al blog y la franja de la home no se vuelve a insertar.
+    print('aprende: desactivado')
