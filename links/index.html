@@ -47,7 +47,8 @@ h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-heig
 .it:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .it img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px;line-height:1.2}
-.it .p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:#8A6A1C;margin-top:2px;font-weight:500}
+.it .p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10.5px,3.15vw,12.5px);color:#8A6A1C;margin-top:2px;font-weight:500}
+.it b .dos{font-size:.78em;font-weight:400;color:#6B6257}
 .it svg{width:14px;height:14px;color:var(--nv)}
 .it{position:relative}
 .it.cj,.it.nv{margin-top:6px}
@@ -94,7 +95,7 @@ footer a:hover{color:var(--cr)}
   <a class="rat" data-l="google-resenas" href="https://g.page/r/CWYAy7Wn5FfhEBM" target="_blank" rel="noopener" aria-label="5 de 5 estrellas, 5 reseñas en Google"><span class="st" aria-hidden="true">★★★★★</span><b>5.0</b><span class="g">5 reseñas en Google</span></a>
 
   <nav class="sv" aria-label="Servicios">
-    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="42" height="42" alt=""><span><b>Cena en tu casa</b><span class="p">3 o 7 pasos · $480.000 para 2</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+    <a class="it" data-l="cena" href="/#bl-agenda"><img src="/img/links/cena-w.webp" width="42" height="42" alt=""><span><b>Cena en tu casa <small class="dos">· valores para 2</small></b><span class="p">3 pasos $480.000 · 7 pasos $720.000</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
     <a class="it" data-l="chef-semanal" href="/chef-semanal"><img src="/img/links/semanal-t.webp" width="42" height="42" alt=""><span><b>Chef semanal</b><span class="p">Desde $480.000 por jornada</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
     <a class="it nv" data-l="que-cocino" href="/que-cocino"><img src="/img/links/quecocino-t.webp" width="42" height="42" alt=""><span><b>¿Qué cocino?</b><span class="chip on">Nuevo</span><span class="p">Menú y súper según tu plata</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
     <a class="it cj" data-l="cajas" href="/cajas"><img src="/img/links/cajas-t.webp" width="42" height="42" alt=""><span><b>Cajas y mercadito</b><span class="chip" id="lk-cajas" hidden></span><span class="p">Desde $28.000 por persona</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
