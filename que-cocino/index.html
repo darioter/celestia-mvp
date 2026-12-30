@@ -495,8 +495,9 @@ h2{scroll-margin-top:64px}
     const sig = [L + 1, L + 2].find(n => minimos[n]);
     const subir = sig ? { nivel: sig, monto: Math.ceil(minimos[sig].total / 1000) * 1000 } : null;
     // Ordena para no repetir el mismo plato dos comidas seguidas
-    menu.sort((a, b) => a.id < b.id ? -1 : 1); const orden = []; const lote = menu.slice();
-    while (lote.length) { const i = lote.findIndex(r => !orden.length || r !== orden[orden.length - 1]); orden.push(lote.splice(i < 0 ? 0 : i, 1)[0]); }
+    // Ordena intercalando bases (carne, pescado, pasta…) para que no queden dos parecidas seguidas
+    const lote = menu.slice().sort((a, b) => a._c - b._c), orden = [];
+    while (lote.length) { const ult = orden[orden.length - 1]; let i = lote.findIndex(r => !ult || (r !== ult && icono(r) !== icono(ult))); if (i < 0) i = lote.findIndex(r => r !== ult); orden.push(lote.splice(i < 0 ? 0 : i, 1)[0]); }
     const umbrales = { 2: minimos[2] && minimos[2].total, 3: minimos[3] && minimos[3].total };
     return { menu: orden, cands, cfg, pedidas, totalCompleto, nivel: L, subir, umbrales };
   }
