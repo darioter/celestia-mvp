@@ -174,9 +174,9 @@ details.rec h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;colo
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .sp .bb i,.barra i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
 /* navegación de secciones y barra fija */
-.tabs{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:22px;background:linear-gradient(var(--cr) 80%,rgba(250,246,239,0));scrollbar-width:none}
+.tabs{position:sticky;top:0;z-index:15;display:flex;gap:clamp(3px,1vw,6px);padding:10px 0;margin-top:22px;background:linear-gradient(var(--cr) 80%,rgba(250,246,239,0))}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;font-size:13.5px;text-decoration:none;border-radius:999px;padding:7px 13px;background:#fff;border:1px solid var(--ln)}
+.tabs a{flex:1 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10.5px,3.1vw,13.5px);text-decoration:none;border-radius:999px;padding:7px clamp(3px,1.4vw,12px);background:#fff;border:1px solid var(--ln)}
 .tabs a.on{background:var(--nv);color:var(--cr);border-color:var(--nv)}
 .fija{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + var(--safe));background:rgba(13,27,42,.96);backdrop-filter:blur(10px);color:var(--cr);transform:translateY(110%);transition:transform .3s}
 .fija.on{transform:none}
